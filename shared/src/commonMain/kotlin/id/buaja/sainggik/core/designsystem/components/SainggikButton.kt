@@ -1,18 +1,118 @@
 package id.buaja.sainggik.core.designsystem.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Add
+import id.buaja.sainggik.core.designsystem.icon.collection.Settings
+import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
+import id.buaja.sainggik.core.designsystem.utils.rippleClickable
+
+@Immutable
+data class SainggikButtonColors(
+    val containerColor: Color,
+    val contentColor: Color,
+    val disabledContainerColor: Color,
+    val disabledContentColor: Color,
+    val borderColor: Color = Color.Transparent,
+    val disabledBorderColor: Color = Color.Transparent,
+    val rippleColor: Color = contentColor
+)
+
+object SainggikButtonDefaults {
+    val MinHeight = 48.dp
+    val IconButtonSize = 44.dp
+    val ContentPadding = PaddingValues(
+        horizontal = 20.dp,
+        vertical = 12.dp
+    )
+
+    @Composable
+    fun primaryColors(
+        containerColor: Color = SainggikTheme.colors.primary,
+        contentColor: Color = SainggikTheme.colors.onPrimary,
+        disabledContainerColor: Color = SainggikTheme.colors.surfaceContainerHigh,
+        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+    ): SainggikButtonColors = SainggikButtonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor,
+        rippleColor = contentColor
+    )
+
+    @Composable
+    fun secondaryColors(
+        containerColor: Color = SainggikTheme.colors.surfaceContainerLowest,
+        contentColor: Color = SainggikTheme.colors.primary,
+        disabledContainerColor: Color = SainggikTheme.colors.surfaceContainerLow,
+        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
+        borderColor: Color = SainggikTheme.colors.outlineVariant,
+        disabledBorderColor: Color = SainggikTheme.colors.outlineVariant.copy(alpha = 0.5f)
+    ): SainggikButtonColors = SainggikButtonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor,
+        borderColor = borderColor,
+        disabledBorderColor = disabledBorderColor,
+        rippleColor = contentColor
+    )
+
+    @Composable
+    fun destructiveColors(
+        containerColor: Color = SainggikTheme.colors.error,
+        contentColor: Color = SainggikTheme.colors.onError,
+        disabledContainerColor: Color = SainggikTheme.colors.surfaceContainerHigh,
+        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+    ): SainggikButtonColors = SainggikButtonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor,
+        rippleColor = contentColor
+    )
+
+    @Composable
+    fun iconColors(
+        containerColor: Color = SainggikTheme.colors.surfaceContainerLowest,
+        contentColor: Color = SainggikTheme.colors.onSurface,
+        disabledContainerColor: Color = SainggikTheme.colors.surfaceContainerHigh,
+        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
+        borderColor: Color = SainggikTheme.colors.outlineVariant,
+        disabledBorderColor: Color = SainggikTheme.colors.outlineVariant.copy(alpha = 0.5f)
+    ): SainggikButtonColors = SainggikButtonColors(
+        containerColor = containerColor,
+        contentColor = contentColor,
+        disabledContainerColor = disabledContainerColor,
+        disabledContentColor = disabledContentColor,
+        borderColor = borderColor,
+        disabledBorderColor = disabledBorderColor,
+        rippleColor = contentColor
+    )
+}
 
 @Composable
 fun SainggikButton(
@@ -20,76 +120,282 @@ fun SainggikButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enable: Boolean = true,
+    leadingIcon: ImageVector? = null,
+    colors: SainggikButtonColors = SainggikButtonDefaults.primaryColors(),
+    contentPadding: PaddingValues = SainggikButtonDefaults.ContentPadding
 ) {
-    Button(
+    BaseSainggikButton(
         modifier = modifier,
+        text = text,
         onClick = onClick,
         enabled = enable,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = SainggikTheme.colors.primary,
-            contentColor = SainggikTheme.colors.onPrimary,
-            disabledContentColor = SainggikTheme.colors.onPrimaryContainer,
-            disabledContainerColor = SainggikTheme.colors.primaryContainer
-        ),
-        contentPadding = PaddingValues(
-            all = 12.dp
-        ),
-        content = {
-            Text(
-                text = text,
-                style = SainggikTheme.typography.body,
-                fontWeight = FontWeight.Bold
-            )
-        }
+        leadingIcon = leadingIcon,
+        colors = colors,
+        contentPadding = contentPadding
     )
 }
 
-@Preview
 @Composable
-private fun SainggikButtonPreview() {
-    SainggikTheme(
-        darkTheme = false
-    ) {
-        Box(
-            modifier = Modifier
-                .padding(
-                    vertical = 12.dp,
-                    horizontal = 16.dp
-                )
-        ) {
-            SainggikButton(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                text = "Save",
-                onClick = {
+fun SainggikSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    leadingIcon: ImageVector? = null,
+    colors: SainggikButtonColors = SainggikButtonDefaults.secondaryColors(),
+    contentPadding: PaddingValues = SainggikButtonDefaults.ContentPadding
+) {
+    BaseSainggikButton(
+        modifier = modifier,
+        text = text,
+        onClick = onClick,
+        enabled = enabled,
+        leadingIcon = leadingIcon,
+        colors = colors,
+        contentPadding = contentPadding
+    )
+}
 
+@Composable
+fun SainggikDestructiveButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    leadingIcon: ImageVector? = null,
+    colors: SainggikButtonColors = SainggikButtonDefaults.destructiveColors(),
+    contentPadding: PaddingValues = SainggikButtonDefaults.ContentPadding
+) {
+    BaseSainggikButton(
+        modifier = modifier,
+        text = text,
+        onClick = onClick,
+        enabled = enabled,
+        leadingIcon = leadingIcon,
+        colors = colors,
+        contentPadding = contentPadding
+    )
+}
+
+@Composable
+fun SainggikIconButton(
+    icon: ImageVector,
+    contentDescription: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: SainggikButtonColors = SainggikButtonDefaults.iconColors()
+) {
+    val containerColor = if (enabled) {
+        colors.containerColor
+    } else {
+        colors.disabledContainerColor
+    }
+    val contentColor = if (enabled) {
+        colors.contentColor
+    } else {
+        colors.disabledContentColor
+    }
+    val borderColor = if (enabled) {
+        colors.borderColor
+    } else {
+        colors.disabledBorderColor
+    }
+
+    Box(
+        modifier = modifier
+            .size(SainggikButtonDefaults.IconButtonSize)
+            .clip(
+                shape = SainggikTheme.shapes.full
+            )
+            .background(
+                color = containerColor,
+                shape = SainggikTheme.shapes.full
+            )
+            .then(
+                if (borderColor != Color.Transparent) {
+                    Modifier.border(
+                        width = 1.dp,
+                        color = borderColor,
+                        shape = SainggikTheme.shapes.full
+                    )
+                } else {
+                    Modifier
                 }
             )
+            .rippleClickable(
+                onClick = onClick,
+                enabled = enabled,
+                role = Role.Button,
+                rippleColor = colors.rippleColor
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            modifier = Modifier
+                .size(20.dp),
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = contentColor
+        )
+    }
+}
+
+@Composable
+private fun BaseSainggikButton(
+    text: String,
+    onClick: () -> Unit,
+    enabled: Boolean,
+    leadingIcon: ImageVector?,
+    colors: SainggikButtonColors,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier
+) {
+    val containerColor = if (enabled) {
+        colors.containerColor
+    } else {
+        colors.disabledContainerColor
+    }
+    val contentColor = if (enabled) {
+        colors.contentColor
+    } else {
+        colors.disabledContentColor
+    }
+    val borderColor = if (enabled) {
+        colors.borderColor
+    } else {
+        colors.disabledBorderColor
+    }
+
+    Row(
+        modifier = modifier
+            .defaultMinSize(
+                minHeight = SainggikButtonDefaults.MinHeight
+            )
+            .clip(
+                shape = SainggikTheme.shapes.full
+            )
+            .background(
+                color = containerColor,
+                shape = SainggikTheme.shapes.full
+            )
+            .then(
+                if (borderColor != Color.Transparent) {
+                    Modifier.border(
+                        width = 1.dp,
+                        color = borderColor,
+                        shape = SainggikTheme.shapes.full
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .rippleClickable(
+                onClick = onClick,
+                enabled = enabled,
+                role = Role.Button,
+                rippleColor = colors.rippleColor
+            )
+            .padding(
+                paddingValues = contentPadding
+            ),
+        horizontalArrangement = Arrangement.spacedBy(
+            space = SainggikTheme.spacing.gutterSm,
+            alignment = Alignment.CenterHorizontally
+        ),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        leadingIcon?.let {
+            Icon(
+                modifier = Modifier
+                    .size(18.dp),
+                imageVector = it,
+                contentDescription = null,
+                tint = contentColor
+            )
         }
+
+        Text(
+            text = text,
+            style = SainggikTheme.typography.labelLarge,
+            color = contentColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
 @Preview
 @Composable
-private fun SainggikButtonDarkPreview() {
-    SainggikTheme(
-        darkTheme = true
-    ) {
-        Box(
+private fun SainggikButtonPreview() {
+    SainggikTheme {
+        Column(
             modifier = Modifier
-                .padding(
-                    vertical = 12.dp,
-                    horizontal = 16.dp
+                .background(
+                    color = SainggikTheme.colors.surfaceContainerLow
                 )
+                .padding(
+                    all = SainggikTheme.spacing.pageMargin
+                ),
+            verticalArrangement = Arrangement.spacedBy(
+                space = SainggikTheme.spacing.gutterMd
+            )
         ) {
             SainggikButton(
                 modifier = Modifier
                     .fillMaxWidth(),
-                text = "Save",
-                onClick = {
-
-                }
+                text = "Catat Transaksi",
+                onClick = {}
             )
+
+            SainggikButton(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = "Tambah Kantong",
+                leadingIcon = SainggikIcon.Add,
+                onClick = {}
+            )
+
+            SainggikButton(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = "Simpan Perubahan",
+                enable = false,
+                onClick = {}
+            )
+
+            SainggikSecondaryButton(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = "Atur Budget",
+                onClick = {}
+            )
+
+            SainggikDestructiveButton(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                text = "Hapus Transaksi",
+                onClick = {}
+            )
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(
+                    space = SainggikTheme.spacing.gutterMd
+                )
+            ) {
+                SainggikIconButton(
+                    icon = SainggikIcon.Add,
+                    contentDescription = "Tambah",
+                    onClick = {},
+                    colors = SainggikButtonDefaults.primaryColors()
+                )
+
+                SainggikIconButton(
+                    icon = SainggikIcon.Settings,
+                    contentDescription = "Pengaturan",
+                    onClick = {}
+                )
+            }
         }
     }
 }
