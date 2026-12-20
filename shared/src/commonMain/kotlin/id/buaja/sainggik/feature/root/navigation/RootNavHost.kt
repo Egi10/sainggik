@@ -15,12 +15,13 @@ import id.buaja.sainggik.feature.planning.main.navigation.planningSection
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
 import id.buaja.sainggik.feature.saving.navigation.savingSection
+import id.buaja.sainggik.feature.splash.navigation.SplashDestination
 import id.buaja.sainggik.feature.splash.navigation.SplashRoute
 import id.buaja.sainggik.feature.splash.navigation.splashScreen
-import id.buaja.sainggik.feature.transactions.manage.navigation.ManageTransactionsDestination
-import id.buaja.sainggik.feature.transactions.manage.navigation.navigateToManageTransaction
 import id.buaja.sainggik.feature.transactions.main.navigation.TransactionsDestination
 import id.buaja.sainggik.feature.transactions.main.navigation.transactionsSection
+import id.buaja.sainggik.feature.transactions.manage.navigation.ManageTransactionsDestination
+import id.buaja.sainggik.feature.transactions.manage.navigation.navigateToManageTransaction
 
 @Composable
 fun RootNavHost(
@@ -29,19 +30,26 @@ fun RootNavHost(
 ) {
     NavHost(
         navController = navHostController,
-        startDestination = HomeBaseRoute,
+        startDestination = SplashRoute,
         enterTransition = { fadeIn() },
         exitTransition = { fadeOut() },
         popEnterTransition = { fadeIn() },
         popExitTransition = { fadeOut() },
         modifier = modifier
     ) {
-        // TODO : Belum dipakai dulu, sepertinya cari lottie dan icon dulu
         splashScreen(
-            onFinish = {
-                navHostController.navigate(HomeBaseRoute) {
-                    popUpTo(SplashRoute) {
-                        inclusive = true
+            onSplashDestination = {
+                when(it) {
+                    SplashDestination.NavigateToOnboarding -> {
+                        // TODO navigate to onboarding
+                    }
+
+                    SplashDestination.NavigateToHome -> {
+                        navHostController.navigate(HomeBaseRoute) {
+                            popUpTo(SplashRoute) {
+                                inclusive = true
+                            }
+                        }
                     }
                 }
             }

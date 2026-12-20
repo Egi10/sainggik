@@ -9,11 +9,11 @@ import kotlinx.serialization.Serializable
 object SplashRoute
 
 fun NavGraphBuilder.splashScreen(
-    onFinish: () -> Unit
+    onSplashDestination: OnSplashDestination,
 ) {
     animatedComposable<SplashRoute> {
         SplashRoute(
-            onFinish = onFinish
+            onSplashDestination = onSplashDestination
         )
     }
 }

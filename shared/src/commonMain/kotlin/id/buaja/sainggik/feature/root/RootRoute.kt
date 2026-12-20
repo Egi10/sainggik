@@ -3,6 +3,7 @@ package id.buaja.sainggik.feature.root
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -13,7 +14,6 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import co.touchlab.kermit.Logger
 import id.buaja.sainggik.core.designsystem.components.SainggikNavigationBar
 import id.buaja.sainggik.core.designsystem.components.SainggikNavigationBarMenu
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
@@ -37,10 +37,8 @@ internal fun RootRoute(
 
     Scaffold(
         containerColor = SainggikTheme.colors.background,
+        contentWindowInsets = WindowInsets(),
         bottomBar = {
-            Logger.d {
-                "Disini $currentRoute - $currentParentRoute - $BOTTOM_BAR_ROUTES - $shouldShowBottomBar"
-            }
             AnimatedVisibility(
                 visible = shouldShowBottomBar,
                 enter = slideInVertically(initialOffsetY = { it }),

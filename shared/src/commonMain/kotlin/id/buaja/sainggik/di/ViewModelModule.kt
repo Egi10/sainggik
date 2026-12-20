@@ -7,12 +7,15 @@ import id.buaja.sainggik.feature.planning.category.CategoryViewModel
 import id.buaja.sainggik.feature.planning.main.PlanningViewModel
 import id.buaja.sainggik.feature.planning.summary.BudgetSummaryViewModel
 import id.buaja.sainggik.feature.saving.main.SavingViewModel
-import id.buaja.sainggik.feature.transactions.manage.ManageTransactionViewModel
+import id.buaja.sainggik.feature.splash.SplashViewModel
 import id.buaja.sainggik.feature.transactions.main.TransactionsViewModel
+import id.buaja.sainggik.feature.transactions.manage.ManageTransactionViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val viewModelModule = module {
+    viewModelOf(::SplashViewModel)
+
     viewModelOf(::SavingViewModel)
     viewModelOf(::PlanningViewModel)
     viewModelOf(::CategoryViewModel)

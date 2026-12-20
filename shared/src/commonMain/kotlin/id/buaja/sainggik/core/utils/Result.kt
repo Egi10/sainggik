@@ -48,3 +48,44 @@ fun <T> executeWithResultStreamingFlow(
             emit(Result.Error(it))
         }
 }
+
+inline fun <T> Result<T>.onSuccess(action: (T) -> Unit): Result<T> {
+    if (this is Result.Success) action(data)
+    return this
+}
+
+inline fun <T> Result<T>.onError(action: (Throwable) -> Unit): Result<T> {
+    if (this is Result.Error) action(exception)
+    return this
+}
+
+inline fun <T> Result<T>.onLoading(action: () -> Unit): Result<T> {
+    if (this is Result.Loading) action()
+    return this
+}
+
+val <T> Result<T>.isSuccess get() = this is Result.Success
+val <T> Result<T>.isError get() = this is Result.Error
+val <T> Result<T>.isLoading get() = this is Result.Loading
+
+fun <T> Result<T>.getOrNull(): T? = (this as? Result.Success)?.data
+
+fun <T> Result<T>.getOrDefault(default: T): T = getOrNull() ?: default
+
+fun <T> Result<T>.exceptionOrNull(): Throwable? = (this as? Result.Error)?.exception
+
+inline fun <T, R> Result<T>.map(transform: (T) -> R): Result<R> = when (this) {
+    is Result.Success -> Result.Success(transform(data))
+    is Result.Error -> this
+    Result.Loading -> Result.Loading
+}
+
+inline fun <T, R> Result<T>.fold(
+    onSuccess: (T) -> R,
+    onError: (Throwable) -> R,
+    onLoading: () -> R,
+): R = when (this) {
+    is Result.Success -> onSuccess(data)
+    is Result.Error -> onError(exception)
+    Result.Loading -> onLoading()
+}

@@ -1,16 +1,16 @@
 package id.buaja.sainggik.core.ui.base
 
 import androidx.lifecycle.ViewModel
-import org.orbitmvi.orbit.ContainerHost
+import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.SettingsBuilder
 import org.orbitmvi.orbit.syntax.Syntax
-import org.orbitmvi.orbit.viewmodel.container
+import org.orbitmvi.orbit.viewmodel.orbitContainer
 
 abstract class BaseViewModel<STATE : Any, SIDE_EFFECT : Any>(
     initialState: STATE,
     buildSettings: SettingsBuilder.() -> Unit = {},
     onCreate: (suspend Syntax<STATE, SIDE_EFFECT>.() -> Unit)? = null
-) : ContainerHost<STATE, SIDE_EFFECT>, ViewModel() {
+) : OrbitContainerHost<STATE, STATE, SIDE_EFFECT>, ViewModel() {
 
     protected fun updateState(reducer: STATE.() -> STATE) {
         intent {
@@ -28,7 +28,7 @@ abstract class BaseViewModel<STATE : Any, SIDE_EFFECT : Any>(
         }
     }
 
-    override val container = container(
+    override val container = this.orbitContainer(
         initialState = initialState,
         buildSettings = buildSettings,
         onCreate = onCreate

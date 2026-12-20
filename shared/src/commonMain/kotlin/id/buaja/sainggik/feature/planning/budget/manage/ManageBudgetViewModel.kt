@@ -3,7 +3,6 @@ package id.buaja.sainggik.feature.planning.budget.manage
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import co.touchlab.kermit.Logger
 import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.core.ui.base.BaseViewModel
 import id.buaja.sainggik.core.utils.Result
@@ -198,9 +197,6 @@ class ManageBudgetViewModel(
                 val data = result.data
 
                 amount = data.amountLimit.toLong().toString()
-                Logger.d {
-                    "Disini ${data.amountLimit}"
-                }
                 reduce {
                     state.copy(
                         category = state.availableCategories.find {
