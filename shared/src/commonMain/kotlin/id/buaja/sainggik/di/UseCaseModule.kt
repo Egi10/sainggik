@@ -13,6 +13,8 @@ import id.buaja.sainggik.domain.usecase.categories.GetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.SetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.UpdateCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.configuration.GetAppStartupInfoUseCase
+import id.buaja.sainggik.domain.usecase.configuration.SaveOnboardingConfigurationUseCase
+import id.buaja.sainggik.domain.usecase.configuration.SetOnboardingCompletedUseCase
 import id.buaja.sainggik.domain.usecase.transactions.DeleteTransactionsByIdUseCase
 import id.buaja.sainggik.domain.usecase.transactions.GetRecentDailyTransactionSpendingUseCase
 import id.buaja.sainggik.domain.usecase.transactions.GetTransactionsByCategoryTypeUseCase
@@ -49,4 +51,6 @@ val useCaseModule = module {
     factoryOf(::GetRecentDailyTransactionSpendingUseCase)
 
     factoryOf(::GetAppStartupInfoUseCase)
+    factoryOf(::SetOnboardingCompletedUseCase)
+    factoryOf(::SaveOnboardingConfigurationUseCase)
 }

@@ -8,6 +8,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
+import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
+import id.buaja.sainggik.feature.onboarding.navigation.OnboardingRoute
+import id.buaja.sainggik.feature.onboarding.navigation.onboardingScreen
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.ManageBudgetDestination
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToManageBudget
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
@@ -39,14 +42,32 @@ fun RootNavHost(
     ) {
         splashScreen(
             onSplashDestination = {
-                when(it) {
+                when (it) {
                     SplashDestination.NavigateToOnboarding -> {
-                        // TODO navigate to onboarding
+                        navHostController.navigate(OnboardingRoute) {
+                            popUpTo(SplashRoute) {
+                                inclusive = true
+                            }
+                        }
                     }
 
                     SplashDestination.NavigateToHome -> {
                         navHostController.navigate(HomeBaseRoute) {
                             popUpTo(SplashRoute) {
+                                inclusive = true
+                            }
+                        }
+                    }
+                }
+            }
+        )
+
+        onboardingScreen(
+            onOnboardingDestination = {
+                when (it) {
+                    OnboardingDestination.NavigateToHome -> {
+                        navHostController.navigate(HomeBaseRoute) {
+                            popUpTo(OnboardingRoute) {
                                 inclusive = true
                             }
                         }

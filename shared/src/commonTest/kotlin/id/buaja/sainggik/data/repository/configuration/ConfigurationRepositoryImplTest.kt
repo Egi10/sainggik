@@ -8,6 +8,7 @@ import dev.mokkery.verifySuspend
 import id.buaja.sainggik.data.source.configuration.ConfigurationLocalDataSource
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -16,7 +17,7 @@ class ConfigurationRepositoryImplTest {
 
     private val configurationRepositoryImpl by lazy {
         ConfigurationRepositoryImpl(
-            configurationLocalDataSource = configurationLocalDataSource
+            configurationLocalDataSource = configurationLocalDataSource,
         )
     }
 
@@ -55,6 +56,36 @@ class ConfigurationRepositoryImplTest {
 
         verifySuspend(mode = VerifyMode.exactly(1)) {
             configurationLocalDataSource.setOnboardingCompleted(completed = true)
+        }
+    }
+
+    @Test
+    fun `when get and set payday should delegate to local data source`() = runTest {
+        everySuspend { configurationLocalDataSource.getPayday() } returns 26
+        everySuspend { configurationLocalDataSource.setPayday(day = 26) } returns Unit
+
+        configurationRepositoryImpl.setPayday(day = 26)
+        val result = configurationRepositoryImpl.getPayday()
+
+        assertEquals(26, result)
+        verifySuspend(mode = VerifyMode.exactly(1)) {
+            configurationLocalDataSource.setPayday(day = 26)
+            configurationLocalDataSource.getPayday()
+        }
+    }
+
+    @Test
+    fun `when get and set user name should delegate to local data source`() = runTest {
+        everySuspend { configurationLocalDataSource.getUserName() } returns "Raka"
+        everySuspend { configurationLocalDataSource.setUserName(name = "Raka") } returns Unit
+
+        configurationRepositoryImpl.setUserName(name = "Raka")
+        val result = configurationRepositoryImpl.getUserName()
+
+        assertEquals("Raka", result)
+        verifySuspend(mode = VerifyMode.exactly(1)) {
+            configurationLocalDataSource.setUserName(name = "Raka")
+            configurationLocalDataSource.getUserName()
         }
     }
 }

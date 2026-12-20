@@ -1,4 +1,6 @@
 <resources>
+    <string name="app_name">Sainggik</string>
+
     <string name="title_edit_budget">Edit Anggaran</string>
     <string name="title_add_budget">Tambah Anggaran</string>
     <string name="title_spending_overview">Ringkasan Pengeluaran</string>
@@ -6,6 +8,8 @@
     <string name="title_recent_spending_trend">Tren Pengeluaran Terakhir</string>
     <string name="title_budget_alert">Peringatan Anggaran</string>
     <string name="title_transactions">Transaksi</string>
+    <string name="title_onboarding_payday">Kapan Biasanya Kamu Gajian?</string>
+    <string name="title_onboarding_select_payday">Pilih Tanggal Gajian</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -19,11 +23,16 @@
     <string name="label_budget_alert_period">Dari %1$s hingga %2$s. Lihat rincian.</string>
     <string name="label_expenses">Pengeluaran</string>
     <string name="label_income">Pemasukan</string>
+    <string name="label_onboarding_badge">Pengaturan Awal</string>
+    <string name="label_onboarding_first_cycle">Periode Siklus Pertamamu</string>
+    <string name="label_onboarding_nickname">Nama Panggilan (Opsional)</string>
+    <string name="label_payday_option">Tgl %1$d</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
     <string name="placeholder_start_date">Pilih Tanggal Mulai</string>
     <string name="placeholder_end_date">Pilih Tanggal Selesai</string>
+    <string name="placeholder_onboarding_nickname">Misal: Raka</string>
 
     <string name="desc_total_income">Total pemasukan %1$s</string>
     <string name="desc_total_expense">Total pengeluaran %1$s</string>
@@ -32,9 +41,14 @@
     <string name="desc_percentage_calculation">Persentase dihitung berdasarkan total pengeluaran %1$s</string>
     <string name="desc_average_daily_spending">Rata-rata pengeluaran harian: %1$s</string>
     <string name="desc_exceeded_budget_categories">Kamu telah melebihi anggaran di %1$d kategori</string>
+    <string name="desc_onboarding_payday">Sainggik otomatis menyesuaikan siklus saldo &amp; budget sesuai tanggal gajianmu.</string>
+    <string name="desc_onboarding_cycle_reset">Budget &amp; ringkasan reset otomatis tiap tanggal %1$d</string>
+    <string name="desc_onboarding_select_payday">Bisa diubah kapan saja di Pengaturan</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
+    <string name="button_skip">Lewati</string>
+    <string name="button_onboarding_start">Mulai Atur Keuangan</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

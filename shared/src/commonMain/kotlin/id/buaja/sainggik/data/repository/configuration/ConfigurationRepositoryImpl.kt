@@ -4,7 +4,7 @@ import id.buaja.sainggik.data.source.configuration.ConfigurationLocalDataSource
 import id.buaja.sainggik.domain.repository.ConfigurationRepository
 
 class ConfigurationRepositoryImpl(
-    private val configurationLocalDataSource: ConfigurationLocalDataSource
+    private val configurationLocalDataSource: ConfigurationLocalDataSource,
 ) : ConfigurationRepository {
 
     override suspend fun isOnboardingCompleted(): Boolean {
@@ -13,7 +13,23 @@ class ConfigurationRepositoryImpl(
 
     override suspend fun setOnboardingCompleted(completed: Boolean) {
         configurationLocalDataSource.setOnboardingCompleted(
-            completed = completed
+            completed = completed,
         )
+    }
+
+    override suspend fun getPayday(): Int {
+        return configurationLocalDataSource.getPayday()
+    }
+
+    override suspend fun setPayday(day: Int) {
+        configurationLocalDataSource.setPayday(day = day)
+    }
+
+    override suspend fun getUserName(): String {
+        return configurationLocalDataSource.getUserName()
+    }
+
+    override suspend fun setUserName(name: String) {
+        configurationLocalDataSource.setUserName(name = name)
     }
 }

@@ -9,6 +9,7 @@ import id.buaja.sainggik.base.TestDispatcherProvider
 import id.buaja.sainggik.core.preferences.AppPreferences
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -18,7 +19,7 @@ class ConfigurationLocalDataSourceImplTest {
     private val configurationLocalDataSourceImpl by lazy {
         ConfigurationLocalDataSourceImpl(
             appPreferences = appPreferences,
-            dispatcherProvider = TestDispatcherProvider()
+            dispatcherProvider = TestDispatcherProvider(),
         )
     }
 
@@ -27,7 +28,7 @@ class ConfigurationLocalDataSourceImplTest {
         every {
             appPreferences.getBoolean(
                 key = "onboarding_completed",
-                defaultValue = false
+                defaultValue = false,
             )
         } returns false
 
@@ -37,7 +38,7 @@ class ConfigurationLocalDataSourceImplTest {
         verify(mode = VerifyMode.exactly(1)) {
             appPreferences.getBoolean(
                 key = "onboarding_completed",
-                defaultValue = false
+                defaultValue = false,
             )
         }
     }
@@ -47,7 +48,7 @@ class ConfigurationLocalDataSourceImplTest {
         every {
             appPreferences.getBoolean(
                 key = "onboarding_completed",
-                defaultValue = false
+                defaultValue = false,
             )
         } returns true
 
@@ -61,7 +62,7 @@ class ConfigurationLocalDataSourceImplTest {
         every {
             appPreferences.putBoolean(
                 key = "onboarding_completed",
-                value = true
+                value = true,
             )
         } returns Unit
 
@@ -70,8 +71,46 @@ class ConfigurationLocalDataSourceImplTest {
         verify(mode = VerifyMode.exactly(1)) {
             appPreferences.putBoolean(
                 key = "onboarding_completed",
-                value = true
+                value = true,
             )
+        }
+    }
+
+    @Test
+    fun `when get and set payday should delegate to preferences`() = runTest {
+        every {
+            appPreferences.getInt(
+                key = "payday",
+                defaultValue = 1,
+            )
+        } returns 26
+        every { appPreferences.putInt(key = "payday", value = 26) } returns Unit
+
+        configurationLocalDataSourceImpl.setPayday(day = 26)
+        val result = configurationLocalDataSourceImpl.getPayday()
+
+        assertEquals(26, result)
+        verify(mode = VerifyMode.exactly(1)) {
+            appPreferences.putInt(key = "payday", value = 26)
+        }
+    }
+
+    @Test
+    fun `when get and set user name should delegate to preferences`() = runTest {
+        every {
+            appPreferences.getString(
+                key = "user_name",
+                defaultValue = "",
+            )
+        } returns "Raka"
+        every { appPreferences.putString(key = "user_name", value = "Raka") } returns Unit
+
+        configurationLocalDataSourceImpl.setUserName(name = "Raka")
+        val result = configurationLocalDataSourceImpl.getUserName()
+
+        assertEquals("Raka", result)
+        verify(mode = VerifyMode.exactly(1)) {
+            appPreferences.putString(key = "user_name", value = "Raka")
         }
     }
 }

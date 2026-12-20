@@ -93,6 +93,62 @@ object DateTimeHelper {
         }
     }
 
+    fun getCyclePeriod(
+        payday: Int,
+        referenceDate: LocalDate = getCurrentLocalDate(),
+    ): CyclePeriod {
+        val startDay = payday.coerceIn(1, daysInMonth(referenceDate.year, referenceDate.month))
+        val startDate = LocalDate(
+            year = referenceDate.year,
+            month = referenceDate.month,
+            day = startDay,
+        )
+        val nextMonth = startDate.plus(value = 1, unit = DateTimeUnit.MONTH)
+        val nextPaydayDay = payday.coerceIn(1, daysInMonth(nextMonth.year, nextMonth.month))
+        val endDate = LocalDate(
+            year = nextMonth.year,
+            month = nextMonth.month,
+            day = nextPaydayDay,
+        ).minus(value = 1, unit = DateTimeUnit.DAY)
+
+        return CyclePeriod(
+            startDate = startDate,
+            endDate = endDate,
+        )
+    }
+
+    fun getActiveCyclePeriod(
+        payday: Int,
+        referenceDate: LocalDate = getCurrentLocalDate(),
+    ): CyclePeriod {
+        val currentMonthPayday = payday.coerceIn(1, daysInMonth(referenceDate.year, referenceDate.month))
+        val cycleAnchorDate = if (referenceDate.day >= currentMonthPayday) {
+            referenceDate
+        } else {
+            referenceDate.minus(value = 1, unit = DateTimeUnit.MONTH)
+        }
+
+        return getCyclePeriod(
+            payday = payday,
+            referenceDate = cycleAnchorDate,
+        )
+    }
+
+    private fun daysInMonth(
+        year: Int,
+        month: Month,
+    ): Int {
+        val firstOfMonth = LocalDate(
+            year = year,
+            month = month,
+            day = 1,
+        )
+        return firstOfMonth
+            .plus(value = 1, unit = DateTimeUnit.MONTH)
+            .minus(value = 1, unit = DateTimeUnit.DAY)
+            .day
+    }
+
     object Formats {
         val DATE: DateTimeFormat<LocalDate> = LocalDate.Format {
             year()

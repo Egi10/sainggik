@@ -1,6 +1,7 @@
 package id.buaja.sainggik.di
 
 import id.buaja.sainggik.feature.home.HomeViewModel
+import id.buaja.sainggik.feature.onboarding.OnboardingViewModel
 import id.buaja.sainggik.feature.planning.budget.list.ListBudgetViewModel
 import id.buaja.sainggik.feature.planning.budget.manage.ManageBudgetViewModel
 import id.buaja.sainggik.feature.planning.category.CategoryViewModel
@@ -15,6 +16,7 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::SplashViewModel)
+    viewModelOf(::OnboardingViewModel)
 
     viewModelOf(::SavingViewModel)
     viewModelOf(::PlanningViewModel)

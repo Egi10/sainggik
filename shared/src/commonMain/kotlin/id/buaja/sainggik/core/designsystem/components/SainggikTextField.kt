@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package id.buaja.sainggik.core.designsystem.components
 
 import androidx.compose.foundation.background
@@ -16,14 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.KeyboardActionHandler
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
@@ -31,12 +25,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,8 +49,6 @@ import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
 import id.buaja.sainggik.core.designsystem.icon.collection.Dropdown
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 
 @Immutable
 data class SainggikTextFieldColors(
@@ -77,13 +67,35 @@ data class SainggikTextFieldColors(
     val supportingTextColor: Color,
     val errorSupportingTextColor: Color,
     val iconColor: Color,
-    val focusedIconColor: Color
+    val focusedIconColor: Color,
 )
 
+enum class SainggikTextFieldSize(
+    val minHeight: Dp,
+    val verticalPadding: Dp,
+) {
+    Small(
+        minHeight = SainggikTextFieldDefaults.SmallMinHeight,
+        verticalPadding = 8.dp,
+    ),
+    Medium(
+        minHeight = SainggikTextFieldDefaults.MediumMinHeight,
+        verticalPadding = 12.dp,
+    ),
+}
+
 object SainggikTextFieldDefaults {
-    val MinHeight = 56.dp
+    val SmallMinHeight = 38.dp
+    val MediumMinHeight = 45.dp
     val TextAreaMinHeight = 144.dp
-    val SearchMinHeight = 48.dp
+
+    @Composable
+    fun textStyle(size: SainggikTextFieldSize): TextStyle = when (size) {
+        SainggikTextFieldSize.Small -> SainggikTheme.typography.bodyMedium
+        SainggikTextFieldSize.Medium -> SainggikTheme.typography.bodyMedium.copy(
+            lineHeight = 14.sp,
+        )
+    }
 
     @Composable
     fun colors(
@@ -102,7 +114,7 @@ object SainggikTextFieldDefaults {
         supportingTextColor: Color = SainggikTheme.colors.onSurfaceVariant,
         errorSupportingTextColor: Color = SainggikTheme.colors.error,
         iconColor: Color = SainggikTheme.colors.onSurfaceVariant,
-        focusedIconColor: Color = SainggikTheme.colors.primary
+        focusedIconColor: Color = SainggikTheme.colors.primary,
     ): SainggikTextFieldColors = SainggikTextFieldColors(
         containerColor = containerColor,
         disabledContainerColor = disabledContainerColor,
@@ -119,359 +131,10 @@ object SainggikTextFieldDefaults {
         supportingTextColor = supportingTextColor,
         errorSupportingTextColor = errorSupportingTextColor,
         iconColor = iconColor,
-        focusedIconColor = focusedIconColor
+        focusedIconColor = focusedIconColor,
     )
 }
 
-@Composable
-fun SainggikTextField(
-    state: TextFieldState,
-    label: String,
-    placeholder: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null,
-    supportingText: String? = null,
-    isError: Boolean = false,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
-) {
-    BasicSainggikTextField(
-        modifier = modifier,
-        state = state,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        lineLimits = lineLimits,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        inputTransformation = inputTransformation,
-        outputTransformation = outputTransformation,
-        supportingText = supportingText,
-        isError = isError,
-        colors = colors
-    )
-}
-
-@Composable
-fun SainggikNominalTextField(
-    state: TextFieldState,
-    label: String,
-    modifier: Modifier = Modifier,
-    placeholder: String = "0",
-    prefix: String = "Rp",
-    enabled: Boolean = true,
-    isError: Boolean = false,
-    supportingText: String? = null,
-    keyboardOptions: KeyboardOptions = KeyboardOptions(
-        keyboardType = KeyboardType.Number
-    ),
-    onKeyboardAction: KeyboardActionHandler? = null,
-    inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
-) {
-    BasicSainggikTextField(
-        modifier = modifier,
-        state = state,
-        label = label,
-        placeholder = placeholder,
-        prefix = prefix,
-        enabled = enabled,
-        lineLimits = TextFieldLineLimits.SingleLine,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        inputTransformation = inputTransformation,
-        outputTransformation = outputTransformation,
-        supportingText = supportingText,
-        isError = isError,
-        colors = colors,
-        inputTextStyle = SainggikTheme.typography.monoMedium.copy(
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Normal
-        )
-    )
-}
-
-@Composable
-fun SainggikSearchField(
-    state: TextFieldState,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Cari transaksi atau kantong...",
-    enabled: Boolean = true,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
-) {
-    var isFocused by remember {
-        mutableStateOf(
-            value = false
-        )
-    }
-    val borderColor = if (isFocused) {
-        colors.focusedBorderColor
-    } else {
-        colors.borderColor
-    }
-
-    BasicTextField(
-        modifier = modifier
-            .onFocusChanged {
-                isFocused = it.isFocused
-            },
-        state = state,
-        enabled = enabled,
-        lineLimits = TextFieldLineLimits.SingleLine,
-        textStyle = SainggikTheme.typography.bodyMedium.copy(
-            color = if (enabled) {
-                colors.textColor
-            } else {
-                colors.disabledTextColor
-            }
-        ),
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        cursorBrush = SolidColor(
-            value = colors.cursorColor
-        ),
-        decorator = { innerTextField ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(
-                        minHeight = SainggikTextFieldDefaults.SearchMinHeight
-                    )
-                    .background(
-                        color = if (enabled) {
-                            colors.containerColor
-                        } else {
-                            colors.disabledContainerColor
-                        },
-                        shape = SainggikTheme.shapes.full
-                    )
-                    .border(
-                        width = if (isFocused) {
-                            1.5.dp
-                        } else {
-                            1.dp
-                        },
-                        color = borderColor,
-                        shape = SainggikTheme.shapes.full
-                    )
-                    .padding(
-                        horizontal = 16.dp
-                    ),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    modifier = Modifier
-                        .size(20.dp),
-                    imageVector = Icons.Rounded.Search,
-                    contentDescription = "Cari",
-                    tint = if (isFocused) {
-                        colors.focusedIconColor
-                    } else {
-                        colors.iconColor
-                    }
-                )
-
-                Spacer(
-                    modifier = Modifier
-                        .width(SainggikTheme.spacing.gutterMd)
-                )
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f),
-                    contentAlignment = Alignment.CenterStart
-                ) {
-                    if (state.text.isEmpty()) {
-                        Text(
-                            text = placeholder,
-                            style = SainggikTheme.typography.bodyMedium,
-                            color = colors.placeholderColor
-                        )
-                    }
-
-                    innerTextField()
-                }
-
-                if (state.text.isNotEmpty() && enabled) {
-                    Spacer(
-                        modifier = Modifier
-                            .width(SainggikTheme.spacing.gutterSm)
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .size(24.dp)
-                            .clip(
-                                shape = SainggikTheme.shapes.full
-                            )
-                            .rippleClickable(
-                                onClick = {
-                                    state.clearText()
-                                },
-                                role = Role.Button
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            modifier = Modifier
-                                .size(16.dp),
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = "Hapus pencarian",
-                            tint = colors.iconColor
-                        )
-                    }
-                }
-            }
-        }
-    )
-}
-
-@Composable
-fun SainggikTextAreaField(
-    state: TextFieldState,
-    label: String,
-    placeholder: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    supportingText: String? = null,
-    isError: Boolean = false,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
-) {
-    BasicSainggikTextField(
-        modifier = modifier,
-        state = state,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        isTextArea = true,
-        lineLimits = TextFieldLineLimits.MultiLine(),
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        supportingText = supportingText,
-        isError = isError,
-        colors = colors
-    )
-}
-
-@Composable
-fun SainggikSelectableTextField(
-    value: String,
-    label: String,
-    placeholder: String,
-    trailingIcon: ImageVector,
-    onTrailingIconClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
-) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterSm
-        )
-    ) {
-        Text(
-            text = label,
-            style = SainggikTheme.typography.labelLarge,
-            color = colors.labelColor
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .defaultMinSize(
-                    minHeight = SainggikTextFieldDefaults.MinHeight
-                )
-                .clip(
-                    shape = SainggikTheme.shapes.medium
-                )
-                .background(
-                    color = if (enabled) {
-                        colors.containerColor
-                    } else {
-                        colors.disabledContainerColor
-                    },
-                    shape = SainggikTheme.shapes.medium
-                )
-                .border(
-                    width = 1.dp,
-                    color = colors.borderColor,
-                    shape = SainggikTheme.shapes.medium
-                )
-                .then(
-                    if (enabled) {
-                        Modifier.rippleClickable(
-                            onClick = onTrailingIconClick
-                        )
-                    } else {
-                        Modifier
-                    }
-                )
-                .padding(
-                    start = 16.dp
-                ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(
-                        vertical = 16.dp
-                    ),
-                contentAlignment = Alignment.CenterStart
-            ) {
-                Text(
-                    text = value.ifEmpty {
-                        placeholder
-                    },
-                    style = SainggikTheme.typography.bodyLarge,
-                    color = when {
-                        value.isEmpty() -> colors.placeholderColor
-                        enabled -> colors.textColor
-                        else -> colors.disabledTextColor
-                    }
-                )
-            }
-
-            Box(
-                modifier = Modifier
-                    .clip(
-                        shape = RoundedCornerShape(
-                            topEnd = 12.dp,
-                            bottomEnd = 12.dp
-                        )
-                    )
-                    .defaultMinSize(
-                        minWidth = 44.dp,
-                        minHeight = SainggikTextFieldDefaults.MinHeight
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = trailingIcon,
-                    contentDescription = label,
-                    tint = colors.iconColor
-                )
-            }
-        }
-    }
-}
-
-@Suppress("DEPRECATION")
-@Deprecated(
-    message = "Gunakan SainggikTextField(state: TextFieldState, ...) berbasis TextFieldState."
-)
 @Composable
 fun SainggikTextField(
     value: String,
@@ -479,6 +142,9 @@ fun SainggikTextField(
     label: String,
     placeholder: String,
     modifier: Modifier = Modifier,
+    size: SainggikTextFieldSize = SainggikTextFieldSize.Medium,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
     singleLine: Boolean = false,
     maxLines: Int = if (singleLine) {
         1
@@ -491,56 +157,202 @@ fun SainggikTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     supportingText: String? = null,
     isError: Boolean = false,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
+    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
 ) {
-    if (visualTransformation == VisualTransformation.None) {
-        val state = rememberSyncedTextFieldState(
-            value = value,
-            onValueChange = onValueChange
-        )
-        val lineLimits = if (singleLine) {
-            TextFieldLineLimits.SingleLine
-        } else {
-            TextFieldLineLimits.MultiLine(
-                minHeightInLines = minLines,
-                maxHeightInLines = maxLines
-            )
-        }
-
-        SainggikTextField(
-            modifier = modifier,
-            state = state,
-            label = label,
-            placeholder = placeholder,
-            lineLimits = lineLimits,
-            keyboardOptions = keyboardOptions,
-            supportingText = supportingText,
-            isError = isError,
-            colors = colors
-        )
-    } else {
-        LegacyVisualTransformationTextField(
-            modifier = modifier,
-            value = value,
-            onValueChange = onValueChange,
-            label = label,
-            placeholder = placeholder,
-            singleLine = singleLine,
-            maxLines = maxLines,
-            minLines = minLines,
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            visualTransformation = visualTransformation,
-            supportingText = supportingText,
-            isError = isError,
-            colors = colors
-        )
-    }
+    BasicSainggikTextField(
+        modifier = modifier,
+        value = value,
+        onValueChange = onValueChange,
+        label = label,
+        placeholder = placeholder,
+        size = size,
+        enabled = enabled,
+        readOnly = readOnly,
+        singleLine = singleLine,
+        maxLines = maxLines,
+        minLines = minLines,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        visualTransformation = visualTransformation,
+        supportingText = supportingText,
+        isError = isError,
+        colors = colors,
+    )
 }
 
-@Deprecated(
-    message = "Gunakan SainggikTextAreaField(state: TextFieldState, ...) berbasis TextFieldState."
-)
+@Composable
+fun SainggikNominalTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    size: SainggikTextFieldSize = SainggikTextFieldSize.Medium,
+    placeholder: String = "0",
+    prefix: String = "Rp",
+    enabled: Boolean = true,
+    isError: Boolean = false,
+    supportingText: String? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Number,
+    ),
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
+) {
+    BasicSainggikTextField(
+        modifier = modifier,
+        value = value,
+        onValueChange = onValueChange,
+        label = label,
+        placeholder = placeholder,
+        size = size,
+        prefix = prefix,
+        enabled = enabled,
+        singleLine = true,
+        maxLines = 1,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        visualTransformation = visualTransformation,
+        supportingText = supportingText,
+        isError = isError,
+        colors = colors,
+        inputTextStyle = SainggikTheme.typography.monoMedium.copy(
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Normal,
+        ),
+    )
+}
+
+@Composable
+fun SainggikSearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    size: SainggikTextFieldSize = SainggikTextFieldSize.Small,
+    placeholder: String = "Cari transaksi atau kantong...",
+    enabled: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
+) {
+    var isFocused by remember {
+        mutableStateOf(value = false)
+    }
+    val borderColor = if (isFocused) {
+        colors.focusedBorderColor
+    } else {
+        colors.borderColor
+    }
+    val inputTextStyle = SainggikTextFieldDefaults.textStyle(size = size)
+
+    BasicTextField(
+        modifier = modifier
+            .onFocusChanged {
+                isFocused = it.isFocused
+            },
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        singleLine = true,
+        textStyle = inputTextStyle.copy(
+            color = if (enabled) {
+                colors.textColor
+            } else {
+                colors.disabledTextColor
+            },
+        ),
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        cursorBrush = SolidColor(value = colors.cursorColor),
+        decorationBox = { innerTextField ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(
+                        minHeight = size.minHeight,
+                    )
+                    .background(
+                        color = if (enabled) {
+                            colors.containerColor
+                        } else {
+                            colors.disabledContainerColor
+                        },
+                        shape = SainggikTheme.shapes.full,
+                    )
+                    .border(
+                        width = if (isFocused) {
+                            1.5.dp
+                        } else {
+                            1.dp
+                        },
+                        color = borderColor,
+                        shape = SainggikTheme.shapes.full,
+                    )
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    modifier = Modifier.size(18.dp),
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = "Cari",
+                    tint = if (isFocused) {
+                        colors.focusedIconColor
+                    } else {
+                        colors.iconColor
+                    },
+                )
+
+                Spacer(
+                    modifier = Modifier.width(SainggikTheme.spacing.gutterMd),
+                )
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(vertical = size.verticalPadding),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (value.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            style = inputTextStyle,
+                            color = colors.placeholderColor,
+                        )
+                    }
+
+                    innerTextField()
+                }
+
+                if (value.isNotEmpty() && enabled) {
+                    Spacer(
+                        modifier = Modifier.width(SainggikTheme.spacing.gutterSm),
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .clip(shape = SainggikTheme.shapes.full)
+                            .rippleClickable(
+                                onClick = {
+                                    onValueChange("")
+                                },
+                                role = Role.Button,
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Hapus pencarian",
+                            tint = colors.iconColor,
+                        )
+                    }
+                }
+            }
+        },
+    )
+}
+
 @Composable
 fun SainggikTextAreaField(
     value: String,
@@ -548,80 +360,163 @@ fun SainggikTextAreaField(
     label: String,
     placeholder: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    minLines: Int = 1,
+    maxLines: Int = Int.MAX_VALUE,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    @Suppress("UNUSED_PARAMETER") keyboardActions: KeyboardActions = KeyboardActions.Default,
-    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors()
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    supportingText: String? = null,
+    isError: Boolean = false,
+    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
 ) {
-    val state = rememberSyncedTextFieldState(
-        value = value,
-        onValueChange = onValueChange
-    )
-
-    SainggikTextAreaField(
+    BasicSainggikTextField(
         modifier = modifier,
-        state = state,
+        value = value,
+        onValueChange = onValueChange,
         label = label,
         placeholder = placeholder,
+        enabled = enabled,
+        isTextArea = true,
+        singleLine = false,
+        minLines = minLines,
+        maxLines = maxLines,
         keyboardOptions = keyboardOptions,
-        colors = colors
+        keyboardActions = keyboardActions,
+        supportingText = supportingText,
+        isError = isError,
+        colors = colors,
+        inputTextStyle = SainggikTheme.typography.bodyMedium,
     )
 }
 
 @Composable
-private fun rememberSyncedTextFieldState(
+fun SainggikSelectableTextField(
     value: String,
-    onValueChange: (String) -> Unit
-): TextFieldState {
-    val state = rememberTextFieldState(
-        initialText = value
-    )
+    label: String,
+    placeholder: String,
+    trailingIcon: ImageVector,
+    onTrailingIconClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    size: SainggikTextFieldSize = SainggikTextFieldSize.Medium,
+    enabled: Boolean = true,
+    colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
+) {
+    val inputTextStyle = SainggikTextFieldDefaults.textStyle(size = size)
 
-    LaunchedEffect(value) {
-        if (state.text.toString() != value) {
-            state.setTextAndPlaceCursorAtEnd(value)
-        }
-    }
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(
+            space = SainggikTheme.spacing.gutterSm,
+        ),
+    ) {
+        Text(
+            text = label,
+            style = SainggikTheme.typography.labelLarge,
+            color = colors.labelColor,
+        )
 
-    LaunchedEffect(state) {
-        snapshotFlow {
-            state.text.toString()
-        }
-            .drop(1)
-            .distinctUntilChanged()
-            .collect { currentText ->
-                if (currentText != value) {
-                    onValueChange(currentText)
-                }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(
+                    minHeight = size.minHeight,
+                )
+                .clip(shape = SainggikTheme.shapes.medium)
+                .background(
+                    color = if (enabled) {
+                        colors.containerColor
+                    } else {
+                        colors.disabledContainerColor
+                    },
+                    shape = SainggikTheme.shapes.medium,
+                )
+                .border(
+                    width = 1.dp,
+                    color = colors.borderColor,
+                    shape = SainggikTheme.shapes.medium,
+                )
+                .then(
+                    if (enabled) {
+                        Modifier.rippleClickable(
+                            onClick = onTrailingIconClick,
+                        )
+                    } else {
+                        Modifier
+                    },
+                )
+                .padding(start = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(vertical = size.verticalPadding),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = value.ifEmpty { placeholder },
+                    style = inputTextStyle,
+                    color = when {
+                        value.isEmpty() -> colors.placeholderColor
+                        enabled -> colors.textColor
+                        else -> colors.disabledTextColor
+                    },
+                )
             }
-    }
 
-    return state
+            Box(
+                modifier = Modifier
+                    .clip(
+                        shape = RoundedCornerShape(
+                            topEnd = 12.dp,
+                            bottomEnd = 12.dp,
+                        ),
+                    )
+                    .defaultMinSize(
+                        minWidth = size.minHeight,
+                        minHeight = size.minHeight,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = trailingIcon,
+                    contentDescription = label,
+                    tint = colors.iconColor,
+                )
+            }
+        }
+    }
 }
 
 @Composable
 private fun BasicSainggikTextField(
-    state: TextFieldState,
+    value: String,
+    onValueChange: (String) -> Unit,
     label: String,
     placeholder: String,
     colors: SainggikTextFieldColors,
     modifier: Modifier = Modifier,
+    size: SainggikTextFieldSize = SainggikTextFieldSize.Medium,
     prefix: String? = null,
     enabled: Boolean = true,
     readOnly: Boolean = false,
     isTextArea: Boolean = false,
-    lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
+    singleLine: Boolean = false,
+    maxLines: Int = if (singleLine) {
+        1
+    } else {
+        Int.MAX_VALUE
+    },
+    minLines: Int = 1,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
     supportingText: String? = null,
     isError: Boolean = false,
-    inputTextStyle: TextStyle = SainggikTheme.typography.bodyLarge
+    inputTextStyle: TextStyle = SainggikTextFieldDefaults.textStyle(size = size),
 ) {
     var isFocused by remember {
-        mutableStateOf(
-            value = false
-        )
+        mutableStateOf(value = false)
     }
 
     val borderColor = when {
@@ -638,8 +533,8 @@ private fun BasicSainggikTextField(
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterSm
-        )
+            space = SainggikTheme.spacing.gutterSm,
+        ),
     ) {
         Text(
             text = label,
@@ -648,118 +543,7 @@ private fun BasicSainggikTextField(
                 colors.errorLabelColor
             } else {
                 colors.labelColor
-            }
-        )
-
-        BasicTextField(
-            modifier = Modifier
-                .onFocusChanged {
-                    isFocused = it.isFocused
-                },
-            state = state,
-            enabled = enabled,
-            readOnly = readOnly,
-            inputTransformation = inputTransformation,
-            textStyle = inputTextStyle.copy(
-                color = if (enabled) {
-                    colors.textColor
-                } else {
-                    colors.disabledTextColor
-                }
-            ),
-            keyboardOptions = keyboardOptions,
-            onKeyboardAction = onKeyboardAction,
-            lineLimits = lineLimits,
-            outputTransformation = outputTransformation,
-            cursorBrush = SolidColor(
-                value = if (isError) {
-                    colors.errorCursorColor
-                } else {
-                    colors.cursorColor
-                }
-            ),
-            decorator = { innerTextField ->
-                SainggikTextFieldContainer(
-                    isEmpty = state.text.isEmpty(),
-                    placeholder = placeholder,
-                    prefix = prefix,
-                    enabled = enabled,
-                    isTextArea = isTextArea,
-                    colors = colors,
-                    borderColor = borderColor,
-                    borderWidth = borderWidth,
-                    inputTextStyle = inputTextStyle,
-                    innerTextField = innerTextField
-                )
-            }
-        )
-
-        supportingText?.let {
-            Text(
-                text = it,
-                style = SainggikTheme.typography.bodySmall,
-                color = if (isError) {
-                    colors.errorSupportingTextColor
-                } else {
-                    colors.supportingTextColor
-                }
-            )
-        }
-    }
-}
-
-@Suppress("DEPRECATION")
-@Composable
-private fun LegacyVisualTransformationTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    placeholder: String,
-    colors: SainggikTextFieldColors,
-    modifier: Modifier = Modifier,
-    singleLine: Boolean = false,
-    maxLines: Int = if (singleLine) {
-        1
-    } else {
-        Int.MAX_VALUE
-    },
-    minLines: Int = 1,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    supportingText: String? = null,
-    isError: Boolean = false
-) {
-    var isFocused by remember {
-        mutableStateOf(
-            value = false
-        )
-    }
-    val borderColor = when {
-        isError -> colors.errorBorderColor
-        isFocused -> colors.focusedBorderColor
-        else -> colors.borderColor
-    }
-    val borderWidth = if (isError || isFocused) {
-        1.5.dp
-    } else {
-        1.dp
-    }
-
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterSm
-        )
-    ) {
-        Text(
-            text = label,
-            style = SainggikTheme.typography.labelLarge,
-            color = if (isError) {
-                colors.errorLabelColor
-            } else {
-                colors.labelColor
-            }
+            },
         )
 
         BasicTextField(
@@ -769,8 +553,14 @@ private fun LegacyVisualTransformationTextField(
                 },
             value = value,
             onValueChange = onValueChange,
-            textStyle = SainggikTheme.typography.bodyLarge.copy(
-                color = colors.textColor
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = inputTextStyle.copy(
+                color = if (enabled) {
+                    colors.textColor
+                } else {
+                    colors.disabledTextColor
+                },
             ),
             singleLine = singleLine,
             maxLines = maxLines,
@@ -783,22 +573,23 @@ private fun LegacyVisualTransformationTextField(
                     colors.errorCursorColor
                 } else {
                     colors.cursorColor
-                }
+                },
             ),
             decorationBox = { innerTextField ->
                 SainggikTextFieldContainer(
                     isEmpty = value.isEmpty(),
                     placeholder = placeholder,
-                    prefix = null,
-                    enabled = true,
-                    isTextArea = false,
+                    size = size,
+                    prefix = prefix,
+                    enabled = enabled,
+                    isTextArea = isTextArea,
                     colors = colors,
                     borderColor = borderColor,
                     borderWidth = borderWidth,
-                    inputTextStyle = SainggikTheme.typography.bodyLarge,
-                    innerTextField = innerTextField
+                    inputTextStyle = inputTextStyle,
+                    innerTextField = innerTextField,
                 )
-            }
+            },
         )
 
         supportingText?.let {
@@ -809,7 +600,7 @@ private fun LegacyVisualTransformationTextField(
                     colors.errorSupportingTextColor
                 } else {
                     colors.supportingTextColor
-                }
+                },
             )
         }
     }
@@ -819,6 +610,7 @@ private fun LegacyVisualTransformationTextField(
 private fun SainggikTextFieldContainer(
     isEmpty: Boolean,
     placeholder: String,
+    size: SainggikTextFieldSize,
     prefix: String?,
     enabled: Boolean,
     isTextArea: Boolean,
@@ -826,7 +618,7 @@ private fun SainggikTextFieldContainer(
     borderColor: Color,
     borderWidth: Dp,
     inputTextStyle: TextStyle,
-    innerTextField: @Composable () -> Unit
+    innerTextField: @Composable () -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -835,8 +627,8 @@ private fun SainggikTextFieldContainer(
                 minHeight = if (isTextArea) {
                     SainggikTextFieldDefaults.TextAreaMinHeight
                 } else {
-                    SainggikTextFieldDefaults.MinHeight
-                }
+                    size.minHeight
+                },
             )
             .background(
                 color = if (enabled) {
@@ -844,56 +636,49 @@ private fun SainggikTextFieldContainer(
                 } else {
                     colors.disabledContainerColor
                 },
-                shape = SainggikTheme.shapes.medium
+                shape = SainggikTheme.shapes.medium,
             )
             .border(
                 width = borderWidth,
                 color = borderColor,
-                shape = SainggikTheme.shapes.medium
+                shape = SainggikTheme.shapes.medium,
             ),
         contentAlignment = if (isTextArea) {
             Alignment.TopStart
         } else {
             Alignment.CenterStart
-        }
+        },
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    horizontal = 16.dp
-                ),
+                .padding(horizontal = 16.dp),
             verticalAlignment = if (isTextArea) {
                 Alignment.Top
             } else {
                 Alignment.CenterVertically
-            }
+            },
         ) {
             prefix?.let {
                 Text(
-                    modifier = Modifier
-                        .padding(
-                            end = SainggikTheme.spacing.gutterSm
-                        ),
+                    modifier = Modifier.padding(end = SainggikTheme.spacing.gutterSm),
                     text = it,
                     style = SainggikTheme.typography.labelLarge,
-                    color = colors.iconColor
+                    color = colors.iconColor,
                 )
             }
 
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(
-                        vertical = 16.dp
-                    ),
-                contentAlignment = Alignment.CenterStart
+                    .padding(vertical = size.verticalPadding),
+                contentAlignment = Alignment.CenterStart,
             ) {
                 if (isEmpty) {
                     Text(
                         text = placeholder,
                         style = inputTextStyle,
-                        color = colors.placeholderColor
+                        color = colors.placeholderColor,
                     )
                 }
 
@@ -907,41 +692,47 @@ private fun SainggikTextFieldContainer(
 @Composable
 private fun SainggikTextFieldPreview() {
     SainggikTheme {
-        val searchState = rememberTextFieldState()
-        val nominalState = rememberTextFieldState(
-            initialText = "8.450.000"
-        )
-        val nameState = rememberTextFieldState()
-        val notesState = rememberTextFieldState()
+        var searchQuery by remember { mutableStateOf("") }
+        var nominal by remember { mutableStateOf("8.450.000") }
+        var name by remember { mutableStateOf("") }
+        var compactName by remember { mutableStateOf("") }
+        var notes by remember { mutableStateOf("") }
 
         Column(
             modifier = Modifier
-                .background(
-                    color = SainggikTheme.colors.surfaceContainerLow
-                )
-                .padding(
-                    all = SainggikTheme.spacing.pageMargin
-                ),
+                .background(color = SainggikTheme.colors.surfaceContainerLow)
+                .padding(all = SainggikTheme.spacing.pageMargin),
             verticalArrangement = Arrangement.spacedBy(
-                space = SainggikTheme.spacing.gutterLg
-            )
+                space = SainggikTheme.spacing.gutterLg,
+            ),
         ) {
             SainggikSearchField(
-                state = searchState
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
             )
 
             SainggikNominalTextField(
-                state = nominalState,
+                value = nominal,
+                onValueChange = { nominal = it },
                 label = "Nominal Transaksi",
-                supportingText = "Masukkan nominal dalam Rupiah"
+                supportingText = "Masukkan nominal dalam Rupiah",
             )
 
             SainggikTextField(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                state = nameState,
-                label = "Nama Kantong",
-                placeholder = "Contoh: Dana Darurat"
+                modifier = Modifier.fillMaxWidth(),
+                value = name,
+                onValueChange = { name = it },
+                label = "Nama Kantong (Medium 45dp)",
+                placeholder = "Contoh: Dana Darurat",
+            )
+
+            SainggikTextField(
+                modifier = Modifier.fillMaxWidth(),
+                value = compactName,
+                onValueChange = { compactName = it },
+                size = SainggikTextFieldSize.Small,
+                label = "Nama Panggilan (Small 38dp)",
+                placeholder = "Contoh: Raka",
             )
 
             SainggikSelectableTextField(
@@ -949,13 +740,14 @@ private fun SainggikTextFieldPreview() {
                 label = "Kategori",
                 placeholder = "Pilih kategori",
                 trailingIcon = SainggikIcon.Dropdown,
-                onTrailingIconClick = {}
+                onTrailingIconClick = {},
             )
 
             SainggikTextAreaField(
-                state = notesState,
+                value = notes,
+                onValueChange = { notes = it },
                 label = "Catatan",
-                placeholder = "Tambahkan keterangan transaksi..."
+                placeholder = "Tambahkan keterangan transaksi...",
             )
         }
     }
