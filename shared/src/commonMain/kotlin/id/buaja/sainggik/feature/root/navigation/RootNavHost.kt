@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import id.buaja.sainggik.feature.activity.navigation.activityScreen
+import id.buaja.sainggik.feature.budget.navigation.budgetScreen
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
@@ -15,6 +17,7 @@ import id.buaja.sainggik.feature.planning.budget.manage.navigation.ManageBudgetD
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToManageBudget
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
+import id.buaja.sainggik.feature.pocket.navigation.pocketScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
 import id.buaja.sainggik.feature.saving.navigation.savingSection
@@ -81,6 +84,12 @@ fun RootNavHost(
 
             }
         )
+
+        activityScreen()
+
+        budgetScreen()
+
+        pocketScreen()
 
         transactionsSection(
             onTransactionsDestination = {

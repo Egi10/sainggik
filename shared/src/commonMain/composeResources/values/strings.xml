@@ -10,6 +10,7 @@
     <string name="title_transactions">Transaksi</string>
     <string name="title_onboarding_payday">Kapan Biasanya Kamu Gajian?</string>
     <string name="title_onboarding_select_payday">Pilih Tanggal Gajian</string>
+    <string name="title_coming_soon">Fitur Ini Segera Hadir</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -27,6 +28,7 @@
     <string name="label_onboarding_first_cycle">Periode Siklus Pertamamu</string>
     <string name="label_onboarding_nickname">Nama Panggilan (Opsional)</string>
     <string name="label_payday_option">Tgl %1$d</string>
+    <string name="label_coming_soon_badge">Sedang Dikembangkan</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -44,6 +46,7 @@
     <string name="desc_onboarding_payday">Sainggik otomatis menyesuaikan siklus saldo &amp; budget sesuai tanggal gajianmu.</string>
     <string name="desc_onboarding_cycle_reset">Budget &amp; ringkasan reset otomatis tiap tanggal %1$d</string>
     <string name="desc_onboarding_select_payday">Bisa diubah kapan saja di Pengaturan</string>
+    <string name="desc_coming_soon">Tim Sainggik sedang menyiapkan pembaruan berikutnya agar pengaturan keuanganmu makin praktis dan tenang.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>

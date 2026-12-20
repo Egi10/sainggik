@@ -1,6 +1,7 @@
 package id.buaja.sainggik.core.designsystem.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,12 +10,12 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -22,9 +23,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -53,8 +52,7 @@ data class SainggikNavigationBarColors(
 )
 
 object SainggikNavigationBarDefaults {
-    val MinHeight = 72.dp
-    val Elevation = 12.dp
+    val MinHeight = 61.dp
 
     @Composable
     fun colors(
@@ -80,61 +78,56 @@ fun SainggikNavigationBar(
     modifier: Modifier = Modifier,
     colors: SainggikNavigationBarColors = SainggikNavigationBarDefaults.colors()
 ) {
-    Surface(
+    Column(
         modifier = modifier
-            .shadow(
-                elevation = SainggikNavigationBarDefaults.Elevation,
-                shape = RectangleShape,
-                ambientColor = colors.shadowColor,
-                spotColor = colors.shadowColor
-            ),
-        color = colors.containerColor
+            .fillMaxWidth()
+            .background(
+                color = colors.containerColor
+            )
     ) {
-        Column {
-            HorizontalDivider(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                color = colors.dividerColor
-            )
+        HorizontalDivider(
+            modifier = Modifier
+                .fillMaxWidth(),
+            color = colors.dividerColor
+        )
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = SainggikTheme.spacing.pageMargin
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = SainggikTheme.spacing.pageMargin
+                )
+                .windowInsetsPadding(
+                    insets = WindowInsets.navigationBars
+                )
+                .defaultMinSize(
+                    minHeight = SainggikNavigationBarDefaults.MinHeight
+                )
+                .selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(
+                space = SainggikTheme.spacing.gutterSm
+            ),
+            content = {
+                items.forEach { item ->
+                    SainggikNavigationBarItem(
+                        modifier = Modifier
+                            .weight(1f)
+                            .rippleClickable(
+                                onClick = {
+                                    onItemClick.invoke(item)
+                                }
+                            )
+                            .padding(
+                                vertical = SainggikTheme.spacing.gutterMd
+                            ),
+                        icon = item.icon,
+                        label = item.label,
+                        selected = selected == item,
+                        colors = colors
                     )
-                    .windowInsetsPadding(
-                        insets = WindowInsets.navigationBars
-                    )
-                    .defaultMinSize(
-                        minHeight = SainggikNavigationBarDefaults.MinHeight
-                    )
-                    .selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(
-                    space = SainggikTheme.spacing.gutterSm
-                ),
-                content = {
-                    items.forEach { item ->
-                        SainggikNavigationBarItem(
-                            modifier = Modifier
-                                .weight(1f)
-                                .rippleClickable(
-                                    onClick = {
-                                        onItemClick.invoke(item)
-                                    }
-                                )
-                                .padding(
-                                    vertical = SainggikTheme.spacing.gutterMd
-                                ),
-                            icon = item.icon,
-                            label = item.label,
-                            selected = selected == item,
-                            colors = colors
-                        )
-                    }
                 }
-            )
-        }
+            }
+        )
     }
 }
 
@@ -160,10 +153,12 @@ fun SainggikNavigationBarItem(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterXs + 2.dp
+            space = SainggikTheme.spacing.gutterXs
         )
     ) {
         Icon(
+            modifier = Modifier
+                .size(18.dp),
             imageVector = icon,
             contentDescription = label,
             tint = animatedColor

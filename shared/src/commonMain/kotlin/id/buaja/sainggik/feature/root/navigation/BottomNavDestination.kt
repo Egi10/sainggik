@@ -2,12 +2,14 @@ package id.buaja.sainggik.feature.root.navigation
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Activity
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
 import id.buaja.sainggik.core.designsystem.icon.collection.Home
-import id.buaja.sainggik.core.designsystem.icon.collection.Transactions
+import id.buaja.sainggik.core.designsystem.icon.collection.Pocket
+import id.buaja.sainggik.feature.activity.navigation.ActivityRoute
+import id.buaja.sainggik.feature.budget.navigation.BudgetRoute
 import id.buaja.sainggik.feature.home.navigation.HomeRoute
-import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
-import id.buaja.sainggik.feature.transactions.main.navigation.TransactionsRoute
+import id.buaja.sainggik.feature.pocket.navigation.PocketRoute
 
 enum class BottomNavDestination(
     val text: String,
@@ -15,18 +17,23 @@ enum class BottomNavDestination(
     val route: Any
 ) {
     HOME(
-        text = "Home",
+        text = "Beranda",
         icon = SainggikIcon.Home,
         route = HomeRoute
     ),
-    TRANSACTION(
-        text = "Transactions",
-        icon = SainggikIcon.Transactions,
-        route = TransactionsRoute
+    ACTIVITY(
+        text = "Aktivitas",
+        icon = SainggikIcon.Activity,
+        route = ActivityRoute
     ),
     BUDGET(
-        text = "Planning",
+        text = "Budget",
         icon = SainggikIcon.Budget,
-        route = PlanningRoute
+        route = BudgetRoute
+    ),
+    POCKET(
+        text = "Kantong",
+        icon = SainggikIcon.Pocket,
+        route = PocketRoute
     )
 }
