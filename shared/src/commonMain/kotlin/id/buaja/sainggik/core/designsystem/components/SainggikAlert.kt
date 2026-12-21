@@ -11,12 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Error
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +23,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.CheckCircle
+import id.buaja.sainggik.core.designsystem.icon.collection.Close
+import id.buaja.sainggik.core.designsystem.icon.collection.ErrorOutline
+import id.buaja.sainggik.core.designsystem.icon.collection.Info
+import id.buaja.sainggik.core.designsystem.icon.collection.Warning
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 
@@ -96,10 +96,10 @@ object SainggikAlertDefaults {
         }
 
     fun icon(type: SainggikAlertType): ImageVector = when (type) {
-        SainggikAlertType.Info -> Icons.Rounded.Info
-        SainggikAlertType.Success -> Icons.Rounded.CheckCircle
-        SainggikAlertType.Warning -> Icons.Rounded.Warning
-        SainggikAlertType.Error -> Icons.Rounded.Error
+        SainggikAlertType.Info -> SainggikIcon.Info
+        SainggikAlertType.Success -> SainggikIcon.CheckCircle
+        SainggikAlertType.Warning -> SainggikIcon.Warning
+        SainggikAlertType.Error -> SainggikIcon.ErrorOutline
     }
 }
 
@@ -223,7 +223,7 @@ fun SainggikAlert(
                 Icon(
                     modifier = Modifier
                         .size(16.dp),
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = SainggikIcon.Close,
                     contentDescription = "Tutup peringatan",
                     tint = SainggikTheme.colors.onSurfaceVariant
                 )

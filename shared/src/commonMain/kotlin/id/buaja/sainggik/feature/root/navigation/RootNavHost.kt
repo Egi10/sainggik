@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
+import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
@@ -87,7 +88,25 @@ fun RootNavHost(
 
         activityScreen()
 
-        budgetScreen()
+        budgetScreen(
+            onBudgetDestination = {
+                when (it) {
+                    BudgetDestination.NavigateToAddBudget -> {
+                        navHostController.navigateToManageBudget()
+                    }
+
+                    is BudgetDestination.NavigateToEditBudget -> {
+                        navHostController.navigateToManageBudget(
+                            budgetId = it.budgetId,
+                        )
+                    }
+
+                    BudgetDestination.NavigateToHistory -> {
+                        // TODO: Navigate to budget history screen
+                    }
+                }
+            },
+        )
 
         pocketScreen()
 

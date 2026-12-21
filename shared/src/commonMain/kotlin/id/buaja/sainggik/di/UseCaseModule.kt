@@ -1,10 +1,12 @@
 package id.buaja.sainggik.di
 
+import id.buaja.sainggik.domain.usecase.budgets.CopyBudgetsToCycleUseCase
 import id.buaja.sainggik.domain.usecase.budgets.DeleteBudgetUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetByIdUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetSummariesUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetsExceedingThresholdUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetsWithCategoryUseCase
+import id.buaja.sainggik.domain.usecase.budgets.GetLatestBudgetOverviewUseCase
 import id.buaja.sainggik.domain.usecase.budgets.SetBudgetsUseCase
 import id.buaja.sainggik.domain.usecase.budgets.UpdateBudgetUseCase
 import id.buaja.sainggik.domain.usecase.categories.DeleteCategoriesUseCase
@@ -34,6 +36,8 @@ val useCaseModule = module {
     factoryOf(::UpdateBudgetUseCase)
     factoryOf(::GetBudgetByIdUseCase)
     factoryOf(::GetBudgetsExceedingThresholdUseCase)
+    factoryOf(::GetLatestBudgetOverviewUseCase)
+    factoryOf(::CopyBudgetsToCycleUseCase)
 
     factoryOf(::GetCategoriesUseCase)
     factoryOf(::GetCategoriesGroupUseCase)

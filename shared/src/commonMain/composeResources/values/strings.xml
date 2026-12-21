@@ -11,6 +11,19 @@
     <string name="title_onboarding_payday">Kapan Biasanya Kamu Gajian?</string>
     <string name="title_onboarding_select_payday">Pilih Tanggal Gajian</string>
     <string name="title_coming_soon">Fitur Ini Segera Hadir</string>
+    <string name="title_budget">Budget</string>
+    <string name="title_budget_per_category">Anggaran per Kategori</string>
+    <string name="title_budget_empty">Belum Ada Budget</string>
+    <string name="title_budget_how_it_works">Cara Kerja Budget di Sainggik</string>
+    <string name="title_budget_step_category_limit">Tentukan limit per kategori</string>
+    <string name="title_budget_step_payday_cycle">Sesuaikan siklus gajian</string>
+    <string name="title_budget_step_auto_alert">Pantau batas aman otomatis</string>
+    <string name="title_budget_cycle_ended">Siklus %1$s selesai</string>
+    <string name="title_budget_new_cycle_unset">Budget Siklus Baru Belum Diatur</string>
+    <string name="title_budget_previous_archive">Arsip Siklus Lalu</string>
+    <string name="title_error_load_data">Data Gagal Dimuat</string>
+    <string name="title_error_step_reload">Muat Ulang Halaman</string>
+    <string name="title_error_step_local_safe">Data Lokal Tetap Aman</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -29,6 +42,25 @@
     <string name="label_onboarding_nickname">Nama Panggilan (Opsional)</string>
     <string name="label_payday_option">Tgl %1$d</string>
     <string name="label_coming_soon_badge">Sedang Dikembangkan</string>
+    <string name="label_budget_history">Riwayat Budget</string>
+    <string name="label_budget_remaining_period">Sisa Budget • %1$s</string>
+    <string name="label_budget_used_percentage">%1$d% terpakai</string>
+    <string name="label_budget_spent">Sudah Terpakai</string>
+    <string name="label_budget_total_limit">Total Limit</string>
+    <string name="label_budget_reset_cycle">Reset siklus pada %1$s</string>
+    <string name="label_budget_past_history">Riwayat Lalu</string>
+    <string name="label_budget_warning_count">%1$d kategori hampir melewati limit bulan ini</string>
+    <string name="label_budget_warning_all">Semua kategori hampir melewati limit bulan ini</string>
+    <string name="label_budget_remaining_amount">Sisa %1$s</string>
+    <string name="label_budget_exceeded_amount">Melebihi %1$s</string>
+    <string name="label_budget_spent_amount">Terpakai %1$s</string>
+    <string name="label_budget_limit_amount">Limit %1$s</string>
+    <string name="label_budget_not_set">Belum diatur</string>
+    <string name="label_budget_total_spent">Total Terpakai</string>
+    <string name="label_budget_saved_remaining">Sisa Hemat</string>
+    <string name="label_budget_over_limit">Melebihi Limit</string>
+    <string name="label_error_load_data_badge">Gangguan Memuat Data</string>
+    <string name="label_error_try_steps">Yang Bisa Kamu Coba</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -47,20 +79,38 @@
     <string name="desc_onboarding_cycle_reset">Budget &amp; ringkasan reset otomatis tiap tanggal %1$d</string>
     <string name="desc_onboarding_select_payday">Bisa diubah kapan saja di Pengaturan</string>
     <string name="desc_coming_soon">Tim Sainggik sedang menyiapkan pembaruan berikutnya agar pengaturan keuanganmu makin praktis dan tenang.</string>
+    <string name="desc_budget_empty">Atur batas pengeluaran bulanan untuk tiap kategori agar keuanganmu lebih terkendali sejak hari pertama.</string>
+    <string name="desc_budget_step_category_limit">Pisahkan anggaran makan, transportasi, tagihan, hingga hiburan.</string>
+    <string name="desc_budget_step_payday_cycle">Atur periode fleksibel per bulan, dan budget lama otomatis masuk riwayat saat siklus baru dimulai.</string>
+    <string name="desc_budget_step_auto_alert">Dapatkan pengingat sebelum pengeluaran melewati limit yang kamu pasang.</string>
+    <string name="desc_budget_cycle_ended">Hari ini %1$s. Saatnya atur budget baru agar pengeluaran bulan ini tetap terjaga.</string>
+    <string name="desc_budget_new_cycle_unset">Budget siklus sebelumnya sudah masuk ke Riwayat. Atur limit baru untuk periode %1$s.</string>
+    <string name="desc_error_load_data">Terjadi kendala saat membaca data dari penyimpanan perangkat. Tenang, catatan yang sudah tersimpan tetap aman.</string>
+    <string name="desc_error_step_reload">Tekan Coba Lagi untuk membaca ulang data tab ini</string>
+    <string name="desc_error_step_local_safe">Catatan transaksimu tetap tersimpan di perangkat</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
     <string name="button_skip">Lewati</string>
     <string name="button_onboarding_start">Mulai Atur Keuangan</string>
+    <string name="button_retry">Coba Lagi</string>
+    <string name="button_start_set_budget">Mulai Atur Budget</string>
+    <string name="button_set_new_budget">Atur Budget Baru</string>
+    <string name="button_copy_previous_cycle">Salin dari Siklus Lalu</string>
+    <string name="button_view_history">Lihat Riwayat</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>
     <string name="error_load_transactions">Gagal memuat transaksi</string>
     <string name="error_fetch_transactions_desc">Terjadi kesalahan saat mengambil data transaksi.</string>
+    <string name="error_load_budgets">Gagal memuat anggaran.</string>
 
     <string name="filter_this_week">Minggu Ini</string>
     <string name="filter_this_month">Bulan Ini</string>
     <string name="filter_custom">Tanggal Kustom</string>
+    <string name="filter_budget_all">Semua</string>
+    <string name="filter_budget_near_limit">Hampir Habis</string>
+    <string name="filter_budget_safe">Aman</string>
 
     <string name="button_view_details">Lihat Rincian ➝</string>
 
@@ -74,6 +124,10 @@
     <string name="empty_no_transactions_desc">Sepertinya tidak ada transaksi yang sesuai dengan filter saat ini. Coba atur ulang filter atau tambahkan transaksi baru untuk melihat aktivitas keuanganmu.</string>
     <string name="empty_no_budgets_title">Belum Ada Anggaran</string>
     <string name="empty_no_budgets_desc">Buat anggaran untuk mulai melacak cara kamu menabung dan membelanjakan uang.</string>
+    <string name="empty_budget_filter_near_limit_title">Semua Budget Masih Aman</string>
+    <string name="empty_budget_filter_near_limit">Belum ada kategori yang mendekati atau melewati batas limit bulan ini.</string>
+    <string name="empty_budget_filter_safe_title">Belum Ada Kategori yang Aman</string>
+    <string name="empty_budget_filter_safe">Semua kategori budgetmu saat ini sudah mendekati atau melewati batas limit.</string>
 
     <string-array name="array_day_initials">
         <item>Sen</item> <!-- Senin -->

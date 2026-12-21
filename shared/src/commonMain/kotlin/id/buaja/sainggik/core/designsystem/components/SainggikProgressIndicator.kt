@@ -18,8 +18,10 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 
@@ -29,7 +31,7 @@ data class SainggikProgressIndicatorColors(
     val healthyColor: Color,
     val warningColor: Color,
     val errorColor: Color,
-    val labelColor: Color
+    val labelColor: Color,
 )
 
 object SainggikProgressIndicatorDefaults {
@@ -43,13 +45,28 @@ object SainggikProgressIndicatorDefaults {
         healthyColor: Color = SainggikTheme.colors.secondary,
         warningColor: Color = SainggikTheme.colors.warning,
         errorColor: Color = SainggikTheme.colors.error,
-        labelColor: Color = SainggikTheme.colors.onSurfaceVariant
+        labelColor: Color = SainggikTheme.colors.onSurfaceVariant,
     ): SainggikProgressIndicatorColors = SainggikProgressIndicatorColors(
         trackColor = trackColor,
         healthyColor = healthyColor,
         warningColor = warningColor,
         errorColor = errorColor,
-        labelColor = labelColor
+        labelColor = labelColor,
+    )
+
+    @Composable
+    fun onPrimaryColors(
+        trackColor: Color = SainggikTheme.colors.onPrimary.copy(alpha = 0.2f),
+        healthyColor: Color = SainggikTheme.colors.secondaryContainer,
+        warningColor: Color = SainggikTheme.colors.tertiaryContainer,
+        errorColor: Color = SainggikTheme.colors.errorContainer,
+        labelColor: Color = SainggikTheme.colors.onPrimary,
+    ): SainggikProgressIndicatorColors = SainggikProgressIndicatorColors(
+        trackColor = trackColor,
+        healthyColor = healthyColor,
+        warningColor = warningColor,
+        errorColor = errorColor,
+        labelColor = labelColor,
     )
 }
 
@@ -57,7 +74,11 @@ object SainggikProgressIndicatorDefaults {
 fun SainggikProgressIndicator(
     progress: Int,
     modifier: Modifier = Modifier,
-    colors: SainggikProgressIndicatorColors = SainggikProgressIndicatorDefaults.colors()
+    showLabel: Boolean = true,
+    trackHeight: Dp = SainggikProgressIndicatorDefaults.TrackHeight,
+    warningThreshold: Int = SainggikProgressIndicatorDefaults.WarningThreshold,
+    errorThreshold: Int = SainggikProgressIndicatorDefaults.ErrorThreshold,
+    colors: SainggikProgressIndicatorColors = SainggikProgressIndicatorDefaults.colors(),
 ) {
     val targetProgress = (progress.coerceIn(0, 100)) / 100f
 
@@ -65,50 +86,77 @@ fun SainggikProgressIndicator(
         targetValue = targetProgress,
         animationSpec = tween(
             durationMillis = 600,
-            easing = FastOutSlowInEasing
+            easing = FastOutSlowInEasing,
         ),
-        label = "ProgressAnimation"
+        label = "ProgressAnimation",
     )
 
     val progressColor = when {
-        progress >= SainggikProgressIndicatorDefaults.ErrorThreshold -> colors.errorColor
-        progress >= SainggikProgressIndicatorDefaults.WarningThreshold -> colors.warningColor
+        progress >= errorThreshold -> colors.errorColor
+        progress >= warningThreshold -> colors.warningColor
         else -> colors.healthyColor
     }
 
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterMd
+    if (showLabel) {
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(
+                space = SainggikTheme.spacing.gutterMd,
+            ),
+        ) {
+            ProgressTrack(
+                modifier = Modifier.weight(1f),
+                animatedProgress = animatedProgress,
+                trackHeight = trackHeight,
+                trackColor = colors.trackColor,
+                progressColor = progressColor,
+            )
+
+            Text(
+                text = "$progress%",
+                style = SainggikTheme.typography.monoSmall,
+                color = colors.labelColor,
+            )
+        }
+    } else {
+        ProgressTrack(
+            modifier = modifier,
+            animatedProgress = animatedProgress,
+            trackHeight = trackHeight,
+            trackColor = colors.trackColor,
+            progressColor = progressColor,
         )
+    }
+}
+
+@Composable
+private fun ProgressTrack(
+    animatedProgress: Float,
+    trackHeight: Dp,
+    trackColor: Color,
+    progressColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .height(trackHeight)
+            .clip(shape = SainggikTheme.shapes.full)
+            .background(
+                color = trackColor,
+                shape = SainggikTheme.shapes.full,
+            ),
     ) {
         Box(
             modifier = Modifier
-                .weight(1f)
-                .height(SainggikProgressIndicatorDefaults.TrackHeight)
-                .background(
-                    color = colors.trackColor,
-                    shape = SainggikTheme.shapes.full
+                .fillMaxWidth(
+                    fraction = animatedProgress,
                 )
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(
-                        fraction = animatedProgress
-                    )
-                    .fillMaxHeight()
-                    .background(
-                        color = progressColor,
-                        shape = SainggikTheme.shapes.full
-                    )
-            )
-        }
-
-        Text(
-            text = "$progress%",
-            style = SainggikTheme.typography.monoSmall,
-            color = colors.labelColor
+                .fillMaxHeight()
+                .background(
+                    color = progressColor,
+                    shape = SainggikTheme.shapes.full,
+                ),
         )
     }
 }
@@ -120,25 +168,31 @@ private fun SainggikProgressIndicatorPreview() {
         Column(
             modifier = Modifier
                 .background(
-                    color = SainggikTheme.colors.surfaceContainerLow
+                    color = SainggikTheme.colors.surfaceContainerLow,
                 )
                 .padding(
-                    all = SainggikTheme.spacing.pageMargin
+                    all = SainggikTheme.spacing.pageMargin,
                 ),
             verticalArrangement = Arrangement.spacedBy(
-                space = SainggikTheme.spacing.gutterMd
-            )
+                space = SainggikTheme.spacing.gutterMd,
+            ),
         ) {
             SainggikProgressIndicator(
-                progress = 45
+                progress = 45,
             )
 
             SainggikProgressIndicator(
-                progress = 80
+                progress = 80,
             )
 
             SainggikProgressIndicator(
-                progress = 100
+                progress = 100,
+            )
+
+            SainggikProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                progress = 68,
+                showLabel = false,
             )
         }
     }

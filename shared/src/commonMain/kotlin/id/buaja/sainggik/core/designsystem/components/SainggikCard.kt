@@ -121,6 +121,47 @@ fun SainggikElevatedCard(
 }
 
 @Composable
+fun SainggikCard(
+    modifier: Modifier = Modifier,
+    colors: SainggikCardColors = SainggikCardDefaults.cardColors(),
+    shape: Shape = SainggikTheme.shapes.extraLarge,
+    borderWidth: Dp = 1.dp,
+    contentPadding: PaddingValues = SainggikCardDefaults.ContentPadding,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(
+                shape = shape,
+            )
+            .background(
+                color = colors.containerColor,
+                shape = shape,
+            )
+            .then(
+                if (colors.borderColor != Color.Transparent) {
+                    Modifier.border(
+                        width = borderWidth,
+                        color = colors.borderColor,
+                        shape = shape,
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .padding(
+                paddingValues = contentPadding,
+            ),
+        verticalArrangement = verticalArrangement,
+        horizontalAlignment = horizontalAlignment,
+        content = content,
+    )
+}
+
+@Composable
 fun SainggikActionCard(
     title: String,
     description: String,
@@ -379,6 +420,24 @@ private fun SainggikCardPreview() {
                     text = "Rp 8.450.000",
                     style = SainggikTheme.typography.displayLargeMobile,
                     color = SainggikTheme.colors.onPrimary
+                )
+            }
+
+            SainggikCard(
+                verticalArrangement = Arrangement.spacedBy(
+                    space = SainggikTheme.spacing.gutterXs,
+                ),
+            ) {
+                Text(
+                    text = "Judul Kartu",
+                    style = SainggikTheme.typography.titleMedium,
+                    color = SainggikTheme.colors.onSurface,
+                )
+
+                Text(
+                    text = "Deskripsi singkat di dalam SainggikCard.",
+                    style = SainggikTheme.typography.bodySmall,
+                    color = SainggikTheme.colors.onSurfaceVariant,
                 )
             }
 

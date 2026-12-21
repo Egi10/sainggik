@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +23,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Warning
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 
 @Immutable
@@ -38,7 +38,7 @@ data class SainggikConfirmDialogColors(
 )
 
 object SainggikConfirmDialogDefaults {
-    val Icon: ImageVector = Icons.Rounded.Warning
+    val Icon: ImageVector = SainggikIcon.Warning
 
     @Composable
     fun destructiveColors(

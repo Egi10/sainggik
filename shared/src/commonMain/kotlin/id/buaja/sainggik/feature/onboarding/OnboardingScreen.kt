@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,8 +19,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -40,10 +39,13 @@ import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.components.SainggikButton
 import id.buaja.sainggik.core.designsystem.components.SainggikElevatedCard
 import id.buaja.sainggik.core.designsystem.components.SainggikTextField
+import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.ArrowForward
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 import id.buaja.sainggik.core.ui.AppHeader
 import id.buaja.sainggik.core.ui.AppHeaderMode
+import id.buaja.sainggik.core.ui.StatusBadge
 import id.buaja.sainggik.feature.onboarding.contract.OnOnboardingIntent
 import id.buaja.sainggik.feature.onboarding.contract.OnboardingIntent
 import id.buaja.sainggik.feature.onboarding.contract.OnboardingState
@@ -162,24 +164,14 @@ private fun OnboardingIntroSection(
             space = SainggikTheme.spacing.gutterXs
         )
     ) {
-        Box(
-            modifier = Modifier
-                .clip(shape = SainggikTheme.shapes.full)
-                .background(
-                    color = SainggikTheme.colors.secondaryContainer,
-                    shape = SainggikTheme.shapes.full
-                )
-                .padding(
-                    horizontal = SainggikTheme.spacing.gutterSm,
-                    vertical = SainggikTheme.spacing.gutterXs
-                )
-        ) {
-            Text(
-                text = stringResource(Res.string.label_onboarding_badge),
-                style = SainggikTheme.typography.labelSmall,
-                color = SainggikTheme.colors.onSecondaryContainer
-            )
-        }
+        StatusBadge(
+            text = stringResource(Res.string.label_onboarding_badge),
+            textStyle = SainggikTheme.typography.labelSmall,
+            contentPadding = PaddingValues(
+                horizontal = SainggikTheme.spacing.gutterSm,
+                vertical = SainggikTheme.spacing.gutterXs,
+            ),
+        )
 
         Text(
             text = stringResource(Res.string.title_onboarding_payday),
@@ -409,7 +401,7 @@ private fun OnboardingBottomBar(
                     vertical = SainggikTheme.spacing.gutterMd
                 ),
             text = stringResource(Res.string.button_onboarding_start),
-            trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
+            trailingIcon = SainggikIcon.ArrowForward,
             onClick = onStartClick
         )
     }

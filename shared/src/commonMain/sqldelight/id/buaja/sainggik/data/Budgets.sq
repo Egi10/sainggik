@@ -50,6 +50,7 @@ ORDER BY start_date DESC;
 selectBudgetSummary:
 SELECT budgets.id AS budget_id, budgets.start_date, budgets.end_date, budgets.amount_limit AS budget_amount,
     categories.id AS category_id, categories.name AS category_name,
+    categories.icon_resource_name AS category_icon,
     IFNULL(SUM(transactions.amount), 0) AS spent_amount,
     (budgets.amount_limit - IFNULL(SUM(transactions.amount), 0)) AS remaining_amount
 FROM budgets

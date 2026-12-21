@@ -5,13 +5,13 @@ import id.buaja.sainggik.data.Budgets
 import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
 import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
 import id.buaja.sainggik.data.SelectBudgetSummary
+import id.buaja.sainggik.domain.model.budgets.Budget
 import id.buaja.sainggik.domain.model.budgets.BudgetCategory
+import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryCategory
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
-import id.buaja.sainggik.domain.model.budgets.Budget
-import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetsParam
 import kotlin.math.roundToInt
 
@@ -63,25 +63,28 @@ internal fun List<SelectBudgetSummary>.asBudgetsSummaryGroupDomainModel(): List<
             startDate = formattedStart,
             endDate = formattedEnd,
             rawStartDate = startDate,
+            rawEndDate = endDate,
             categories = items.map {
                 BudgetSummaryCategory(
                     budgetId = it.budget_id,
                     categoryId = it.category_id,
                     name = it.category_name,
+                    iconResourceName = it.category_icon,
                     budgetAmount = it.budget_amount,
                     remainingAmount = it.remaining_amount,
                     spentAmount = it.spent_amount,
                     progress = if (it.budget_amount > 0) {
-                        ((it.spent_amount / it.budget_amount) * 100).toInt()
+                        ((it.spent_amount / it.budget_amount) * 100).roundToInt()
                     } else {
                         0
                     }
                 )
             }
         )
-    }.sortedByDescending {
-        it.rawStartDate
-    }
+    }.sortedWith(
+        compareByDescending<BudgetSummaryGroup> { it.rawStartDate }
+            .thenByDescending { it.rawEndDate }
+    )
 }
 
 internal fun Budgets.asBudgetDomainModel(): Budget {

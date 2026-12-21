@@ -6,13 +6,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
 import id.buaja.sainggik.core.designsystem.icon.collection.Calendar
+import id.buaja.sainggik.core.designsystem.icon.collection.Close
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 
@@ -50,6 +50,21 @@ data class SainggikChipColors(
 )
 
 object SainggikChipDefaults {
+    val FilterChipContentPadding = PaddingValues(
+        horizontal = 16.dp,
+        vertical = 8.dp
+    )
+    val ActionChipContentPadding = PaddingValues(
+        horizontal = 14.dp,
+        vertical = 8.dp
+    )
+    val InputChipContentPadding = PaddingValues(
+        start = 12.dp,
+        end = 8.dp,
+        top = 6.dp,
+        bottom = 6.dp
+    )
+
     @Composable
     fun filterChipColors(
         containerColor: Color = SainggikTheme.colors.surfaceContainerLowest,
@@ -136,7 +151,8 @@ fun SainggikFilterChip(
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
     enabled: Boolean = true,
-    colors: SainggikChipColors = SainggikChipDefaults.filterChipColors()
+    colors: SainggikChipColors = SainggikChipDefaults.filterChipColors(),
+    contentPadding: PaddingValues = SainggikChipDefaults.FilterChipContentPadding
 ) {
     val containerColor by animateColorAsState(
         targetValue = when {
@@ -199,8 +215,7 @@ fun SainggikFilterChip(
                 role = Role.Checkbox
             )
             .padding(
-                horizontal = 16.dp,
-                vertical = 8.dp
+                paddingValues = contentPadding
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -234,7 +249,8 @@ fun SainggikActionChip(
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
     enabled: Boolean = true,
-    colors: SainggikChipColors = SainggikChipDefaults.actionChipColors()
+    colors: SainggikChipColors = SainggikChipDefaults.actionChipColors(),
+    contentPadding: PaddingValues = SainggikChipDefaults.ActionChipContentPadding
 ) {
     val containerColor = if (enabled) {
         colors.containerColor
@@ -272,8 +288,7 @@ fun SainggikActionChip(
                 role = Role.Button
             )
             .padding(
-                horizontal = 14.dp,
-                vertical = 8.dp
+                paddingValues = contentPadding
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -308,7 +323,8 @@ fun SainggikInputChip(
     leadingIcon: ImageVector? = null,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
-    colors: SainggikChipColors = SainggikChipDefaults.inputChipColors()
+    colors: SainggikChipColors = SainggikChipDefaults.inputChipColors(),
+    contentPadding: PaddingValues = SainggikChipDefaults.InputChipContentPadding
 ) {
     val containerColor = if (enabled) {
         colors.containerColor
@@ -351,10 +367,7 @@ fun SainggikInputChip(
                 }
             )
             .padding(
-                start = 12.dp,
-                end = 8.dp,
-                top = 6.dp,
-                bottom = 6.dp
+                paddingValues = contentPadding
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -400,7 +413,7 @@ fun SainggikInputChip(
             Icon(
                 modifier = Modifier
                     .size(14.dp),
-                imageVector = Icons.Rounded.Close,
+                imageVector = SainggikIcon.Close,
                 contentDescription = "Hapus $label",
                 tint = iconColor
             )

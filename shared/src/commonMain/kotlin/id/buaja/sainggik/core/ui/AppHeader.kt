@@ -43,6 +43,9 @@ import sainggik.shared.generated.resources.app_name
 @Immutable
 sealed interface AppHeaderMode {
     @Immutable
+    data object None : AppHeaderMode
+
+    @Immutable
     data class TextAction(
         val text: String,
         val onClick: () -> Unit,
@@ -169,6 +172,8 @@ private fun TrailingContent(
     modifier: Modifier = Modifier,
 ) {
     when (mode) {
+        AppHeaderMode.None -> Unit
+
         is AppHeaderMode.TextAction -> {
             Box(
                 modifier = modifier

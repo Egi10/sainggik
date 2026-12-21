@@ -18,9 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +43,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Close
 import id.buaja.sainggik.core.designsystem.icon.collection.Dropdown
+import id.buaja.sainggik.core.designsystem.icon.collection.Search
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 
@@ -293,7 +292,7 @@ fun SainggikSearchField(
             ) {
                 Icon(
                     modifier = Modifier.size(18.dp),
-                    imageVector = Icons.Rounded.Search,
+                    imageVector = SainggikIcon.Search,
                     contentDescription = "Cari",
                     tint = if (isFocused) {
                         colors.focusedIconColor
@@ -342,7 +341,7 @@ fun SainggikSearchField(
                     ) {
                         Icon(
                             modifier = Modifier.size(16.dp),
-                            imageVector = Icons.Rounded.Close,
+                            imageVector = SainggikIcon.Close,
                             contentDescription = "Hapus pencarian",
                             tint = colors.iconColor,
                         )
