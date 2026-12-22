@@ -7,7 +7,10 @@ import id.buaja.sainggik.data.Budgets
 import id.buaja.sainggik.data.BudgetsQueries
 import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
 import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
+import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
+import id.buaja.sainggik.data.SelectBudgetSummaryByPeriod
+import id.buaja.sainggik.data.SelectLatestActiveBudgetPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
@@ -38,6 +41,32 @@ class BudgetsLocalDataSourceImpl(
         return budgetsQueries.selectBudgetSummary()
             .asFlow()
             .mapToList(context = dispatcherProvider.io)
+    }
+
+    override suspend fun getArchivedBudgetCycles(
+        referenceDate: String,
+    ): List<SelectArchivedBudgetCycles> = withContext(dispatcherProvider.io) {
+        return@withContext budgetsQueries.selectArchivedBudgetCycles(
+            referenceDate = referenceDate,
+        ).executeAsList()
+    }
+
+    override suspend fun getBudgetSummaryByPeriod(
+        startDate: String,
+        endDate: String,
+    ): List<SelectBudgetSummaryByPeriod> = withContext(dispatcherProvider.io) {
+        return@withContext budgetsQueries.selectBudgetSummaryByPeriod(
+            startDate = startDate,
+            endDate = endDate,
+        ).executeAsList()
+    }
+
+    override suspend fun getLatestActiveBudgetPeriod(
+        referenceDate: String,
+    ): SelectLatestActiveBudgetPeriod? = withContext(dispatcherProvider.io) {
+        return@withContext budgetsQueries.selectLatestActiveBudgetPeriod(
+            referenceDate = referenceDate,
+        ).executeAsOneOrNull()
     }
 
     override suspend fun getBudgetById(id: Long): Budgets = withContext(dispatcherProvider.io) {

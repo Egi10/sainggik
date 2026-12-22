@@ -2,6 +2,7 @@ package id.buaja.sainggik.feature.budget.navigation
 
 typealias OnBudgetDestination = (BudgetDestination) -> Unit
 typealias OnBudgetManageDestination = (BudgetManageDestination) -> Unit
+typealias OnBudgetHistoryDestination = (BudgetHistoryDestination) -> Unit
 
 sealed interface BudgetDestination {
     data object NavigateToAddBudget : BudgetDestination
@@ -13,4 +14,8 @@ sealed interface BudgetDestination {
 sealed interface BudgetManageDestination {
     data object NavigateBack : BudgetManageDestination
     data object NavigateToAddCategory : BudgetManageDestination
+}
+
+sealed interface BudgetHistoryDestination {
+    data object NavigateBack : BudgetHistoryDestination
 }

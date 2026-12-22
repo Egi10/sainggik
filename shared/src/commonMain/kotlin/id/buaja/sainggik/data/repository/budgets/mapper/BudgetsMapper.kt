@@ -4,11 +4,16 @@ import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.data.Budgets
 import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
 import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
+import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
+import id.buaja.sainggik.data.SelectBudgetSummaryByPeriod
+import id.buaja.sainggik.data.SelectLatestActiveBudgetPeriod
+import id.buaja.sainggik.domain.model.budgets.ArchivedBudgetCycle
 import id.buaja.sainggik.domain.model.budgets.Budget
 import id.buaja.sainggik.domain.model.budgets.BudgetCategory
 import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
+import id.buaja.sainggik.domain.model.budgets.BudgetPeriodRange
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryCategory
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
@@ -86,6 +91,44 @@ internal fun List<SelectBudgetSummary>.asBudgetsSummaryGroupDomainModel(): List<
     }.sortedWith(
         compareByDescending<BudgetSummaryGroup> { it.rawStartDate }
             .thenByDescending { it.rawEndDate }
+    )
+}
+
+internal fun List<SelectArchivedBudgetCycles>.asArchivedBudgetCyclesDomainModel(): List<ArchivedBudgetCycle> {
+    return this.map {
+        ArchivedBudgetCycle(
+            rawStartDate = it.start_date,
+            rawEndDate = it.end_date,
+            totalLimit = it.total_limit,
+            totalSpent = it.total_spent,
+        )
+    }
+}
+
+internal fun List<SelectBudgetSummaryByPeriod>.asBudgetSummaryCategoriesDomainModel(): List<BudgetSummaryCategory> {
+    return this.map {
+        BudgetSummaryCategory(
+            budgetId = it.budget_id,
+            categoryId = it.category_id,
+            name = it.category_name,
+            iconResourceName = it.category_icon,
+            budgetAmount = it.budget_amount,
+            remainingAmount = it.remaining_amount,
+            spentAmount = it.spent_amount,
+            progress = if (it.budget_amount > 0) {
+                ((it.spent_amount / it.budget_amount) * 100).roundToInt()
+            } else {
+                0
+            },
+            warningThreshold = it.warning_threshold.toInt(),
+        )
+    }
+}
+
+internal fun SelectLatestActiveBudgetPeriod.asBudgetPeriodRangeDomainModel(): BudgetPeriodRange {
+    return BudgetPeriodRange(
+        startDate = this.start_date,
+        endDate = this.end_date,
     )
 }
 

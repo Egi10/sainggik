@@ -1,5 +1,8 @@
 package id.buaja.sainggik.core.utils
 
+import kotlin.math.abs
+import kotlin.math.roundToLong
+
 enum class AppLocale(
     val languageCode: String,
     val countryCode: String,
@@ -17,3 +20,47 @@ enum class AppLocale(
 }
 
 expect fun formatCurrency(amount: Long, locale: AppLocale): String
+
+fun formatCompactRupiah(amount: Double): String {
+    val value = abs(amount).roundToLong()
+    return when {
+        value >= 1_000_000_000L -> {
+            val scaled = (value / 100_000_000.0).roundToLong()
+            formatCompactUnit(scaled = scaled, unit = "M")
+        }
+
+        value >= 1_000_000L -> {
+            val scaled = (value / 100_000.0).roundToLong()
+            formatCompactUnit(scaled = scaled, unit = "jt")
+        }
+
+        (value >= 1_000L) && (value % 1_000L == 0L) -> {
+            "Rp ${value / 1_000L} rb"
+        }
+
+        value >= 10_000L -> {
+            val scaled = (value / 100.0).roundToLong()
+            formatCompactUnit(scaled = scaled, unit = "rb")
+        }
+
+        else -> {
+            formatCurrency(
+                amount = value,
+                locale = AppLocale.INDONESIA,
+            )
+        }
+    }
+}
+
+private fun formatCompactUnit(
+    scaled: Long,
+    unit: String,
+): String {
+    val whole = scaled / 10L
+    val decimal = scaled % 10L
+    return if (decimal == 0L) {
+        "Rp $whole $unit"
+    } else {
+        "Rp $whole,$decimal $unit"
+    }
+}

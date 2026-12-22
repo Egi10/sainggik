@@ -8,9 +8,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
+import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetManageDestination
+import id.buaja.sainggik.feature.budget.navigation.budgetHistoryScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
+import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetHistory
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetManage
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
@@ -106,7 +109,7 @@ fun RootNavHost(
                     }
 
                     BudgetDestination.NavigateToHistory -> {
-                        // TODO: Navigate to budget history screen
+                        navHostController.navigateToBudgetHistory()
                     }
 
                     BudgetDestination.NavigateToManageCategory -> {
@@ -126,6 +129,16 @@ fun RootNavHost(
                     BudgetManageDestination.NavigateToAddCategory -> {
                         navHostController.popBackStack()
                         navHostController.navigate(PlanningRoute)
+                    }
+                }
+            },
+        )
+
+        budgetHistoryScreen(
+            onBudgetHistoryDestination = {
+                when (it) {
+                    BudgetHistoryDestination.NavigateBack -> {
+                        navHostController.popBackStack()
                     }
                 }
             },

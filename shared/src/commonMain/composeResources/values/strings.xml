@@ -35,6 +35,14 @@
     <string name="title_error_update_budget">Gagal Memperbarui Budget</string>
     <string name="title_error_delete_budget">Gagal Menghapus Budget</string>
     <string name="title_delete_budget_confirm">Hapus Budget?</string>
+    <string name="title_budget_history_empty">Belum Ada Riwayat Budget</string>
+    <string name="title_budget_history_archive_info">Yang Tercatat di Arsip Siklus</string>
+    <string name="title_budget_history_info_comparison">Perbandingan antar bulan</string>
+    <string name="title_budget_history_info_auto_archive">Tersimpan otomatis tiap ganti siklus</string>
+    <string name="title_budget_history_comparison_vs">Perbandingan vs %1$s</string>
+    <string name="title_budget_history_comparison_unavailable">Perbandingan Belum Tersedia</string>
+    <string name="title_budget_history_allocation">Alokasi Pengeluaran</string>
+    <string name="title_budget_history_select_cycle">Pilih Siklus Budget</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -82,6 +90,26 @@
     <string name="label_next_month">Bulan Berikutnya</string>
     <string name="label_locked">Terkunci</string>
     <string name="label_category_already_budgeted">%1$s · Sudah diatur</string>
+    <string name="label_back">Kembali</string>
+    <string name="label_previous_cycle">Siklus Sebelumnya</string>
+    <string name="label_next_cycle">Siklus Berikutnya</string>
+    <string name="label_budget_history_total_realized">Total Realisasi Pengeluaran</string>
+    <string name="label_budget_history_saved_badge">Hemat %1$s</string>
+    <string name="label_budget_history_exceeded_badge">Melebihi %1$s</string>
+    <string name="label_budget_history_total_limit_cycle">Total Limit Siklus</string>
+    <string name="label_budget_history_overlimit_categories">Kategori Overlimit</string>
+    <string name="label_budget_history_category_count">%1$d Kategori</string>
+    <string name="label_budget_history_first_cycle_badge">Siklus Pertama</string>
+    <string name="label_budget_history_comparison_active_subtitle">Siklus berjalan sejauh ini</string>
+    <string name="label_budget_history_comparison_previous_subtitle">Siklus sebelumnya</string>
+    <string name="label_budget_history_comparison_next_subtitle">Siklus berikutnya</string>
+    <string name="label_budget_history_delta_controlled">Terkontrol %1$d%</string>
+    <string name="label_budget_history_delta_increased">Naik +%1$d%</string>
+    <string name="label_budget_history_delta_same">Terkontrol 0%</string>
+    <string name="label_budget_history_comparison_row">%1$s %2$s vs %3$s</string>
+    <string name="label_budget_history_allocation_overlimit">Melebihi %1$d% · Limit %2$s</string>
+    <string name="label_budget_history_allocation_normal">%1$d% · Limit %2$s</string>
+    <string name="label_budget_history_cycle_spent_ratio">Terpakai %1$s / %2$s</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -120,6 +148,10 @@
     <string name="desc_error_delete_budget">Terjadi kendala saat menghapus budget. Silakan coba beberapa saat lagi.</string>
     <string name="desc_category_already_budgeted">Kategori yang sudah memiliki budget aktif pada siklus ini tidak dapat dipilih ulang.</string>
     <string name="desc_delete_budget_confirm">Budget untuk kategori %1$s pada periode %2$s – %3$s akan dihapus secara permanen. Catatan transaksimu tetap aman.</string>
+    <string name="desc_budget_history_empty">Arsip dan perbandingan budget antar siklus akan tersimpan otomatis setelah siklus budget pertamamu selesai.</string>
+    <string name="desc_budget_history_info_comparison">Lihat kategori mana yang naik atau berhasil kamu tekan dibanding siklus sebelumnya.</string>
+    <string name="desc_budget_history_info_auto_archive">Setiap tanggal gajian baru, ringkasan periode lama langsung diarsipkan tanpa hilang.</string>
+    <string name="desc_budget_history_comparison_unavailable">Perbandingan antar siklus akan muncul otomatis setelah Anda menyelesaikan siklus budget berikutnya.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -140,6 +172,7 @@
     <string name="button_later">Nanti Saja</string>
     <string name="button_cancel">Batal</string>
     <string name="button_understand">Mengerti</string>
+    <string name="button_view_active_budget">Lihat Budget Aktif</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

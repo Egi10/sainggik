@@ -1,15 +1,21 @@
 package id.buaja.sainggik.data.repository.budgets
 
+import id.buaja.sainggik.data.repository.budgets.mapper.asArchivedBudgetCyclesDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetExceedingDomainModel
+import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetPeriodRangeDomainModel
+import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetSummaryCategoriesDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgets
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetsGroupDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetsSummaryGroupDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asUpdateBudgets
 import id.buaja.sainggik.data.source.budgets.BudgetsLocalDataSource
+import id.buaja.sainggik.domain.model.budgets.ArchivedBudgetCycle
 import id.buaja.sainggik.domain.model.budgets.Budget
 import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
+import id.buaja.sainggik.domain.model.budgets.BudgetPeriodRange
+import id.buaja.sainggik.domain.model.budgets.BudgetSummaryCategory
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
 import id.buaja.sainggik.domain.model.budgets.BudgetsParam
@@ -40,6 +46,28 @@ class BudgetsRepositoryImpl(
             }
     }
 
+    override suspend fun getArchivedBudgetCycles(referenceDate: String): List<ArchivedBudgetCycle> {
+        return budgetsLocalDataSource.getArchivedBudgetCycles(
+            referenceDate = referenceDate,
+        ).asArchivedBudgetCyclesDomainModel()
+    }
+
+    override suspend fun getBudgetSummaryByPeriod(
+        startDate: String,
+        endDate: String,
+    ): List<BudgetSummaryCategory> {
+        return budgetsLocalDataSource.getBudgetSummaryByPeriod(
+            startDate = startDate,
+            endDate = endDate,
+        ).asBudgetSummaryCategoriesDomainModel()
+    }
+
+    override suspend fun getLatestActiveBudgetPeriod(referenceDate: String): BudgetPeriodRange? {
+        return budgetsLocalDataSource.getLatestActiveBudgetPeriod(
+            referenceDate = referenceDate,
+        )?.asBudgetPeriodRangeDomainModel()
+    }
+
     override suspend fun getBudgetById(id: Long): Budget {
         return budgetsLocalDataSource.getBudgetById(
             id = id
@@ -63,9 +91,9 @@ class BudgetsRepositoryImpl(
     }
 
     override suspend fun editBudget(param: BudgetUpdateParam) {
-         budgetsLocalDataSource.editBudget(
-             budgets = param.asUpdateBudgets()
-         )
+        budgetsLocalDataSource.editBudget(
+            budgets = param.asUpdateBudgets()
+        )
     }
 
     override fun getBudgetsExceedingThreshold(threshold: Double): Flow<List<BudgetExceeding>> {
