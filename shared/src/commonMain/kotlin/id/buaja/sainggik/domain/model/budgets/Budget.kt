@@ -6,5 +6,6 @@ data class Budget(
     val startDate: String,
     val endDate: String,
     val amountLimit: Double,
-    val createdAt: String
+    val warningThreshold: Int = 80,
+    val createdAt: String,
 )

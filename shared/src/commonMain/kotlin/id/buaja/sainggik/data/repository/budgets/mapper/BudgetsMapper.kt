@@ -23,7 +23,8 @@ internal fun BudgetsParam.asBudgets(): Budgets {
         end_date = this.endDate,
         amount_limit = this.amountLimit,
         created_at = DateTimeHelper.getCurrentDateTime(),
-        updated_at = DateTimeHelper.getCurrentDateTime()
+        updated_at = DateTimeHelper.getCurrentDateTime(),
+        warning_threshold = this.warningThreshold.toLong(),
     )
 }
 
@@ -77,7 +78,8 @@ internal fun List<SelectBudgetSummary>.asBudgetsSummaryGroupDomainModel(): List<
                         ((it.spent_amount / it.budget_amount) * 100).roundToInt()
                     } else {
                         0
-                    }
+                    },
+                    warningThreshold = it.warning_threshold.toInt(),
                 )
             }
         )
@@ -94,7 +96,8 @@ internal fun Budgets.asBudgetDomainModel(): Budget {
         startDate = this.start_date,
         endDate = this.end_date,
         amountLimit = this.amount_limit,
-        createdAt = this.created_at
+        warningThreshold = this.warning_threshold.toInt(),
+        createdAt = this.created_at,
     )
 }
 
@@ -106,7 +109,8 @@ internal fun BudgetUpdateParam.asUpdateBudgets(): Budgets {
         amount_limit = this.amountLimit,
         updated_at = DateTimeHelper.getCurrentDateTime(),
         created_at = DateTimeHelper.getCurrentDateTime(),
-        category_id = 0
+        category_id = this.categoryId,
+        warning_threshold = this.warningThreshold.toLong(),
     )
 }
 

@@ -115,7 +115,7 @@ class GetLatestBudgetOverviewUseCase(
             0
         }
         val warningCategoryCount = categories.count {
-            it.progress >= WARNING_THRESHOLD_PERCENT
+            it.progress >= it.warningThreshold
         }
 
         return LatestBudgetOverview.Active(

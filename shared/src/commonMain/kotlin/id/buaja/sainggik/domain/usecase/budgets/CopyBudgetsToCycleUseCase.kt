@@ -60,6 +60,7 @@ class CopyBudgetsToCycleUseCase(
                         startDate = startDate,
                         endDate = endDate,
                         amountLimit = category.budgetAmount,
+                        warningThreshold = category.warningThreshold,
                     ),
                 )
             }

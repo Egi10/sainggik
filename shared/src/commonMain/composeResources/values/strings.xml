@@ -24,6 +24,17 @@
     <string name="title_error_load_data">Data Gagal Dimuat</string>
     <string name="title_error_step_reload">Muat Ulang Halaman</string>
     <string name="title_error_step_local_safe">Data Lokal Tetap Aman</string>
+    <string name="title_manage_budget_add">Atur / Tambah Budget</string>
+    <string name="title_manage_budget_edit">Ubah Budget</string>
+    <string name="title_select_cycle_date">Pilih Tanggal Siklus</string>
+    <string name="title_select_date">Pilih Tanggal</string>
+    <string name="title_empty_budget_category">Kategori Belum Tersedia</string>
+    <string name="title_error_load_categories">Gagal Memuat Kategori</string>
+    <string name="title_error_load_budget">Gagal Memuat Data Budget</string>
+    <string name="title_error_save_budget">Gagal Menyimpan Budget</string>
+    <string name="title_error_update_budget">Gagal Memperbarui Budget</string>
+    <string name="title_error_delete_budget">Gagal Menghapus Budget</string>
+    <string name="title_delete_budget_confirm">Hapus Budget?</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -61,6 +72,16 @@
     <string name="label_budget_over_limit">Melebihi Limit</string>
     <string name="label_error_load_data_badge">Gangguan Memuat Data</string>
     <string name="label_error_try_steps">Yang Bisa Kamu Coba</string>
+    <string name="label_expense_category">Kategori Pengeluaran</string>
+    <string name="label_budget_limit">Batas Anggaran (Limit)</string>
+    <string name="label_currency_rp">Rp</string>
+    <string name="label_budget_cycle">Siklus Anggaran</string>
+    <string name="label_budget_reminder_home">Pengingat Batas di Beranda</string>
+    <string name="label_close">Tutup</string>
+    <string name="label_previous_month">Bulan Sebelumnya</string>
+    <string name="label_next_month">Bulan Berikutnya</string>
+    <string name="label_locked">Terkunci</string>
+    <string name="label_category_already_budgeted">%1$s · Sudah diatur</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -88,6 +109,17 @@
     <string name="desc_error_load_data">Terjadi kendala saat membaca data dari penyimpanan perangkat. Tenang, catatan yang sudah tersimpan tetap aman.</string>
     <string name="desc_error_step_reload">Tekan Coba Lagi untuk membaca ulang data tab ini</string>
     <string name="desc_error_step_local_safe">Catatan transaksimu tetap tersimpan di perangkat</string>
+    <string name="desc_budget_cycle_auto_archive">Setelah %1$s, budget ini otomatis masuk ke Riwayat untuk bahan evaluasi siklus berikutnya.</string>
+    <string name="desc_budget_reminder_home">Tampilkan peringatan saat pemakaian mencapai persentase tertentu.</string>
+    <string name="desc_select_cycle_date">Tentukan tanggal mulai dan selesai budget</string>
+    <string name="desc_empty_budget_category">Kamu belum memiliki kategori pengeluaran. Tambahkan minimal satu kategori terlebih dahulu sebelum mengatur limit budget.</string>
+    <string name="desc_error_load_categories">Terjadi kendala saat mengambil daftar kategori pengeluaran. Silakan coba beberapa saat lagi.</string>
+    <string name="desc_error_load_budget">Data budget tidak dapat dimuat saat ini. Tutup halaman ini lalu coba buka kembali.</string>
+    <string name="desc_error_save_budget">Terjadi kendala saat menyimpan budget barumu. Pastikan data sudah sesuai lalu coba lagi.</string>
+    <string name="desc_error_update_budget">Perubahan budget belum berhasil disimpan. Silakan periksa kembali datamu lalu coba lagi.</string>
+    <string name="desc_error_delete_budget">Terjadi kendala saat menghapus budget. Silakan coba beberapa saat lagi.</string>
+    <string name="desc_category_already_budgeted">Kategori yang sudah memiliki budget aktif pada siklus ini tidak dapat dipilih ulang.</string>
+    <string name="desc_delete_budget_confirm">Budget untuk kategori %1$s pada periode %2$s – %3$s akan dihapus secara permanen. Catatan transaksimu tetap aman.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -98,6 +130,16 @@
     <string name="button_set_new_budget">Atur Budget Baru</string>
     <string name="button_copy_previous_cycle">Salin dari Siklus Lalu</string>
     <string name="button_view_history">Lihat Riwayat</string>
+    <string name="button_save_budget_limit">Simpan Budget</string>
+    <string name="button_save_changes">Simpan Perubahan</string>
+    <string name="button_delete">Hapus</string>
+    <string name="button_delete_budget">Hapus Budget</string>
+    <string name="button_apply_date">Terapkan Tanggal</string>
+    <string name="button_select_date">Pilih Tanggal</string>
+    <string name="button_add_category">Tambah Kategori</string>
+    <string name="button_later">Nanti Saja</string>
+    <string name="button_cancel">Batal</string>
+    <string name="button_understand">Mengerti</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>
@@ -137,5 +179,15 @@
         <item>Jum</item> <!-- Jumat -->
         <item>Sab</item> <!-- Sabtu -->
         <item>Min</item> <!-- Minggu -->
+    </string-array>
+
+    <string-array name="array_calendar_weekdays">
+        <item>Min</item>
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
     </string-array>
 </resources>

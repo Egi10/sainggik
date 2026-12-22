@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -31,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -38,11 +38,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Calendar
 import id.buaja.sainggik.core.designsystem.icon.collection.Close
 import id.buaja.sainggik.core.designsystem.icon.collection.Dropdown
 import id.buaja.sainggik.core.designsystem.icon.collection.Search
@@ -72,24 +74,36 @@ data class SainggikTextFieldColors(
 enum class SainggikTextFieldSize(
     val minHeight: Dp,
     val verticalPadding: Dp,
+    val iconSize: Dp,
 ) {
+    ExtraSmall(
+        minHeight = SainggikTextFieldDefaults.ExtraSmallMinHeight,
+        verticalPadding = 6.dp,
+        iconSize = 14.dp,
+    ),
     Small(
         minHeight = SainggikTextFieldDefaults.SmallMinHeight,
         verticalPadding = 8.dp,
+        iconSize = 18.dp,
     ),
     Medium(
         minHeight = SainggikTextFieldDefaults.MediumMinHeight,
         verticalPadding = 12.dp,
+        iconSize = 20.dp,
     ),
 }
 
 object SainggikTextFieldDefaults {
+    val ExtraSmallMinHeight = 32.dp
     val SmallMinHeight = 38.dp
     val MediumMinHeight = 45.dp
     val TextAreaMinHeight = 144.dp
 
     @Composable
     fun textStyle(size: SainggikTextFieldSize): TextStyle = when (size) {
+        SainggikTextFieldSize.ExtraSmall -> SainggikTheme.typography.bodySmall.copy(
+            fontWeight = FontWeight.Medium,
+        )
         SainggikTextFieldSize.Small -> SainggikTheme.typography.bodyMedium
         SainggikTextFieldSize.Medium -> SainggikTheme.typography.bodyMedium.copy(
             lineHeight = 14.sp,
@@ -291,7 +305,7 @@ fun SainggikSearchField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(size.iconSize),
                     imageVector = SainggikIcon.Search,
                     contentDescription = "Cari",
                     tint = if (isFocused) {
@@ -398,6 +412,9 @@ fun SainggikSelectableTextField(
     modifier: Modifier = Modifier,
     size: SainggikTextFieldSize = SainggikTextFieldSize.Medium,
     enabled: Boolean = true,
+    shape: Shape = SainggikTheme.shapes.medium,
+    labelStyle: TextStyle = SainggikTheme.typography.labelLarge,
+    trailingIconSize: Dp = size.iconSize,
     colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
 ) {
     val inputTextStyle = SainggikTextFieldDefaults.textStyle(size = size)
@@ -410,7 +427,7 @@ fun SainggikSelectableTextField(
     ) {
         Text(
             text = label,
-            style = SainggikTheme.typography.labelLarge,
+            style = labelStyle,
             color = colors.labelColor,
         )
 
@@ -420,30 +437,34 @@ fun SainggikSelectableTextField(
                 .defaultMinSize(
                     minHeight = size.minHeight,
                 )
-                .clip(shape = SainggikTheme.shapes.medium)
+                .clip(shape = shape)
                 .background(
                     color = if (enabled) {
                         colors.containerColor
                     } else {
                         colors.disabledContainerColor
                     },
-                    shape = SainggikTheme.shapes.medium,
+                    shape = shape,
                 )
                 .border(
                     width = 1.dp,
                     color = colors.borderColor,
-                    shape = SainggikTheme.shapes.medium,
+                    shape = shape,
                 )
                 .then(
                     if (enabled) {
                         Modifier.rippleClickable(
                             onClick = onTrailingIconClick,
+                            role = Role.Button,
                         )
                     } else {
                         Modifier
                     },
                 )
-                .padding(start = 16.dp),
+                .padding(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(
+                space = SainggikTheme.spacing.gutterSm,
+            ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -460,29 +481,21 @@ fun SainggikSelectableTextField(
                         enabled -> colors.textColor
                         else -> colors.disabledTextColor
                     },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
-            Box(
-                modifier = Modifier
-                    .clip(
-                        shape = RoundedCornerShape(
-                            topEnd = 12.dp,
-                            bottomEnd = 12.dp,
-                        ),
-                    )
-                    .defaultMinSize(
-                        minWidth = size.minHeight,
-                        minHeight = size.minHeight,
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = trailingIcon,
-                    contentDescription = label,
-                    tint = colors.iconColor,
-                )
-            }
+            Icon(
+                modifier = Modifier.size(trailingIconSize),
+                imageVector = trailingIcon,
+                contentDescription = label,
+                tint = if (enabled) {
+                    colors.iconColor
+                } else {
+                    colors.disabledTextColor
+                },
+            )
         }
     }
 }
@@ -740,6 +753,22 @@ private fun SainggikTextFieldPreview() {
                 placeholder = "Pilih kategori",
                 trailingIcon = SainggikIcon.Dropdown,
                 onTrailingIconClick = {},
+            )
+
+            SainggikSelectableTextField(
+                value = "26 Des 2026",
+                label = "Tanggal Mulai (ExtraSmall 32dp)",
+                placeholder = "Pilih tanggal",
+                trailingIcon = SainggikIcon.Calendar,
+                onTrailingIconClick = {},
+                size = SainggikTextFieldSize.ExtraSmall,
+                shape = SainggikTheme.shapes.full,
+                labelStyle = SainggikTheme.typography.labelMedium,
+                colors = SainggikTextFieldDefaults.colors(
+                    containerColor = SainggikTheme.colors.surfaceContainerLow,
+                    labelColor = SainggikTheme.colors.onSurfaceVariant,
+                    iconColor = SainggikTheme.colors.primary,
+                ),
             )
 
             SainggikTextAreaField(

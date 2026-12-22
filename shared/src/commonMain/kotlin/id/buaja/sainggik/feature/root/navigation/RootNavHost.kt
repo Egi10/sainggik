@@ -8,7 +8,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
+import id.buaja.sainggik.feature.budget.navigation.BudgetManageDestination
+import id.buaja.sainggik.feature.budget.navigation.budgetManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
+import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetManage
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
@@ -17,6 +20,7 @@ import id.buaja.sainggik.feature.onboarding.navigation.onboardingScreen
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.ManageBudgetDestination
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToManageBudget
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
+import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
 import id.buaja.sainggik.feature.pocket.navigation.pocketScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
@@ -92,17 +96,36 @@ fun RootNavHost(
             onBudgetDestination = {
                 when (it) {
                     BudgetDestination.NavigateToAddBudget -> {
-                        navHostController.navigateToManageBudget()
+                        navHostController.navigateToBudgetManage()
                     }
 
                     is BudgetDestination.NavigateToEditBudget -> {
-                        navHostController.navigateToManageBudget(
+                        navHostController.navigateToBudgetManage(
                             budgetId = it.budgetId,
                         )
                     }
 
                     BudgetDestination.NavigateToHistory -> {
                         // TODO: Navigate to budget history screen
+                    }
+
+                    BudgetDestination.NavigateToManageCategory -> {
+                        navHostController.navigate(PlanningRoute)
+                    }
+                }
+            },
+        )
+
+        budgetManageScreen(
+            onBudgetManageDestination = {
+                when (it) {
+                    BudgetManageDestination.NavigateBack -> {
+                        navHostController.popBackStack()
+                    }
+
+                    BudgetManageDestination.NavigateToAddCategory -> {
+                        navHostController.popBackStack()
+                        navHostController.navigate(PlanningRoute)
                     }
                 }
             },

@@ -13,26 +13,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.components.SainggikInteractiveCard
 import id.buaja.sainggik.core.designsystem.components.SainggikProgressIndicator
 import id.buaja.sainggik.core.designsystem.components.SainggikProgressIndicatorDefaults
-import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
-import id.buaja.sainggik.core.designsystem.icon.collection.AccountBalanceWallet
-import id.buaja.sainggik.core.designsystem.icon.collection.CardGiftcard
-import id.buaja.sainggik.core.designsystem.icon.collection.Category
-import id.buaja.sainggik.core.designsystem.icon.collection.DirectionsCar
-import id.buaja.sainggik.core.designsystem.icon.collection.Movie
-import id.buaja.sainggik.core.designsystem.icon.collection.ReceiptLong
-import id.buaja.sainggik.core.designsystem.icon.collection.Restaurant
-import id.buaja.sainggik.core.designsystem.icon.collection.ShoppingBag
-import id.buaja.sainggik.core.designsystem.icon.collection.TrendingUp
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.ui.IconBadge
 import id.buaja.sainggik.core.ui.StatusBadge
+import id.buaja.sainggik.core.ui.resolveCategoryIcon
 import id.buaja.sainggik.core.utils.AppLocale
 import id.buaja.sainggik.core.utils.formatCurrency
 import id.buaja.sainggik.feature.budget.main.contract.BudgetState
@@ -163,7 +153,7 @@ internal fun BudgetCategoryCard(
                 .fillMaxWidth(),
             progress = item.progress,
             showLabel = false,
-            warningThreshold = 80, // TODO ini nanti harusnya dari data
+            warningThreshold = item.warningThreshold,
             colors = SainggikProgressIndicatorDefaults.colors(
                 warningColor = SainggikTheme.colors.tertiary,
             ),
@@ -207,33 +197,6 @@ internal fun BudgetCategoryCard(
                 style = SainggikTheme.typography.bodySmall,
                 color = SainggikTheme.colors.onSurfaceVariant,
             )
-        }
-    }
-}
-
-private fun resolveCategoryIcon(
-    iconResourceName: String?,
-    categoryName: String,
-): ImageVector {
-    return when (iconResourceName) {
-        "ic_food" -> SainggikIcon.Restaurant
-        "ic_transport" -> SainggikIcon.DirectionsCar
-        "ic_shopping" -> SainggikIcon.ShoppingBag
-        "ic_bills" -> SainggikIcon.ReceiptLong
-        "ic_entertainment" -> SainggikIcon.Movie
-        "ic_salary" -> SainggikIcon.AccountBalanceWallet
-        "ic_bonus" -> SainggikIcon.CardGiftcard
-        "ic_investment" -> SainggikIcon.TrendingUp
-        else -> {
-            val normalized = categoryName.lowercase()
-            when {
-                normalized.contains("makan") || normalized.contains("minum") -> SainggikIcon.Restaurant
-                normalized.contains("transport") -> SainggikIcon.DirectionsCar
-                normalized.contains("belanja") -> SainggikIcon.ShoppingBag
-                normalized.contains("tagihan") -> SainggikIcon.ReceiptLong
-                normalized.contains("hiburan") -> SainggikIcon.Movie
-                else -> SainggikIcon.Category
-            }
         }
     }
 }

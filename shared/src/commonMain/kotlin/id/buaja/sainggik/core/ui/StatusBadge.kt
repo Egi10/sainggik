@@ -1,6 +1,7 @@
 package id.buaja.sainggik.core.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -33,6 +34,7 @@ fun StatusBadge(
     iconSize: Dp = 14.dp,
     containerColor: Color = SainggikTheme.colors.secondaryContainer,
     contentColor: Color = SainggikTheme.colors.onSecondaryContainer,
+    borderColor: Color = Color.Transparent,
     shape: Shape = SainggikTheme.shapes.full,
     textStyle: TextStyle = SainggikTheme.typography.labelMedium,
     contentPadding: PaddingValues = if (leadingIcon != null) {
@@ -53,6 +55,17 @@ fun StatusBadge(
             .background(
                 color = containerColor,
                 shape = shape,
+            )
+            .then(
+                if (borderColor != Color.Transparent) {
+                    Modifier.border(
+                        width = 1.dp,
+                        color = borderColor,
+                        shape = shape,
+                    )
+                } else {
+                    Modifier
+                },
             )
             .padding(paddingValues = contentPadding),
         horizontalArrangement = Arrangement.spacedBy(

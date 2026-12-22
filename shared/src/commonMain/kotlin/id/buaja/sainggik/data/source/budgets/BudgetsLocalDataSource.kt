@@ -11,6 +11,10 @@ interface BudgetsLocalDataSource {
     fun getAllBudgetsWithCategory(): Flow<List<SelectAllBudgetsWithCategory>>
     fun getBudgetSummaries(): Flow<List<SelectBudgetSummary>>
     suspend fun getBudgetById(id: Long): Budgets
+    suspend fun getOverlappingBudgetCategoryIds(
+        startDate: String,
+        endDate: String,
+    ): List<Long>
     suspend fun deleteBudget(id: Long): Long
     suspend fun editBudget(budgets: Budgets): Long
     fun getBudgetsExceedingThreshold(threshold: Double): Flow<List<GetBudgetsExceedingThreshold>>

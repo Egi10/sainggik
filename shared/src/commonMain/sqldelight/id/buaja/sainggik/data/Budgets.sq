@@ -5,7 +5,8 @@ CREATE TABLE budgets (
     end_date TEXT NOT NULL,   -- YYYY-MM-DD
     amount_limit REAL NOT NULL,
     created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    warning_threshold INTEGER NOT NULL DEFAULT 80
 );
 
 insertBudget:
@@ -16,8 +17,9 @@ INSERT INTO budgets(
     end_date,
     amount_limit,
     created_at,
-    updated_at
-) VALUES (?, ?, ?, ?, ?, ?, ?);
+    updated_at,
+    warning_threshold
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 
 selectBudgetById:
 SELECT
@@ -27,14 +29,26 @@ SELECT
     end_date,
     amount_limit,
     created_at,
-    updated_at
+    updated_at,
+    warning_threshold
 FROM budgets
 WHERE id = :budgetId;
 
+selectOverlappingBudgetCategoryIds:
+SELECT DISTINCT category_id
+FROM budgets
+WHERE start_date <= :endDate
+    AND end_date >= :startDate;
+
 updateBudget:
 UPDATE budgets
-SET start_date = ?, end_date = ?, amount_limit = ?, updated_at = ?
-WHERE id = ?;
+SET category_id = COALESCE(NULLIF(:categoryId, 0), category_id),
+    start_date = :startDate,
+    end_date = :endDate,
+    amount_limit = :amountLimit,
+    warning_threshold = :warningThreshold,
+    updated_at = :updatedAt
+WHERE id = :id;
 
 deleteBudget:
 DELETE FROM budgets
@@ -49,6 +63,7 @@ ORDER BY start_date DESC;
 
 selectBudgetSummary:
 SELECT budgets.id AS budget_id, budgets.start_date, budgets.end_date, budgets.amount_limit AS budget_amount,
+    budgets.warning_threshold AS warning_threshold,
     categories.id AS category_id, categories.name AS category_name,
     categories.icon_resource_name AS category_icon,
     IFNULL(SUM(transactions.amount), 0) AS spent_amount,

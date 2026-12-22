@@ -46,7 +46,8 @@ data class SainggikChipColors(
     val selectedIconColor: Color = iconColor,
     val selectedBorderColor: Color = Color.Transparent,
     val disabledContainerColor: Color = containerColor,
-    val disabledContentColor: Color = contentColor.copy(alpha = 0.5f)
+    val disabledContentColor: Color = contentColor.copy(alpha = 0.5f),
+    val disabledIconColor: Color = disabledContentColor,
 )
 
 object SainggikChipDefaults {
@@ -69,22 +70,26 @@ object SainggikChipDefaults {
     fun filterChipColors(
         containerColor: Color = SainggikTheme.colors.surfaceContainerLowest,
         contentColor: Color = SainggikTheme.colors.onSurfaceVariant,
+        iconColor: Color = contentColor,
         borderColor: Color = SainggikTheme.colors.outlineVariant,
         selectedContainerColor: Color = SainggikTheme.colors.primary,
         selectedContentColor: Color = SainggikTheme.colors.onPrimary,
+        selectedIconColor: Color = selectedContentColor,
         disabledContainerColor: Color = SainggikTheme.colors.surfaceContainerHigh,
-        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+        disabledContentColor: Color = SainggikTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
+        disabledIconColor: Color = disabledContentColor,
     ): SainggikChipColors = SainggikChipColors(
         containerColor = containerColor,
         contentColor = contentColor,
-        iconColor = contentColor,
+        iconColor = iconColor,
         borderColor = borderColor,
         selectedContainerColor = selectedContainerColor,
         selectedContentColor = selectedContentColor,
-        selectedIconColor = selectedContentColor,
+        selectedIconColor = selectedIconColor,
         selectedBorderColor = Color.Transparent,
         disabledContainerColor = disabledContainerColor,
-        disabledContentColor = disabledContentColor
+        disabledContentColor = disabledContentColor,
+        disabledIconColor = disabledIconColor,
     )
 
     @Composable
@@ -174,7 +179,7 @@ fun SainggikFilterChip(
     )
     val iconColor by animateColorAsState(
         targetValue = when {
-            !enabled -> colors.disabledContentColor
+            !enabled -> colors.disabledIconColor
             selected -> colors.selectedIconColor
             else -> colors.iconColor
         },

@@ -2,10 +2,12 @@ package id.buaja.sainggik.data.source.categories
 
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
+import id.buaja.sainggik.core.database.entity.CategoriesTypeEntity
 import id.buaja.sainggik.core.utils.DispatcherProvider
 import id.buaja.sainggik.data.Categories
 import id.buaja.sainggik.data.CategoriesQueries
 import id.buaja.sainggik.data.SelectAllCategories
+import id.buaja.sainggik.data.SelectCategoriesByType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
@@ -28,6 +30,14 @@ class CategoriesLocalDataSourceImpl(
         return categoriesQueries.selectAllCategories()
             .asFlow()
             .mapToList(dispatcherProvider.io)
+    }
+
+    override suspend fun getCategoriesByType(
+        type: CategoriesTypeEntity,
+    ): List<SelectCategoriesByType> = withContext(dispatcherProvider.io) {
+        categoriesQueries.selectCategoriesByType(
+            type = type,
+        ).executeAsList()
     }
 
     override suspend fun deleteCategories(id: Long): Long = withContext(dispatcherProvider.io) {

@@ -42,6 +42,18 @@ object DateTimeHelper {
         )
     }
 
+    fun parseToLocalDateOrNull(
+        date: String?,
+        format: DateTimeFormat<LocalDate>,
+    ): LocalDate? {
+        if (date.isNullOrBlank()) return null
+        return runCatching {
+            format.parse(
+                input = date
+            )
+        }.getOrNull()
+    }
+
     fun formatDate(
         date: String,
         inputFormat: DateTimeFormat<LocalDate>,
@@ -134,7 +146,7 @@ object DateTimeHelper {
         )
     }
 
-    private fun daysInMonth(
+    fun daysInMonth(
         year: Int,
         month: Month,
     ): Int {
@@ -199,6 +211,14 @@ object DateTimeHelper {
             dayOfWeek(
                 names = SainggikDayOfWeekNames.INDONESIAN_ABBREVIATED
             )
+        }
+
+        val MONTH_YEAR: DateTimeFormat<LocalDate> = LocalDate.Format {
+            monthName(
+                names = SainggikMonthNames.INDONESIAN_FULL
+            )
+            char(' ')
+            year()
         }
     }
 }

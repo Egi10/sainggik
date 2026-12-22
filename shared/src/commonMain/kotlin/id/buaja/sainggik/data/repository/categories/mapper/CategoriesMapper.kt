@@ -4,6 +4,7 @@ import id.buaja.sainggik.core.database.entity.CategoriesTypeEntity
 import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.data.Categories
 import id.buaja.sainggik.data.SelectAllCategories
+import id.buaja.sainggik.data.SelectCategoriesByType
 import id.buaja.sainggik.domain.model.category.Category
 import id.buaja.sainggik.domain.model.category.CategoryGroup
 import id.buaja.sainggik.domain.model.category.CategoryParam
@@ -44,6 +45,7 @@ internal fun List<SelectAllCategories>.asCategoriesDomainModel(): List<Category>
             id = it.id,
             name = it.name,
             type = it.type.asCategoryTypeDomainModel(),
+            iconResourceName = it.icon_resource_name,
         )
     }
 }
@@ -61,9 +63,28 @@ internal fun List<SelectAllCategories>.asCategoriesGroupDomainModel(): List<Cate
                     id = it.id,
                     name = it.name,
                     type = it.type.asCategoryTypeDomainModel(),
+                    iconResourceName = it.icon_resource_name,
                 )
             }
         )
+    }
+}
+
+internal fun List<SelectCategoriesByType>.asCategoriesByTypeDomainModel(): List<Category> {
+    return this.map {
+        Category(
+            id = it.id,
+            name = it.name,
+            type = it.type.asCategoryTypeDomainModel(),
+            iconResourceName = it.icon_resource_name,
+        )
+    }
+}
+
+internal fun TypeCategory.asCategoriesTypeEntity(): CategoriesTypeEntity {
+    return when (this) {
+        TypeCategory.INCOME -> CategoriesTypeEntity.INCOME
+        TypeCategory.EXPENSE -> CategoriesTypeEntity.EXPENSE
     }
 }
 

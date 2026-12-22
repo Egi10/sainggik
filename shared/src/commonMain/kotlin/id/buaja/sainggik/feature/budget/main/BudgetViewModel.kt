@@ -7,18 +7,22 @@ import id.buaja.sainggik.core.utils.Result
 import id.buaja.sainggik.core.utils.onError
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryCategory
 import id.buaja.sainggik.domain.model.budgets.LatestBudgetOverview
+import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.domain.usecase.budgets.CopyBudgetsToCycleUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetLatestBudgetOverviewUseCase
+import id.buaja.sainggik.domain.usecase.categories.GetCategoriesUseCase
 import id.buaja.sainggik.feature.budget.main.contract.BudgetIntent
 import id.buaja.sainggik.feature.budget.main.contract.BudgetSideEffect
 import id.buaja.sainggik.feature.budget.main.contract.BudgetState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class BudgetViewModel(
     private val getLatestBudgetOverviewUseCase: GetLatestBudgetOverviewUseCase,
     private val copyBudgetsToCycleUseCase: CopyBudgetsToCycleUseCase,
+    private val getCategoriesUseCase: GetCategoriesUseCase,
 ) : BaseViewModel<BudgetState, BudgetSideEffect>(
     initialState = BudgetState.Loading,
 ) {
@@ -39,7 +43,7 @@ class BudgetViewModel(
             }
 
             BudgetIntent.OnAddBudgetClick -> {
-                sideEffect { BudgetSideEffect.NavigateToAddBudget }
+                handleAddBudgetClick()
             }
 
             is BudgetIntent.OnBudgetItemClick -> {
@@ -150,7 +154,7 @@ class BudgetViewModel(
     private fun BudgetSummaryCategory.toUiCategory(): BudgetState.Active.Category {
         val status = when {
             progress >= EXCEEDED_THRESHOLD_PERCENT -> BudgetState.Active.Category.Status.EXCEEDED
-            progress >= GetLatestBudgetOverviewUseCase.WARNING_THRESHOLD_PERCENT -> BudgetState.Active.Category.Status.WARNING
+            progress >= warningThreshold -> BudgetState.Active.Category.Status.WARNING
             else -> BudgetState.Active.Category.Status.SAFE
         }
 
@@ -163,6 +167,7 @@ class BudgetViewModel(
             spentAmount = spentAmount,
             remainingAmount = remainingAmount,
             progress = progress,
+            warningThreshold = warningThreshold,
             status = status,
         )
     }
@@ -176,6 +181,22 @@ class BudgetViewModel(
     private fun dismissWarningBanner() {
         updateState {
             (this as? BudgetState.Active)?.copy(isWarningDismissed = true) ?: this
+        }
+    }
+
+    private fun handleAddBudgetClick() = intent {
+        val result = getCategoriesUseCase.invoke()
+            .first { it !is Result.Loading }
+
+        val hasExpenseCategories = when (result) {
+            is Result.Success -> result.data.any { it.type == TypeCategory.EXPENSE }
+            is Result.Error, Result.Loading -> true
+        }
+
+        if (hasExpenseCategories) {
+            postSideEffect(BudgetSideEffect.NavigateToAddBudget)
+        } else {
+            postSideEffect(BudgetSideEffect.ShowEmptyCategorySheet)
         }
     }
 

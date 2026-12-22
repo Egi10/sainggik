@@ -7,11 +7,11 @@ import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetsGroupDomainMode
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetsSummaryGroupDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asUpdateBudgets
 import id.buaja.sainggik.data.source.budgets.BudgetsLocalDataSource
+import id.buaja.sainggik.domain.model.budgets.Budget
+import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetSummaryGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
-import id.buaja.sainggik.domain.model.budgets.Budget
-import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetsParam
 import id.buaja.sainggik.domain.repository.BudgetsRepository
 import kotlinx.coroutines.flow.Flow
@@ -44,6 +44,16 @@ class BudgetsRepositoryImpl(
         return budgetsLocalDataSource.getBudgetById(
             id = id
         ).asBudgetDomainModel()
+    }
+
+    override suspend fun getOverlappingBudgetCategoryIds(
+        startDate: String,
+        endDate: String,
+    ): Set<Long> {
+        return budgetsLocalDataSource.getOverlappingBudgetCategoryIds(
+            startDate = startDate,
+            endDate = endDate,
+        ).toSet()
     }
 
     override suspend fun deleteBudget(id: Long) {

@@ -4,4 +4,5 @@ sealed interface BudgetSideEffect {
     data object NavigateToAddBudget : BudgetSideEffect
     data class NavigateToEditBudget(val budgetId: Long) : BudgetSideEffect
     data object NavigateToHistory : BudgetSideEffect
+    data object ShowEmptyCategorySheet : BudgetSideEffect
 }

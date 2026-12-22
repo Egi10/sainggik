@@ -1,6 +1,7 @@
 package id.buaja.sainggik.di
 
 import id.buaja.sainggik.feature.budget.main.BudgetViewModel
+import id.buaja.sainggik.feature.budget.manage.BudgetManageViewModel
 import id.buaja.sainggik.feature.home.HomeViewModel
 import id.buaja.sainggik.feature.onboarding.OnboardingViewModel
 import id.buaja.sainggik.feature.planning.budget.list.ListBudgetViewModel
@@ -32,4 +33,5 @@ val viewModelModule = module {
 
     viewModelOf(::HomeViewModel)
     viewModelOf(::BudgetViewModel)
+    viewModelOf(::BudgetManageViewModel)
 }

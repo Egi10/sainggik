@@ -5,7 +5,7 @@ data class BudgetSummaryGroup(
     val endDate: String,
     val rawStartDate: String,
     val rawEndDate: String = "",
-    val categories: List<BudgetSummaryCategory>
+    val categories: List<BudgetSummaryCategory>,
 )
 
 data class BudgetSummaryCategory(
@@ -16,5 +16,6 @@ data class BudgetSummaryCategory(
     val budgetAmount: Double,
     val remainingAmount: Double,
     val spentAmount: Double,
-    val progress: Int
+    val progress: Int,
+    val warningThreshold: Int = 80,
 )

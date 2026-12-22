@@ -5,4 +5,6 @@ data class BudgetUpdateParam(
     val startDate: String,
     val endDate: String,
     val amountLimit: Double,
+    val categoryId: Long = 0L,
+    val warningThreshold: Int = 80,
 )

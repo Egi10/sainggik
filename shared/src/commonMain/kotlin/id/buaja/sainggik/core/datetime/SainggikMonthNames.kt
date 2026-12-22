@@ -9,4 +9,11 @@ object SainggikMonthNames {
             "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
         )
     )
+
+    val INDONESIAN_FULL: MonthNames = MonthNames(
+        listOf(
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        )
+    )
 }

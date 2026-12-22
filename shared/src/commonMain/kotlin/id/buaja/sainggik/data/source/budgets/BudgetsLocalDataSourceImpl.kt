@@ -3,7 +3,11 @@ package id.buaja.sainggik.data.source.budgets
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import id.buaja.sainggik.core.utils.DispatcherProvider
-import id.buaja.sainggik.data.*
+import id.buaja.sainggik.data.Budgets
+import id.buaja.sainggik.data.BudgetsQueries
+import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
+import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
+import id.buaja.sainggik.data.SelectBudgetSummary
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
@@ -19,7 +23,8 @@ class BudgetsLocalDataSourceImpl(
             end_date = budgets.end_date,
             amount_limit = budgets.amount_limit,
             created_at = budgets.created_at,
-            updated_at = budgets.updated_at
+            updated_at = budgets.updated_at,
+            warning_threshold = budgets.warning_threshold,
         )
     }
 
@@ -41,6 +46,16 @@ class BudgetsLocalDataSourceImpl(
         ).executeAsOne()
     }
 
+    override suspend fun getOverlappingBudgetCategoryIds(
+        startDate: String,
+        endDate: String,
+    ): List<Long> = withContext(dispatcherProvider.io) {
+        return@withContext budgetsQueries.selectOverlappingBudgetCategoryIds(
+            startDate = startDate,
+            endDate = endDate,
+        ).executeAsList()
+    }
+
     override suspend fun deleteBudget(id: Long): Long = withContext(dispatcherProvider.io) {
         return@withContext budgetsQueries.deleteBudget(
             id = id
@@ -49,11 +64,13 @@ class BudgetsLocalDataSourceImpl(
 
     override suspend fun editBudget(budgets: Budgets): Long = withContext(dispatcherProvider.io) {
         return@withContext budgetsQueries.updateBudget(
-            start_date = budgets.start_date,
-            end_date = budgets.end_date,
-            amount_limit = budgets.amount_limit,
-            updated_at = budgets.updated_at,
-            id = budgets.id
+            categoryId = budgets.category_id,
+            startDate = budgets.start_date,
+            endDate = budgets.end_date,
+            amountLimit = budgets.amount_limit,
+            warningThreshold = budgets.warning_threshold,
+            updatedAt = budgets.updated_at,
+            id = budgets.id,
         )
     }
 

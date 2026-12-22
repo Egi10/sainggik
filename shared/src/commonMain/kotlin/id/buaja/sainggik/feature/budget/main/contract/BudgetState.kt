@@ -65,6 +65,7 @@ sealed interface BudgetState {
             val spentAmount: Double,
             val remainingAmount: Double,
             val progress: Int,
+            val warningThreshold: Int = 80,
             val status: Status,
         ) {
             enum class Status {

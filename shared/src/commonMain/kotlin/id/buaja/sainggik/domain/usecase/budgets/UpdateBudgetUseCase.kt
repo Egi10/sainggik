@@ -6,12 +6,14 @@ import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
 import id.buaja.sainggik.domain.repository.BudgetsRepository
 
 class UpdateBudgetUseCase(
-    private val budgetsRepository: BudgetsRepository
+    private val budgetsRepository: BudgetsRepository,
 ) {
-    suspend operator fun invoke(param: BudgetUpdateParam): Result<Unit> {
+    suspend operator fun invoke(
+        param: BudgetUpdateParam,
+    ): Result<Unit> {
         return executeWithResult {
             budgetsRepository.editBudget(
-                param = param
+                param = param,
             )
         }
     }
