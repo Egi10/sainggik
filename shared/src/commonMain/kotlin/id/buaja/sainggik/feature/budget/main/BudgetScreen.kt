@@ -3,18 +3,13 @@ package id.buaja.sainggik.feature.budget.main
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
-import id.buaja.sainggik.core.designsystem.icon.collection.Add
-import id.buaja.sainggik.core.designsystem.icon.collection.History
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
-import id.buaja.sainggik.core.ui.AppHeader
-import id.buaja.sainggik.core.ui.AppHeaderMode
 import id.buaja.sainggik.core.ui.ErrorState
+import id.buaja.sainggik.feature.budget.main.component.BudgetTopBar
 import id.buaja.sainggik.feature.budget.main.contract.BudgetIntent
 import id.buaja.sainggik.feature.budget.main.contract.BudgetState
 import id.buaja.sainggik.feature.budget.main.contract.OnBudgetIntent
@@ -25,9 +20,6 @@ import id.buaja.sainggik.feature.budget.main.section.BudgetLoadingSection
 import org.jetbrains.compose.resources.stringResource
 import sainggik.shared.generated.resources.Res
 import sainggik.shared.generated.resources.desc_error_load_data
-import sainggik.shared.generated.resources.label_budget_history
-import sainggik.shared.generated.resources.label_budget_not_set
-import sainggik.shared.generated.resources.title_budget
 
 @Composable
 internal fun BudgetScreen(
@@ -35,67 +27,14 @@ internal fun BudgetScreen(
     onIntent: OnBudgetIntent,
     modifier: Modifier = Modifier,
 ) {
-    val headerSubtitle = when (state) {
-        BudgetState.Empty -> {
-            stringResource(Res.string.label_budget_not_set)
-        }
-
-        is BudgetState.ExpiredCycle -> {
-            state.periodLabel.takeIf { it.isNotEmpty() }
-        }
-
-        is BudgetState.Active -> {
-            state.periodLabel.takeIf { it.isNotEmpty() }
-        }
-
-        BudgetState.Loading, is BudgetState.Error -> {
-            null
-        }
-    }
-
-    val headerMode = when (state) {
-        is BudgetState.Active -> {
-            AppHeaderMode.IconWithAction(
-                icon = SainggikIcon.History,
-                iconContentDescription = stringResource(Res.string.label_budget_history),
-                onIconClick = {
-                    onIntent.invoke(BudgetIntent.OnHistoryClick)
-                },
-                actionText = stringResource(Res.string.title_budget),
-                actionLeadingIcon = SainggikIcon.Add,
-                onActionClick = {
-                    onIntent.invoke(BudgetIntent.OnAddBudgetClick)
-                },
-            )
-        }
-
-        is BudgetState.ExpiredCycle -> {
-            AppHeaderMode.IconOnly(
-                icon = SainggikIcon.History,
-                contentDescription = stringResource(Res.string.label_budget_history),
-                onClick = {
-                    onIntent.invoke(BudgetIntent.OnHistoryClick)
-                },
-            )
-        }
-
-        BudgetState.Loading,
-        BudgetState.Empty,
-        is BudgetState.Error -> {
-            AppHeaderMode.None
-        }
-    }
-
     Scaffold(
         modifier = modifier,
         containerColor = SainggikTheme.colors.background,
         contentWindowInsets = WindowInsets(),
         topBar = {
-            AppHeader(
-                modifier = Modifier.statusBarsPadding(),
-                title = stringResource(Res.string.title_budget),
-                subtitle = headerSubtitle,
-                mode = headerMode,
+            BudgetTopBar(
+                state = state,
+                onIntent = onIntent,
             )
         },
     ) { paddingValues ->

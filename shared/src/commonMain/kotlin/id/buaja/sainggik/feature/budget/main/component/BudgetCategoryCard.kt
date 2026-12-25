@@ -13,14 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.components.SainggikInteractiveCard
 import id.buaja.sainggik.core.designsystem.components.SainggikProgressIndicator
 import id.buaja.sainggik.core.designsystem.components.SainggikProgressIndicatorDefaults
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
-import id.buaja.sainggik.core.ui.IconBadge
+import id.buaja.sainggik.core.ui.ListItemRow
 import id.buaja.sainggik.core.ui.StatusBadge
 import id.buaja.sainggik.core.ui.resolveCategoryIcon
 import id.buaja.sainggik.core.utils.AppLocale
@@ -95,53 +94,27 @@ internal fun BudgetCategoryCard(
             all = SainggikTheme.spacing.gutterLg
         ),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(
-                space = SainggikTheme.spacing.gutterMd,
+        ListItemRow(
+            icon = resolveCategoryIcon(
+                iconResourceName = item.iconResourceName,
+                categoryName = item.name,
             ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconBadge(
-                icon = resolveCategoryIcon(
-                    iconResourceName = item.iconResourceName,
-                    categoryName = item.name,
-                ),
-                containerSize = 40.dp,
-                iconSize = 18.dp,
-                shape = SainggikTheme.shapes.medium,
-                containerColor = iconContainerColor,
-                iconTint = iconTint,
-            )
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = item.name,
-                    style = SainggikTheme.typography.titleMedium,
-                    color = SainggikTheme.colors.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            title = item.name,
+            subtitle = remainingText,
+            contentPadding = PaddingValues(0.dp),
+            iconContainerSize = 40.dp,
+            iconSize = 18.dp,
+            iconContainerColor = iconContainerColor,
+            iconTint = iconTint,
+            subtitleColor = remainingTextColor,
+            trailingContent = {
+                StatusBadge(
+                    text = "${item.progress}%",
+                    containerColor = badgeContainerColor,
+                    contentColor = badgeContentColor,
                 )
-
-                Text(
-                    text = remainingText,
-                    style = SainggikTheme.typography.bodySmall,
-                    color = remainingTextColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
-            StatusBadge(
-                text = "${item.progress}%",
-                containerColor = badgeContainerColor,
-                contentColor = badgeContentColor,
-            )
-        }
+            },
+        )
 
         Spacer(
             modifier = Modifier

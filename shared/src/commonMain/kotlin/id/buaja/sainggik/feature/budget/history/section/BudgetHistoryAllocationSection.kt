@@ -13,12 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.components.SainggikCard
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
-import id.buaja.sainggik.core.ui.IconBadge
+import id.buaja.sainggik.core.ui.ListItemRow
 import id.buaja.sainggik.core.ui.resolveCategoryIcon
 import id.buaja.sainggik.core.utils.AppLocale
 import id.buaja.sainggik.core.utils.formatCurrency
@@ -126,59 +125,30 @@ private fun BudgetHistoryAllocationRow(
         SainggikTheme.colors.onSurface
     }
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                horizontal = SainggikTheme.spacing.gutterLg,
-                vertical = SainggikTheme.spacing.gutterMd,
-            ),
-        horizontalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterMd,
+    ListItemRow(
+        modifier = modifier,
+        icon = resolveCategoryIcon(
+            iconResourceName = category.iconResourceName,
+            categoryName = category.name,
         ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconBadge(
-            icon = resolveCategoryIcon(
-                iconResourceName = category.iconResourceName,
-                categoryName = category.name,
-            ),
-            containerSize = 40.dp,
-            iconSize = 18.dp,
-            shape = SainggikTheme.shapes.medium,
-            containerColor = iconContainerColor,
-            iconTint = iconTint,
-        )
-
-        Column(
-            modifier = Modifier
-                .weight(1f),
-        ) {
-            Text(
-                text = category.name,
-                style = SainggikTheme.typography.titleSmall,
-                color = SainggikTheme.colors.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            Text(
-                text = subtitleText,
-                style = SainggikTheme.typography.bodySmall,
-                color = subtitleColor,
-            )
-        }
-
-        Text(
-            text = formatCurrency(
-                amount = category.spentAmount.roundToLong(),
-                locale = AppLocale.INDONESIA,
-            ),
-            style = SainggikTheme.typography.titleSmall,
-            color = amountColor,
-            maxLines = 1,
-        )
-    }
+        title = category.name,
+        subtitle = subtitleText,
+        trailingText = formatCurrency(
+            amount = category.spentAmount.roundToLong(),
+            locale = AppLocale.INDONESIA,
+        ),
+        contentPadding = PaddingValues(
+            horizontal = SainggikTheme.spacing.gutterLg,
+            vertical = SainggikTheme.spacing.gutterMd,
+        ),
+        iconContainerSize = 40.dp,
+        iconSize = 18.dp,
+        iconContainerColor = iconContainerColor,
+        iconTint = iconTint,
+        titleStyle = SainggikTheme.typography.titleSmall,
+        subtitleColor = subtitleColor,
+        trailingTextColor = amountColor,
+    )
 }
 
 @Preview

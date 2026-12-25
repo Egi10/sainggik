@@ -146,6 +146,36 @@ object DateTimeHelper {
         )
     }
 
+    fun getMonthRange(
+        referenceDate: LocalDate = getCurrentLocalDate(),
+    ): DateRange {
+        val startDate = LocalDate(
+            year = referenceDate.year,
+            month = referenceDate.month,
+            day = 1,
+        )
+        val endDate = LocalDate(
+            year = referenceDate.year,
+            month = referenceDate.month,
+            day = daysInMonth(
+                year = referenceDate.year,
+                month = referenceDate.month,
+            ),
+        )
+        return DateRange(
+            startDate = startDate,
+            endDate = endDate,
+            startRaw = formatDate(
+                date = startDate,
+                outputFormat = Formats.DATE,
+            ),
+            endRaw = formatDate(
+                date = endDate,
+                outputFormat = Formats.DATE,
+            ),
+        )
+    }
+
     fun daysInMonth(
         year: Int,
         month: Month,
@@ -160,6 +190,13 @@ object DateTimeHelper {
             .minus(value = 1, unit = DateTimeUnit.DAY)
             .day
     }
+
+    data class DateRange(
+        val startDate: LocalDate,
+        val endDate: LocalDate,
+        val startRaw: String,
+        val endRaw: String,
+    )
 
     object Formats {
         val DATE: DateTimeFormat<LocalDate> = LocalDate.Format {

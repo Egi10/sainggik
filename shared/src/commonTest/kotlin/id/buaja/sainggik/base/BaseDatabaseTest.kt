@@ -10,20 +10,24 @@ import kotlin.test.AfterTest
  */
 expect fun createDriver(): SqlDriver
 
-class TestDatabaseDriverFactory : DatabaseDriverFactory {
+class TestDatabaseDriverFactory(
+    private val driverProvider: () -> SqlDriver = ::createDriver,
+) : DatabaseDriverFactory {
     override fun createDriver(): SqlDriver {
-        return id.buaja.sainggik.base.createDriver()
+        return driverProvider()
     }
 }
 
 open class BaseDatabaseTest {
     private val driver: SqlDriver by lazy {
-        TestDatabaseDriverFactory().createDriver()
+        createDriver()
     }
 
     val database by lazy {
         DatabaseFactory.createDatabase(
-            driverFactory = TestDatabaseDriverFactory()
+            driverFactory = TestDatabaseDriverFactory(
+                driverProvider = { driver },
+            ),
         )
     }
 

@@ -3,13 +3,13 @@ package id.buaja.sainggik.feature.root.navigation
 import androidx.compose.ui.graphics.vector.ImageVector
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
 import id.buaja.sainggik.core.designsystem.icon.collection.Activity
+import id.buaja.sainggik.core.designsystem.icon.collection.Analytics
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
 import id.buaja.sainggik.core.designsystem.icon.collection.Home
-import id.buaja.sainggik.core.designsystem.icon.collection.Pocket
 import id.buaja.sainggik.feature.activity.navigation.ActivityRoute
 import id.buaja.sainggik.feature.budget.navigation.BudgetRoute
 import id.buaja.sainggik.feature.home.navigation.HomeRoute
-import id.buaja.sainggik.feature.pocket.navigation.PocketRoute
+import id.buaja.sainggik.feature.report.navigation.ReportRoute
 
 enum class BottomNavDestination(
     val text: String,
@@ -31,9 +31,9 @@ enum class BottomNavDestination(
         icon = SainggikIcon.Budget,
         route = BudgetRoute
     ),
-    POCKET(
-        text = "Kantong",
-        icon = SainggikIcon.Pocket,
-        route = PocketRoute
+    REPORT(
+        text = "Laporan",
+        icon = SainggikIcon.Analytics,
+        route = ReportRoute
     )
 }

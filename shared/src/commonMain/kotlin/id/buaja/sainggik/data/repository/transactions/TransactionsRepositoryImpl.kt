@@ -6,15 +6,17 @@ import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionDailyS
 import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionDomainModel
 import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionGroupDomainModel
 import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionSpendingDomainModel
+import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionWithCategoryDomainModel
 import id.buaja.sainggik.data.repository.transactions.mapper.asTransactions
 import id.buaja.sainggik.data.repository.transactions.mapper.asTransactionsUpdate
 import id.buaja.sainggik.data.source.transactions.TransactionsLocalDataSource
 import id.buaja.sainggik.domain.model.category.TypeCategory
-import id.buaja.sainggik.domain.model.transactions.TransactionGroup
 import id.buaja.sainggik.domain.model.transactions.Transaction
 import id.buaja.sainggik.domain.model.transactions.TransactionDailySpending
+import id.buaja.sainggik.domain.model.transactions.TransactionGroup
 import id.buaja.sainggik.domain.model.transactions.TransactionSpending
 import id.buaja.sainggik.domain.model.transactions.TransactionSummary
+import id.buaja.sainggik.domain.model.transactions.TransactionWithCategory
 import id.buaja.sainggik.domain.model.transactions.TransactionsParam
 import id.buaja.sainggik.domain.model.transactions.TransactionsUpdateParam
 import id.buaja.sainggik.domain.repository.TransactionsRepository
@@ -90,5 +92,31 @@ class TransactionsRepositoryImpl(
         ).map {
             it.asTransactionDailySpendingDomainModel()
         }
+    }
+
+    override fun getTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<List<TransactionWithCategory>> {
+        return transactionsLocalDataSource.getTransactionsByDateRange(
+            startDate = startDate,
+            endDate = endDate
+        ).map {
+            it.asTransactionWithCategoryDomainModel()
+        }
+    }
+
+    override fun countTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<Long> {
+        return transactionsLocalDataSource.countTransactionsByDateRange(
+            startDate = startDate,
+            endDate = endDate
+        )
+    }
+
+    override fun countAllTransactions(): Flow<Long> {
+        return transactionsLocalDataSource.countAllTransactions()
     }
 }

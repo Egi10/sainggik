@@ -6,6 +6,7 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import kotlinx.coroutines.flow.Flow
 
@@ -29,4 +30,16 @@ interface TransactionsLocalDataSource {
         startDate: String,
         endDate: String
     ): Flow<List<GetDailyTransactionSpendingByDateRange>>
+
+    fun getTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<List<SelectTransactionsByDateRange>>
+
+    fun countTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<Long>
+
+    fun countAllTransactions(): Flow<Long>
 }

@@ -64,6 +64,8 @@ fun DateRangeBottomSheet(
     modifier: Modifier = Modifier,
     title: String = stringResource(Res.string.title_select_cycle_date),
     subtitle: String = stringResource(Res.string.desc_select_cycle_date),
+    startLabel: String = stringResource(Res.string.label_start_date),
+    endLabel: String = stringResource(Res.string.label_end_date),
 ) {
     SainggikModalBottomSheet(
         modifier = modifier,
@@ -80,6 +82,8 @@ fun DateRangeBottomSheet(
                 initialActiveField = initialActiveField,
                 title = title,
                 subtitle = subtitle,
+                startLabel = startLabel,
+                endLabel = endLabel,
                 onDismiss = onDismiss,
                 onApply = onApply,
             )
@@ -97,6 +101,8 @@ private fun DateRangePickerContent(
     modifier: Modifier = Modifier,
     title: String = stringResource(Res.string.title_select_cycle_date),
     subtitle: String = stringResource(Res.string.desc_select_cycle_date),
+    startLabel: String = stringResource(Res.string.label_start_date),
+    endLabel: String = stringResource(Res.string.label_end_date),
 ) {
     val fallbackToday = remember { DateTimeHelper.getCurrentLocalDate() }
     val parsedInitialStart = remember(initialStartDateRaw) {
@@ -163,7 +169,7 @@ private fun DateRangePickerContent(
             DateRangeModeSelector(
                 modifier = Modifier
                     .weight(1f),
-                label = stringResource(Res.string.label_start_date),
+                label = startLabel,
                 dateLabel = DateTimeHelper.formatDate(
                     date = selectedStart,
                     outputFormat = DateTimeHelper.Formats.DATE_SHORT,
@@ -181,7 +187,7 @@ private fun DateRangePickerContent(
 
             DateRangeModeSelector(
                 modifier = Modifier.weight(1f),
-                label = stringResource(Res.string.label_end_date),
+                label = endLabel,
                 dateLabel = DateTimeHelper.formatDate(
                     date = selectedEnd,
                     outputFormat = DateTimeHelper.Formats.DATE_SHORT,

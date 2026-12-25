@@ -16,18 +16,22 @@ class BudgetsLocalDataSourceImplTest : BaseDatabaseTest() {
     private val budgetLocalDataSourceImpl by lazy {
         BudgetsLocalDataSourceImpl(
             budgetsQueries = budgetsQueries,
-            dispatcherProvider = TestDispatcherProvider()
+            dispatcherProvider = TestDispatcherProvider(),
         )
     }
 
     @Test
     fun `when success save budget`() = runTest {
         budgetLocalDataSourceImpl.insertBudget(
-            budgets = BudgetsLocalDataSourceDummy.dummyBudgets
+            budgets = BudgetsLocalDataSourceDummy.dummyBudgets,
         )
 
         budgetLocalDataSourceImpl.getAllBudgetsWithCategory().test {
-            assertEquals(BudgetsLocalDataSourceDummy.expectSelectAllBudgets, awaitItem())
+            assertEquals(
+                BudgetsLocalDataSourceDummy.expectSelectAllBudgetsWithCategory,
+                awaitItem(),
+            )
+            cancelAndIgnoreRemainingEvents()
         }
     }
 }

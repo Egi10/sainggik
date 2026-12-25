@@ -1,11 +1,12 @@
 package id.buaja.sainggik.domain.repository
 
 import id.buaja.sainggik.domain.model.category.TypeCategory
-import id.buaja.sainggik.domain.model.transactions.TransactionGroup
 import id.buaja.sainggik.domain.model.transactions.Transaction
 import id.buaja.sainggik.domain.model.transactions.TransactionDailySpending
+import id.buaja.sainggik.domain.model.transactions.TransactionGroup
 import id.buaja.sainggik.domain.model.transactions.TransactionSpending
 import id.buaja.sainggik.domain.model.transactions.TransactionSummary
+import id.buaja.sainggik.domain.model.transactions.TransactionWithCategory
 import id.buaja.sainggik.domain.model.transactions.TransactionsParam
 import id.buaja.sainggik.domain.model.transactions.TransactionsUpdateParam
 import kotlinx.coroutines.flow.Flow
@@ -30,4 +31,16 @@ interface TransactionsRepository {
         startDate: String,
         endDate: String
     ): Flow<List<TransactionDailySpending>>
+
+    fun getTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<List<TransactionWithCategory>>
+
+    fun countTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<Long>
+
+    fun countAllTransactions(): Flow<Long>
 }

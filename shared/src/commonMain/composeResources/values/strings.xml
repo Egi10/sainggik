@@ -43,6 +43,14 @@
     <string name="title_budget_history_comparison_unavailable">Perbandingan Belum Tersedia</string>
     <string name="title_budget_history_allocation">Alokasi Pengeluaran</string>
     <string name="title_budget_history_select_cycle">Pilih Siklus Budget</string>
+    <string name="title_activity">Aktivitas</string>
+    <string name="title_filter_period">Filter Periode</string>
+    <string name="title_select_date_range">Pilih Rentang Tanggal</string>
+    <string name="title_activity_empty">Belum Ada Transaksi</string>
+    <string name="title_activity_empty_guide">Yang Bisa Kamu Pantau di Sini</string>
+    <string name="title_activity_guide_filter">Filter per periode &amp; kategori</string>
+    <string name="title_activity_guide_cashflow">Ringkasan arus kas otomatis</string>
+    <string name="title_activity_not_found">Transaksi Tidak Ditemukan</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -110,12 +118,20 @@
     <string name="label_budget_history_allocation_overlimit">Melebihi %1$d% · Limit %2$s</string>
     <string name="label_budget_history_allocation_normal">%1$d% · Limit %2$s</string>
     <string name="label_budget_history_cycle_spent_ratio">Terpakai %1$s / %2$s</string>
+    <string name="label_filter_period">Filter Periode</string>
+    <string name="label_custom_range_prompt">Atau Pilih Rentang Kustom</string>
+    <string name="label_from">Dari</string>
+    <string name="label_to">Sampai</string>
+    <string name="label_activity_filter_type_all">transaksi</string>
+    <string name="label_activity_filter_type_expense">catatan pengeluaran</string>
+    <string name="label_activity_filter_type_income">catatan pemasukan</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
     <string name="placeholder_start_date">Pilih Tanggal Mulai</string>
     <string name="placeholder_end_date">Pilih Tanggal Selesai</string>
     <string name="placeholder_onboarding_nickname">Misal: Raka</string>
+    <string name="placeholder_search_activity">Cari catatan atau kategori…</string>
 
     <string name="desc_total_income">Total pemasukan %1$s</string>
     <string name="desc_total_expense">Total pengeluaran %1$s</string>
@@ -152,6 +168,12 @@
     <string name="desc_budget_history_info_comparison">Lihat kategori mana yang naik atau berhasil kamu tekan dibanding siklus sebelumnya.</string>
     <string name="desc_budget_history_info_auto_archive">Setiap tanggal gajian baru, ringkasan periode lama langsung diarsipkan tanpa hilang.</string>
     <string name="desc_budget_history_comparison_unavailable">Perbandingan antar siklus akan muncul otomatis setelah Anda menyelesaikan siklus budget berikutnya.</string>
+    <string name="desc_select_activity_date_range">Filter transaksi berdasarkan tanggal mulai dan selesai</string>
+    <string name="desc_activity_empty">Semua catatan pemasukan, pengeluaran harian, dan pemindahan dana akan muncul rapi di sini.</string>
+    <string name="desc_activity_guide_filter">Cari pengeluaran bulan tertentu atau pisahkan pemasukan dan pengeluaran sekali ketuk.</string>
+    <string name="desc_activity_guide_cashflow">Total uang masuk dan keluar langsung terakumulasi setiap kali transaksi dicatat.</string>
+    <string name="desc_activity_not_found_with_query">Tidak ada %1$s yang cocok dengan &quot;%2$s&quot; pada periode %3$s.</string>
+    <string name="desc_activity_not_found_filter_only">Tidak ada %1$s pada periode %2$s.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -173,6 +195,10 @@
     <string name="button_cancel">Batal</string>
     <string name="button_understand">Mengerti</string>
     <string name="button_view_active_budget">Lihat Budget Aktif</string>
+    <string name="button_record">Catat</string>
+    <string name="button_apply_range">Terapkan Rentang</string>
+    <string name="button_record_transaction">Catat Transaksi</string>
+    <string name="button_reset_search_filter">Reset Pencarian &amp; Filter</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

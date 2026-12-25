@@ -7,14 +7,16 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import id.buaja.sainggik.domain.model.category.TypeCategory
-import id.buaja.sainggik.domain.model.transactions.TransactionGroup
-import id.buaja.sainggik.domain.model.transactions.TransactionItem
 import id.buaja.sainggik.domain.model.transactions.Transaction
 import id.buaja.sainggik.domain.model.transactions.TransactionDailySpending
+import id.buaja.sainggik.domain.model.transactions.TransactionGroup
+import id.buaja.sainggik.domain.model.transactions.TransactionItem
 import id.buaja.sainggik.domain.model.transactions.TransactionSpending
 import id.buaja.sainggik.domain.model.transactions.TransactionSummary
+import id.buaja.sainggik.domain.model.transactions.TransactionWithCategory
 import id.buaja.sainggik.domain.model.transactions.TransactionsParam
 import id.buaja.sainggik.domain.model.transactions.TransactionsUpdateParam
 
@@ -46,6 +48,13 @@ internal fun TypeCategory.asCategoriesTypeEntity(): CategoriesTypeEntity {
     return when (this) {
         TypeCategory.EXPENSE -> CategoriesTypeEntity.EXPENSE
         TypeCategory.INCOME -> CategoriesTypeEntity.INCOME
+    }
+}
+
+internal fun CategoriesTypeEntity.asTypeCategory(): TypeCategory {
+    return when (this) {
+        CategoriesTypeEntity.EXPENSE -> TypeCategory.EXPENSE
+        CategoriesTypeEntity.INCOME -> TypeCategory.INCOME
     }
 }
 
@@ -110,6 +119,22 @@ internal fun List<GetDailyTransactionSpendingByDateRange>.asTransactionDailySpen
         TransactionDailySpending(
             date = it.date,
             totalExpanses = it.total_expense
+        )
+    }
+}
+
+internal fun List<SelectTransactionsByDateRange>.asTransactionWithCategoryDomainModel(): List<TransactionWithCategory> {
+    return this.map { item ->
+        TransactionWithCategory(
+            id = item.id,
+            amount = item.amount,
+            note = item.note.orEmpty(),
+            transactionDate = item.transaction_date,
+            createdAt = item.created_at,
+            categoryId = item.category_id,
+            categoryName = item.category_name,
+            categoryType = item.category_type.asTypeCategory(),
+            categoryIconResourceName = item.category_icon_resource_name,
         )
     }
 }

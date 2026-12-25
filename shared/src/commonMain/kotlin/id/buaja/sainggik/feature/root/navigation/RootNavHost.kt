@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
@@ -25,7 +26,7 @@ import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToMan
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
-import id.buaja.sainggik.feature.pocket.navigation.pocketScreen
+import id.buaja.sainggik.feature.report.navigation.reportScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
 import id.buaja.sainggik.feature.saving.navigation.savingSection
@@ -93,7 +94,21 @@ fun RootNavHost(
             }
         )
 
-        activityScreen()
+        activityScreen(
+            onActivityDestination = {
+                when (it) {
+                    ActivityDestination.NavigateToAddTransaction -> {
+                        navHostController.navigateToManageTransaction()
+                    }
+
+                    is ActivityDestination.NavigateToEditTransaction -> {
+                        navHostController.navigateToManageTransaction(
+                            transactionId = it.transactionId,
+                        )
+                    }
+                }
+            },
+        )
 
         budgetScreen(
             onBudgetDestination = {
@@ -144,7 +159,7 @@ fun RootNavHost(
             },
         )
 
-        pocketScreen()
+        reportScreen()
 
         transactionsSection(
             onTransactionsDestination = {

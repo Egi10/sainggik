@@ -1,4 +1,4 @@
-package id.buaja.sainggik.feature.activity
+package id.buaja.sainggik.feature.report
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,27 +12,27 @@ import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.ui.ComingSoon
 
 @Composable
-internal fun ActivityScreen(
+internal fun ReportScreen(
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
         containerColor = SainggikTheme.colors.background,
-        contentWindowInsets = WindowInsets()
+        contentWindowInsets = WindowInsets(),
     ) { paddingValues ->
         ComingSoon(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .padding(paddingValues = paddingValues)
+                .padding(paddingValues = paddingValues),
         )
     }
 }
 
 @Preview
 @Composable
-private fun ActivityScreenPreview() {
+private fun ReportScreenPreview() {
     SainggikTheme {
-        ActivityScreen()
+        ReportScreen()
     }
 }

@@ -81,6 +81,11 @@ enum class SainggikTextFieldSize(
         verticalPadding = 6.dp,
         iconSize = 14.dp,
     ),
+    Compact(
+        minHeight = SainggikTextFieldDefaults.CompactMinHeight,
+        verticalPadding = 7.dp,
+        iconSize = 14.dp,
+    ),
     Small(
         minHeight = SainggikTextFieldDefaults.SmallMinHeight,
         verticalPadding = 8.dp,
@@ -95,6 +100,7 @@ enum class SainggikTextFieldSize(
 
 object SainggikTextFieldDefaults {
     val ExtraSmallMinHeight = 32.dp
+    val CompactMinHeight = 34.dp
     val SmallMinHeight = 38.dp
     val MediumMinHeight = 45.dp
     val TextAreaMinHeight = 144.dp
@@ -104,6 +110,7 @@ object SainggikTextFieldDefaults {
         SainggikTextFieldSize.ExtraSmall -> SainggikTheme.typography.bodySmall.copy(
             fontWeight = FontWeight.Medium,
         )
+        SainggikTextFieldSize.Compact -> SainggikTheme.typography.bodySmall
         SainggikTextFieldSize.Small -> SainggikTheme.typography.bodyMedium
         SainggikTextFieldSize.Medium -> SainggikTheme.typography.bodyMedium.copy(
             lineHeight = 14.sp,
@@ -337,14 +344,26 @@ fun SainggikSearchField(
                 }
 
                 if (value.isNotEmpty() && enabled) {
+                    val clearButtonSize = when (size) {
+                        SainggikTextFieldSize.ExtraSmall,
+                        SainggikTextFieldSize.Compact -> 22.dp
+
+                        SainggikTextFieldSize.Small,
+                        SainggikTextFieldSize.Medium -> 28.dp
+                    }
+
                     Spacer(
                         modifier = Modifier.width(SainggikTheme.spacing.gutterSm),
                     )
 
                     Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(clearButtonSize)
                             .clip(shape = SainggikTheme.shapes.full)
+                            .background(
+                                color = SainggikTheme.colors.surfaceContainer,
+                                shape = SainggikTheme.shapes.full,
+                            )
                             .rippleClickable(
                                 onClick = {
                                     onValueChange("")
@@ -354,7 +373,7 @@ fun SainggikSearchField(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            modifier = Modifier.size(16.dp),
+                            modifier = Modifier.size(14.dp),
                             imageVector = SainggikIcon.Close,
                             contentDescription = "Hapus pencarian",
                             tint = colors.iconColor,
@@ -745,6 +764,13 @@ private fun SainggikTextFieldPreview() {
                 size = SainggikTextFieldSize.Small,
                 label = "Nama Panggilan (Small 38dp)",
                 placeholder = "Contoh: Raka",
+            )
+
+            SainggikSearchField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                size = SainggikTextFieldSize.Compact,
+                placeholder = "Cari catatan (Compact 34dp)...",
             )
 
             SainggikSelectableTextField(

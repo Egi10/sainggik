@@ -1,9 +1,14 @@
 package id.buaja.sainggik.data.repository.budgets
 
 import app.cash.turbine.test
-import dev.mokkery.*
 import dev.mokkery.answering.returns
+import dev.mokkery.every
+import dev.mokkery.everySuspend
+import dev.mokkery.matcher.matches
+import dev.mokkery.mock
+import dev.mokkery.verify
 import dev.mokkery.verify.VerifyMode
+import dev.mokkery.verifySuspend
 import id.buaja.sainggik.data.repository.budgets.dummy.BudgetsRepositoryDummy
 import id.buaja.sainggik.data.source.budgets.BudgetsLocalDataSource
 import kotlinx.coroutines.flow.flowOf
@@ -16,26 +21,41 @@ class BudgetsRepositoryImplTest {
 
     private val budgetsRepositoryImpl by lazy {
         BudgetsRepositoryImpl(
-            budgetsLocalDataSource = budgetsLocalDataSource
+            budgetsLocalDataSource = budgetsLocalDataSource,
         )
     }
 
     @Test
     fun `when success set budget`() = runTest {
+        val expected = BudgetsRepositoryDummy.dummyBudgets
         everySuspend {
             budgetsLocalDataSource.insertBudget(
-                budgets = BudgetsRepositoryDummy.dummyBudgets
+                budgets = matches {
+                    it.id == expected.id &&
+                        it.category_id == expected.category_id &&
+                        it.start_date == expected.start_date &&
+                        it.end_date == expected.end_date &&
+                        it.amount_limit == expected.amount_limit &&
+                        it.warning_threshold == expected.warning_threshold
+                },
             )
-        } returns 1
+        } returns 1L
 
         val result = budgetsRepositoryImpl.setBudget(
-            param = BudgetsRepositoryDummy.dummyBudgetsParam
+            param = BudgetsRepositoryDummy.dummyBudgetsParam,
         )
-        assertEquals(1, result)
+        assertEquals(1L, result)
 
         verifySuspend(mode = VerifyMode.exactly(1)) {
             budgetsLocalDataSource.insertBudget(
-                budgets = BudgetsRepositoryDummy.dummyBudgets
+                budgets = matches {
+                    it.id == expected.id &&
+                        it.category_id == expected.category_id &&
+                        it.start_date == expected.start_date &&
+                        it.end_date == expected.end_date &&
+                        it.amount_limit == expected.amount_limit &&
+                        it.warning_threshold == expected.warning_threshold
+                },
             )
         }
     }
@@ -45,11 +65,11 @@ class BudgetsRepositoryImplTest {
         every {
             budgetsLocalDataSource.getAllBudgetsWithCategory()
         } returns flowOf(
-            BudgetsRepositoryDummy.dummySelectAllBudgetsList
+            BudgetsRepositoryDummy.dummySelectAllBudgetsWithCategoryList,
         )
 
         budgetsRepositoryImpl.getAllBudgetsWithCategory().test {
-            assertEquals(BudgetsRepositoryDummy.expectedBudgetLists, awaitItem())
+            assertEquals(BudgetsRepositoryDummy.expectedBudgetGroups, awaitItem())
             awaitComplete()
         }
 

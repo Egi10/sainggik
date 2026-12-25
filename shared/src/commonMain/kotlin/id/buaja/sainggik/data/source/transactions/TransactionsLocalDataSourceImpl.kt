@@ -10,6 +10,7 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import id.buaja.sainggik.data.TransactionsQueries
 import kotlinx.coroutines.flow.Flow
@@ -88,5 +89,31 @@ class TransactionsLocalDataSourceImpl(
             startDate = startDate,
             endDate = endDate
         ).asFlow().mapToList(dispatcherProvider.io)
+    }
+
+    override fun getTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<List<SelectTransactionsByDateRange>> {
+        return transactionsQueries.selectTransactionsByDateRange(
+            startDate = startDate,
+            endDate = endDate
+        ).asFlow().mapToList(dispatcherProvider.io)
+    }
+
+    override fun countTransactionsByDateRange(
+        startDate: String,
+        endDate: String
+    ): Flow<Long> {
+        return transactionsQueries.countTransactionsByDateRange(
+            startDate = startDate,
+            endDate = endDate
+        ).asFlow().mapToOne(dispatcherProvider.io)
+    }
+
+    override fun countAllTransactions(): Flow<Long> {
+        return transactionsQueries.countAllTransactions()
+            .asFlow()
+            .mapToOne(dispatcherProvider.io)
     }
 }

@@ -28,10 +28,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.Activity
+import id.buaja.sainggik.core.designsystem.icon.collection.Analytics
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
 import id.buaja.sainggik.core.designsystem.icon.collection.Home
-import id.buaja.sainggik.core.designsystem.icon.collection.Saving
-import id.buaja.sainggik.core.designsystem.icon.collection.Transactions
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 
@@ -183,7 +183,7 @@ fun SainggikNavigationBarPreview() {
                 destination = ""
             ),
             SainggikNavigationBarMenu(
-                icon = SainggikIcon.Transactions,
+                icon = SainggikIcon.Activity,
                 label = "Aktivitas",
                 destination = ""
             ),
@@ -193,8 +193,8 @@ fun SainggikNavigationBarPreview() {
                 destination = ""
             ),
             SainggikNavigationBarMenu(
-                icon = SainggikIcon.Saving,
-                label = "Kantong",
+                icon = SainggikIcon.Analytics,
+                label = "Laporan",
                 destination = ""
             )
         )

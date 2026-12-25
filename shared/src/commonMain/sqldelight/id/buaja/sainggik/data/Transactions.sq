@@ -92,3 +92,28 @@ WHERE categories.type = 'EXPENSE'
   AND transactions.transaction_date BETWEEN :startDate AND :endDate
 GROUP BY transactions.transaction_date
 ORDER BY transactions.transaction_date ASC;
+
+selectTransactionsByDateRange:
+SELECT
+    transactions.id,
+    transactions.amount,
+    transactions.note,
+    transactions.transaction_date,
+    transactions.created_at,
+    categories.id AS category_id,
+    categories.name AS category_name,
+    categories.type AS category_type,
+    categories.icon_resource_name AS category_icon_resource_name
+FROM transactions
+INNER JOIN categories ON transactions.category_id = categories.id
+WHERE transactions.transaction_date BETWEEN :startDate AND :endDate
+ORDER BY transactions.transaction_date DESC, transactions.created_at DESC, transactions.id DESC;
+
+countTransactionsByDateRange:
+SELECT COUNT(*)
+FROM transactions
+WHERE transaction_date BETWEEN :startDate AND :endDate;
+
+countAllTransactions:
+SELECT COUNT(*)
+FROM transactions;
