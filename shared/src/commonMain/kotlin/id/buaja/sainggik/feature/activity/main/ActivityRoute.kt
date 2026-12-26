@@ -47,9 +47,9 @@ internal fun ActivityRoute(
                 onActivityDestination.invoke(ActivityDestination.NavigateToAddTransaction)
             }
 
-            is ActivitySideEffect.NavigateToEditTransaction -> {
+            is ActivitySideEffect.NavigateToTransactionDetail -> {
                 onActivityDestination.invoke(
-                    ActivityDestination.NavigateToEditTransaction(
+                    ActivityDestination.NavigateToTransactionDetail(
                         transactionId = sideEffect.transactionId,
                     ),
                 )

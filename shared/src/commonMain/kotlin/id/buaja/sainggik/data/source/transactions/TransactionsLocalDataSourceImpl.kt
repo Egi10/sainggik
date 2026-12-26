@@ -3,6 +3,7 @@ package id.buaja.sainggik.data.source.transactions
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOne
+import app.cash.sqldelight.coroutines.mapToOneOrNull
 import id.buaja.sainggik.core.database.entity.CategoriesTypeEntity
 import id.buaja.sainggik.core.utils.DispatcherProvider
 import id.buaja.sainggik.data.GetDailyTransactionSpendingByDateRange
@@ -10,6 +11,7 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionDetailById
 import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import id.buaja.sainggik.data.TransactionsQueries
@@ -48,6 +50,12 @@ class TransactionsLocalDataSourceImpl(
         return@withContext transactionsQueries.selectAllTransactionById(
             id = id
         ).executeAsOne()
+    }
+
+    override fun getTransactionDetailById(id: Long): Flow<SelectTransactionDetailById?> {
+        return transactionsQueries.selectTransactionDetailById(
+            id = id
+        ).asFlow().mapToOneOrNull(dispatcherProvider.io)
     }
 
     override suspend fun updateTransactions(transactions: Transactions): Long = withContext(dispatcherProvider.io) {

@@ -7,6 +7,7 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionDetailById
 import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import id.buaja.sainggik.domain.model.category.TypeCategory
@@ -121,6 +122,20 @@ internal fun List<GetDailyTransactionSpendingByDateRange>.asTransactionDailySpen
             totalExpanses = it.total_expense
         )
     }
+}
+
+internal fun SelectTransactionDetailById.asTransactionWithCategoryDomainModel(): TransactionWithCategory {
+    return TransactionWithCategory(
+        id = id,
+        amount = amount,
+        note = note.orEmpty(),
+        transactionDate = transaction_date,
+        createdAt = created_at,
+        categoryId = category_id,
+        categoryName = category_name,
+        categoryType = category_type.asTypeCategory(),
+        categoryIconResourceName = category_icon_resource_name,
+    )
 }
 
 internal fun List<SelectTransactionsByDateRange>.asTransactionWithCategoryDomainModel(): List<TransactionWithCategory> {

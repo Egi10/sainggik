@@ -6,6 +6,7 @@ import id.buaja.sainggik.data.GetSummaryTransactionsByDateRange
 import id.buaja.sainggik.data.GetTransactionSpendingByDateRange
 import id.buaja.sainggik.data.SelectAllTransactionByCategoryType
 import id.buaja.sainggik.data.SelectAllTransactionById
+import id.buaja.sainggik.data.SelectTransactionDetailById
 import id.buaja.sainggik.data.SelectTransactionsByDateRange
 import id.buaja.sainggik.data.Transactions
 import kotlinx.coroutines.flow.Flow
@@ -15,6 +16,7 @@ interface TransactionsLocalDataSource {
     fun getAllTransactions(type: CategoriesTypeEntity): Flow<List<SelectAllTransactionByCategoryType>>
     suspend fun deleteTransactions(id: Long): Long
     suspend fun getTransactionsById(id: Long): SelectAllTransactionById
+    fun getTransactionDetailById(id: Long): Flow<SelectTransactionDetailById?>
     suspend fun updateTransactions(transactions: Transactions): Long
     fun getSummaryTransactionByDateRange(
         startDate: String,

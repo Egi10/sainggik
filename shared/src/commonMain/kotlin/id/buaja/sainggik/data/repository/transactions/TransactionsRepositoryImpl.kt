@@ -52,6 +52,14 @@ class TransactionsRepositoryImpl(
         ).asTransactionDomainModel()
     }
 
+    override fun getTransactionDetailById(id: Long): Flow<TransactionWithCategory?> {
+        return transactionsLocalDataSource.getTransactionDetailById(
+            id = id
+        ).map { item ->
+            item?.asTransactionWithCategoryDomainModel()
+        }
+    }
+
     override suspend fun updateTransaction(param: TransactionsUpdateParam) {
         transactionsLocalDataSource.updateTransactions(
             transactions = param.asTransactionsUpdate()

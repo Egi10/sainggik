@@ -33,6 +33,21 @@ FROM transactions
 INNER JOIN categories ON transactions.category_id = categories.id
 WHERE transactions.id = ?;
 
+selectTransactionDetailById:
+SELECT
+    transactions.id,
+    transactions.amount,
+    transactions.note,
+    transactions.transaction_date,
+    transactions.created_at,
+    categories.id AS category_id,
+    categories.name AS category_name,
+    categories.type AS category_type,
+    categories.icon_resource_name AS category_icon_resource_name
+FROM transactions
+INNER JOIN categories ON transactions.category_id = categories.id
+WHERE transactions.id = :id;
+
 updateTransaction:
 UPDATE transactions
 SET amount = ?, category_id = ?, note = ?, transaction_date = ?, updated_at = ?

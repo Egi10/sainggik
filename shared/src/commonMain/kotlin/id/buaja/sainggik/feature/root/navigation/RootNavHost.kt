@@ -7,9 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
+import id.buaja.sainggik.feature.activity.navigation.ActivityDetailDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityManageDestination
+import id.buaja.sainggik.feature.activity.navigation.activityDetailScreen
 import id.buaja.sainggik.feature.activity.navigation.activityManageScreen
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
+import id.buaja.sainggik.feature.activity.navigation.navigateToActivityDetail
 import id.buaja.sainggik.feature.activity.navigation.navigateToActivityManage
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
@@ -104,7 +107,23 @@ fun RootNavHost(
                         navHostController.navigateToActivityManage()
                     }
 
-                    is ActivityDestination.NavigateToEditTransaction -> {
+                    is ActivityDestination.NavigateToTransactionDetail -> {
+                        navHostController.navigateToActivityDetail(
+                            transactionId = it.transactionId,
+                        )
+                    }
+                }
+            },
+        )
+
+        activityDetailScreen(
+            onActivityDetailDestination = {
+                when (it) {
+                    ActivityDetailDestination.NavigateBack -> {
+                        navHostController.popBackStack()
+                    }
+
+                    is ActivityDetailDestination.NavigateToEditTransaction -> {
                         navHostController.navigateToActivityManage(
                             transactionId = it.transactionId,
                         )

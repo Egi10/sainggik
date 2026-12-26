@@ -314,7 +314,7 @@ class ActivityViewModelTest {
             assertEquals(ActivitySideEffect.NavigateToAddTransaction, awaitItem())
 
             viewModel.onIntent(ActivityIntent.OnTransactionItemClick(42L))
-            assertEquals(ActivitySideEffect.NavigateToEditTransaction(42L), awaitItem())
+            assertEquals(ActivitySideEffect.NavigateToTransactionDetail(42L), awaitItem())
 
             viewModel.onIntent(ActivityIntent.OnPeriodFilterClick)
             assertEquals(ActivitySideEffect.ShowPeriodFilterSheet, awaitItem())

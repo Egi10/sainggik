@@ -2,28 +2,19 @@ package id.buaja.sainggik.core.datetime
 
 import kotlinx.datetime.*
 import kotlinx.datetime.format.DateTimeFormat
-import kotlinx.datetime.format.FormatStringsInDatetimeFormats
-import kotlinx.datetime.format.byUnicodePattern
 import kotlinx.datetime.format.char
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 object DateTimeHelper {
-    @OptIn(FormatStringsInDatetimeFormats::class, ExperimentalTime::class)
     fun getCurrentDateTime(
         timeZone: TimeZone = TimeZone.currentSystemDefault()
     ): String {
-        val dateTimeFormat = LocalDateTime.Format {
-            byUnicodePattern("yyyy-MM-dd'T'HH:mm:ss'Z'")
-        }
         val currentMoment: Instant = Clock.System.now()
-
         val formatted = currentMoment.toLocalDateTime(timeZone = timeZone)
-        return formatted.format(dateTimeFormat)
+        return formatted.format(Formats.DATE_TIME_ISO)
     }
 
-    @OptIn(ExperimentalTime::class)
     fun getCurrentLocalDate(
         timeZone: TimeZone = TimeZone.currentSystemDefault()
     ): LocalDate {
@@ -70,6 +61,77 @@ object DateTimeHelper {
         outputFormat: DateTimeFormat<LocalDate>
     ): String {
         return date.format(outputFormat)
+    }
+
+    fun parseToLocalDateTimeOrNull(
+        dateTime: String?,
+        format: DateTimeFormat<LocalDateTime> = Formats.DATE_TIME_ISO,
+    ): LocalDateTime? {
+        if (dateTime.isNullOrBlank()) return null
+        return runCatching {
+            format.parse(
+                input = dateTime,
+            )
+        }.getOrElse {
+            runCatching {
+                LocalDateTime.Formats.ISO.parse(
+                    input = dateTime,
+                )
+            }.getOrNull()
+        }
+    }
+
+    fun formatDateTime(
+        dateTime: LocalDateTime,
+        outputFormat: DateTimeFormat<LocalDateTime>,
+    ): String {
+        return dateTime.format(outputFormat)
+    }
+
+    fun formatDateOrRaw(
+        date: String,
+        inputFormat: DateTimeFormat<LocalDate> = Formats.DATE,
+        outputFormat: DateTimeFormat<LocalDate> = Formats.DATE_SHORT,
+    ): String {
+        val parsed = parseToLocalDateOrNull(
+            date = date,
+            format = inputFormat,
+        ) ?: return date
+
+        return formatDate(
+            date = parsed,
+            outputFormat = outputFormat,
+        )
+    }
+
+    fun formatDateTimeLabel(
+        date: String,
+        createdAt: String,
+        dateInputFormat: DateTimeFormat<LocalDate> = Formats.DATE,
+        dateTimeInputFormat: DateTimeFormat<LocalDateTime> = Formats.DATE_TIME_ISO,
+        dateOutputFormat: DateTimeFormat<LocalDate> = Formats.DATE_SHORT,
+        dateTimeOutputFormat: DateTimeFormat<LocalDateTime> = Formats.DATE_SHORT_WITH_TIME,
+    ): String {
+        val parsedDate = parseToLocalDateOrNull(
+            date = date,
+            format = dateInputFormat,
+        ) ?: return date
+
+        val parsedCreatedAt = parseToLocalDateTimeOrNull(
+            dateTime = createdAt,
+            format = dateTimeInputFormat,
+        ) ?: return formatDate(
+            date = parsedDate,
+            outputFormat = dateOutputFormat,
+        )
+
+        return formatDateTime(
+            dateTime = LocalDateTime(
+                date = parsedDate,
+                time = parsedCreatedAt.time,
+            ),
+            outputFormat = dateTimeOutputFormat,
+        )
     }
 
     fun formatDateLabel(
@@ -256,6 +318,35 @@ object DateTimeHelper {
             )
             char(' ')
             year()
+        }
+
+        val DATE_TIME_ISO: DateTimeFormat<LocalDateTime> = LocalDateTime.Format {
+            year()
+            char('-')
+            monthNumber()
+            char('-')
+            day()
+            char('T')
+            hour()
+            char(':')
+            minute()
+            char(':')
+            second()
+            char('Z')
+        }
+
+        val DATE_SHORT_WITH_TIME: DateTimeFormat<LocalDateTime> = LocalDateTime.Format {
+            day()
+            char(' ')
+            monthName(
+                names = SainggikMonthNames.INDONESIAN_ABBREVIATED
+            )
+            char(' ')
+            year()
+            chars(" · ")
+            hour()
+            char(':')
+            minute()
         }
     }
 }

@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import id.buaja.sainggik.feature.activity.detail.ActivityDetailRoute
 import id.buaja.sainggik.feature.activity.main.ActivityRoute
 import id.buaja.sainggik.feature.activity.manage.ActivityManageRoute
 import id.buaja.sainggik.feature.root.extensions.animatedComposable
@@ -12,6 +13,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object ActivityRoute
+
+@Serializable
+data class ActivityDetailRoute(
+    val transactionId: Long,
+)
 
 @Serializable
 data class ActivityManageRoute(
@@ -28,6 +34,18 @@ fun NavGraphBuilder.activityScreen(
     }
 }
 
+fun NavGraphBuilder.activityDetailScreen(
+    onActivityDetailDestination: OnActivityDetailDestination,
+) {
+    animatedComposable<ActivityDetailRoute> { backStackEntry ->
+        val route = backStackEntry.toRoute<ActivityDetailRoute>()
+        ActivityDetailRoute(
+            transactionId = route.transactionId,
+            onActivityDetailDestination = onActivityDetailDestination,
+        )
+    }
+}
+
 fun NavGraphBuilder.activityManageScreen(
     onActivityManageDestination: OnActivityManageDestination,
 ) {
@@ -38,6 +56,16 @@ fun NavGraphBuilder.activityManageScreen(
             onActivityManageDestination = onActivityManageDestination,
         )
     }
+}
+
+fun NavController.navigateToActivityDetail(
+    transactionId: Long,
+    navOptions: NavOptions? = null,
+) {
+    navigate(
+        route = ActivityDetailRoute(transactionId = transactionId),
+        navOptions = navOptions,
+    )
 }
 
 fun NavController.navigateToActivityManage(

@@ -16,6 +16,7 @@ interface TransactionsRepository {
     fun getAllTransactionByCategory(typeCategory: TypeCategory): Flow<List<TransactionGroup>>
     suspend fun deleteTransaction(id: Long)
     suspend fun getTransactionsById(id: Long): Transaction
+    fun getTransactionDetailById(id: Long): Flow<TransactionWithCategory?>
     suspend fun updateTransaction(param: TransactionsUpdateParam)
     fun getSummaryTransactionByDateRange(
         startDate: String,

@@ -62,6 +62,7 @@
     <string name="title_error_save_transaction">Gagal Menyimpan Transaksi</string>
     <string name="title_error_update_transaction">Gagal Memperbarui Transaksi</string>
     <string name="title_error_delete_transaction">Gagal Menghapus Transaksi</string>
+    <string name="title_transaction_detail">Detail Transaksi</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -143,6 +144,12 @@
     <string name="label_transaction_date">Tanggal Transaksi</string>
     <string name="label_income_date">Tanggal Pemasukan</string>
     <string name="label_note_optional">Catatan (Opsional)</string>
+    <string name="label_share">Bagikan</string>
+    <string name="label_transaction_details">Rincian Transaksi</string>
+    <string name="label_source_pocket">Kantong Sumber</string>
+    <string name="label_note">Catatan</string>
+    <string name="label_budget_impact">Dampak ke Anggaran</string>
+    <string name="label_budget_category_title">Budget %1$s</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -196,6 +203,7 @@
     <string name="desc_activity_not_found_filter_only">Tidak ada %1$s pada periode %2$s.</string>
     <string name="desc_empty_transaction_category">Belum ada kategori untuk tipe ini. Ketuk + Kategori untuk menambahkan.</string>
     <string name="desc_delete_transaction_confirm">Transaksi kategori %1$s pada %2$s akan dihapus secara permanen.</string>
+    <string name="desc_delete_transaction_detail_confirm">Catatan transaksi %1$s untuk %2$s akan dihapus dan saldo bulan ini akan diperbarui otomatis.</string>
     <string name="desc_error_load_transaction">Data transaksi tidak dapat dimuat saat ini. Tutup halaman ini lalu coba buka kembali.</string>
     <string name="desc_error_save_transaction">Terjadi kendala saat menyimpan transaksimu. Pastikan data sudah sesuai lalu coba lagi.</string>
     <string name="desc_error_update_transaction">Perubahan transaksi belum berhasil disimpan. Silakan periksa kembali datamu lalu coba lagi.</string>
@@ -229,6 +237,7 @@
     <string name="button_save_transaction">Simpan Transaksi</string>
     <string name="button_save_income">Simpan Pemasukan</string>
     <string name="button_delete_transaction">Hapus Transaksi</string>
+    <string name="button_yes_delete">Ya, Hapus</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

@@ -78,7 +78,7 @@ class ActivityViewModel(
 
             is ActivityIntent.OnTransactionItemClick -> {
                 sideEffect {
-                    ActivitySideEffect.NavigateToEditTransaction(
+                    ActivitySideEffect.NavigateToTransactionDetail(
                         transactionId = intent.transactionId,
                     )
                 }
