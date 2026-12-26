@@ -1,134 +1,93 @@
 package id.buaja.sainggik.feature.home
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import id.buaja.sainggik.core.designsystem.components.SainggikTopAppBar
+import androidx.compose.ui.tooling.preview.Preview
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.zeroInsets
-import id.buaja.sainggik.feature.home.component.BudgetAlerts
-import id.buaja.sainggik.feature.home.component.DailySpendingTrends
-import id.buaja.sainggik.feature.home.component.SpendingOverview
-import id.buaja.sainggik.feature.home.component.TransactionFilter
-import id.buaja.sainggik.feature.home.component.TransactionOverview
-import id.buaja.sainggik.feature.home.intent.OnHomeIntent
-import id.buaja.sainggik.feature.home.state.BudgetsExceedingState
-import id.buaja.sainggik.feature.home.state.HomeFilterEnum
-import id.buaja.sainggik.feature.home.state.HomeFilterState
-import id.buaja.sainggik.feature.home.state.TransactionDailySpendingState
-import id.buaja.sainggik.feature.home.state.TransactionSpendingState
-import id.buaja.sainggik.feature.home.state.TransactionSummaryState
-import androidx.compose.ui.tooling.preview.Preview
+import id.buaja.sainggik.core.ui.ErrorState
+import id.buaja.sainggik.feature.home.component.HomeTopBar
+import id.buaja.sainggik.feature.home.component.previewHomeActiveState
+import id.buaja.sainggik.feature.home.contract.HomeIntent
+import id.buaja.sainggik.feature.home.contract.HomeState
+import id.buaja.sainggik.feature.home.contract.OnHomeIntent
+import id.buaja.sainggik.feature.home.section.HomeActiveSection
+import id.buaja.sainggik.feature.home.section.HomeEmptySection
+import id.buaja.sainggik.feature.home.section.HomeLoadingSection
+import org.jetbrains.compose.resources.stringResource
+import sainggik.shared.generated.resources.Res
+import sainggik.shared.generated.resources.desc_error_load_data
 
 @Composable
 internal fun HomeScreen(
-    filterSelectable: HomeFilterState?,
-    filters: List<HomeFilterState>,
-    transactionSummaryState: TransactionSummaryState,
-    transactionSpendingState: TransactionSpendingState,
-    transactionDailySpendingState: TransactionDailySpendingState,
-    budgetsExceedingState: BudgetsExceedingState,
-    onHomeIntent: OnHomeIntent,
-    modifier: Modifier = Modifier
+    state: HomeState,
+    onIntent: OnHomeIntent,
+    modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
         containerColor = SainggikTheme.colors.background,
         contentWindowInsets = WindowInsets.zeroInsets,
         topBar = {
-            SainggikTopAppBar(
-                title = "Home"
+            HomeTopBar(
+                state = state,
+                onIntent = onIntent,
             )
         },
-        content = { paddingValues ->
-            HomeContent(
-                filterSelectable = filterSelectable,
-                filters = filters,
-                transactionSummaryState = transactionSummaryState,
-                transactionSpendingState = transactionSpendingState,
-                transactionDailySpendingState = transactionDailySpendingState,
-                budgetsExceedingState = budgetsExceedingState,
-                onHomeIntent = onHomeIntent,
-                modifier = Modifier
-                    .padding(
-                        paddingValues = paddingValues
-                    )
-            )
-        }
-    )
+    ) { paddingValues ->
+        HomeContent(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues = paddingValues),
+            state = state,
+            onIntent = onIntent,
+        )
+    }
 }
 
 @Composable
 private fun HomeContent(
-    filterSelectable: HomeFilterState?,
-    filters: List<HomeFilterState>,
-    transactionSummaryState: TransactionSummaryState,
-    transactionSpendingState: TransactionSpendingState,
-    transactionDailySpendingState: TransactionDailySpendingState,
-    budgetsExceedingState: BudgetsExceedingState,
-    onHomeIntent: OnHomeIntent,
-    modifier: Modifier = Modifier
+    state: HomeState,
+    onIntent: OnHomeIntent,
+    modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(
-            bottom = 20.dp
-        )
-    ) {
-        item(
-            key = "transaction_filter"
-        ) {
-            TransactionFilter(
-                filterSelectable = filterSelectable,
-                filters = filters,
-                onHomeIntent = onHomeIntent
-            )
-        }
-        item(
-            key = "transaction_overview"
-        ) {
-            TransactionOverview(
-                filterSelectable = filterSelectable,
-                transactionSummaryState = transactionSummaryState,
-                modifier = Modifier
-                    .fillMaxWidth()
+    when (state) {
+        HomeState.Loading -> {
+            HomeLoadingSection(
+                modifier = modifier,
             )
         }
 
-        item(
-            key = "spending_overview"
-        ) {
-            SpendingOverview(
-                transactionSpendingState = transactionSpendingState,
-                homeFilterState = filterSelectable,
-                onHomeIntent = onHomeIntent,
-                modifier = Modifier
-                    .fillMaxWidth()
+        is HomeState.Empty -> {
+            HomeEmptySection(
+                modifier = modifier,
+                onAddTransactionClick = {
+                    onIntent.invoke(HomeIntent.OnAddTransactionClick)
+                },
             )
         }
 
-        item(
-            key = "daily_spending_trends"
-        ) {
-            DailySpendingTrends(
-                transactionDailySpendingState = transactionDailySpendingState,
-                modifier = Modifier
-                    .fillMaxWidth()
+        is HomeState.Active -> {
+            HomeActiveSection(
+                modifier = modifier,
+                state = state,
+                onIntent = onIntent,
             )
         }
 
-        item(
-            key = "budget_alerts"
-        ) {
-            BudgetAlerts(
-                budgetsExceedingState = budgetsExceedingState,
-                onHomeIntent = onHomeIntent,
-                modifier = Modifier
-                    .fillMaxWidth()
+        is HomeState.Error -> {
+            ErrorState(
+                modifier = modifier,
+                description = state.message.ifBlank {
+                    stringResource(Res.string.desc_error_load_data)
+                },
+                onRetryClick = {
+                    onIntent.invoke(HomeIntent.OnRetryClick)
+                },
             )
         }
     }
@@ -136,41 +95,88 @@ private fun HomeContent(
 
 @Preview
 @Composable
-private fun HomeScreenPreview() {
+private fun HomeScreenLoadingPreview() {
     SainggikTheme {
-        Box(
-            modifier = Modifier
-                .background(
-                    color = SainggikTheme.colors.background
-                )
-                .statusBarsPadding()
-        ) {
-            HomeScreen(
-                filterSelectable = HomeFilterState(
-                    key = HomeFilterEnum.THIS_WEEK,
-                    value = "This Week"
-                ),
-                filters = listOf(
-                    HomeFilterState(
-                        key = HomeFilterEnum.THIS_WEEK,
-                        value = "This Week"
-                    ),
-                    HomeFilterState(
-                        key = HomeFilterEnum.THIS_MONTH,
-                        value = "This Month"
-                    ),
-                    HomeFilterState(
-                        key = HomeFilterEnum.CUSTOM,
-                        value = "Custom"
+        HomeScreen(
+            state = HomeState.Loading,
+            onIntent = {},
+        )
+    }
+}
 
-                    )
+@Preview
+@Composable
+private fun HomeScreenEmptyPreview() {
+    SainggikTheme {
+        HomeScreen(
+            state = HomeState.Empty(monthYearLabel = "Desember 2026"),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenActivePreview() {
+    SainggikTheme {
+        HomeScreen(
+            state = previewHomeActiveState(),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenFirstCyclePreview() {
+    SainggikTheme {
+        HomeScreen(
+            state = previewHomeActiveState(
+                budgetAlert = null,
+                budgetSection = HomeState.BudgetSection.FirstCycle(
+                    periodLabel = "25 Des 2026 – 24 Jan 2027",
+                    totalSpent = 850_000.0,
+                    totalLimit = 1_500_000.0,
+                    usedPercentage = 57,
+                    topCategory = HomeState.FirstCycleCategory(
+                        name = "Makanan & Minuman",
+                        iconResourceName = "ic_food",
+                        spentAmount = 850_000.0,
+                        budgetAmount = 1_500_000.0,
+                        remainingAmount = 650_000.0,
+                        progress = 57,
+                    ),
                 ),
-                transactionSummaryState = TransactionSummaryState(),
-                transactionSpendingState = TransactionSpendingState.Empty,
-                transactionDailySpendingState = TransactionDailySpendingState.Empty,
-                budgetsExceedingState = BudgetsExceedingState.Empty,
-                onHomeIntent = {}
-            )
-        }
+            ),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenNoBudgetPreview() {
+    SainggikTheme {
+        HomeScreen(
+            state = previewHomeActiveState(
+                budgetAlert = null,
+                budgetSection = HomeState.BudgetSection.None,
+            ),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenErrorPreview() {
+    SainggikTheme {
+        HomeScreen(
+            state = HomeState.Error(
+                monthYearLabel = "Desember 2026",
+                message = "Gagal memuat ringkasan keuangan",
+            ),
+            onIntent = {},
+        )
     }
 }

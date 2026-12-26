@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityDetailDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityManageDestination
+import id.buaja.sainggik.feature.activity.navigation.ActivityRoute
 import id.buaja.sainggik.feature.activity.navigation.activityDetailScreen
 import id.buaja.sainggik.feature.activity.navigation.activityManageScreen
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
@@ -25,6 +26,7 @@ import id.buaja.sainggik.feature.budget.navigation.budgetScreen
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetHistory
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetManage
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
+import id.buaja.sainggik.feature.home.navigation.HomeDestination
 import id.buaja.sainggik.feature.home.navigation.homeSection
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingRoute
@@ -35,6 +37,7 @@ import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
 import id.buaja.sainggik.feature.report.navigation.ReportDestination
+import id.buaja.sainggik.feature.report.navigation.ReportRoute
 import id.buaja.sainggik.feature.report.navigation.reportScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
@@ -98,9 +101,56 @@ fun RootNavHost(
         )
 
         homeSection(
-            settingDestination = {
+            onHomeDestination = { destination ->
+                when (destination) {
+                    HomeDestination.NavigateToAddTransaction -> {
+                        navHostController.navigateToActivityManage()
+                    }
 
-            }
+                    is HomeDestination.NavigateToTransactionDetail -> {
+                        navHostController.navigateToActivityDetail(
+                            transactionId = destination.transactionId,
+                        )
+                    }
+
+                    HomeDestination.NavigateToActivity -> {
+                        navHostController.navigate(ActivityRoute) {
+                            popUpTo(navHostController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+
+                    HomeDestination.NavigateToBudget -> {
+                        navHostController.navigate(BudgetRoute) {
+                            popUpTo(navHostController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+
+                    HomeDestination.NavigateToBudgetHistory -> {
+                        navHostController.navigateToBudgetHistory()
+                    }
+
+                    HomeDestination.NavigateToReport -> {
+                        navHostController.navigate(ReportRoute) {
+                            popUpTo(navHostController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+
+                    HomeDestination.NavigateToSettings -> Unit
+                }
+            },
+            settingDestination = {},
         )
 
         activityScreen(

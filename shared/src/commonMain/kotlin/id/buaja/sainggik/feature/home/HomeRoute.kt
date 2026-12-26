@@ -4,54 +4,85 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import id.buaja.sainggik.feature.home.intent.HomeIntent
-import id.buaja.sainggik.feature.home.state.HomeFilterEnum
-import id.buaja.sainggik.feature.home.state.HomeFilterState
-import org.jetbrains.compose.resources.getString
+import id.buaja.sainggik.feature.home.component.HomeExpiredBudgetBottomSheet
+import id.buaja.sainggik.feature.home.contract.HomeIntent
+import id.buaja.sainggik.feature.home.contract.HomeSideEffect
+import id.buaja.sainggik.feature.home.contract.HomeState
+import id.buaja.sainggik.feature.home.navigation.HomeDestination
+import id.buaja.sainggik.feature.home.navigation.OnHomeDestination
 import org.koin.compose.viewmodel.koinViewModel
 import org.orbitmvi.orbit.compose.collectAsState
-import sainggik.shared.generated.resources.Res
-import sainggik.shared.generated.resources.filter_custom
-import sainggik.shared.generated.resources.filter_this_month
-import sainggik.shared.generated.resources.filter_this_week
+import org.orbitmvi.orbit.compose.collectSideEffect
 
 @Composable
 fun HomeRoute(
+    onHomeDestination: OnHomeDestination,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = koinViewModel()
+    viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.collectAsState()
 
-    LaunchedEffect(state.filter) {
-        viewModel.onIntent(
-            intent = HomeIntent.InitialFilter(
-                filters = listOf(
-                    HomeFilterState(
-                        key = HomeFilterEnum.THIS_WEEK,
-                        value = getString(Res.string.filter_this_week)
+    LaunchedEffect(Unit) {
+        viewModel.onIntent(HomeIntent.Init)
+    }
+
+    viewModel.collectSideEffect { sideEffect ->
+        when (sideEffect) {
+            HomeSideEffect.NavigateToAddTransaction -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToAddTransaction)
+            }
+
+            is HomeSideEffect.NavigateToTransactionDetail -> {
+                onHomeDestination.invoke(
+                    HomeDestination.NavigateToTransactionDetail(
+                        transactionId = sideEffect.transactionId,
                     ),
-                    HomeFilterState(
-                        key = HomeFilterEnum.THIS_MONTH,
-                        value = getString(Res.string.filter_this_month)
-                    ),
-                    // TODO : Rilis Dulu
-//                    HomeFilterState(
-//                        key = HomeFilterEnum.CUSTOM,
-//                        value = getString(Res.string.filter_custom)
-//                    )
                 )
-            )
-        )
+            }
+
+            HomeSideEffect.NavigateToActivity -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToActivity)
+            }
+
+            HomeSideEffect.NavigateToBudget -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToBudget)
+            }
+
+            HomeSideEffect.NavigateToBudgetHistory -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToBudgetHistory)
+            }
+
+            HomeSideEffect.NavigateToReport -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToReport)
+            }
+
+            HomeSideEffect.NavigateToSettings -> {
+                onHomeDestination.invoke(HomeDestination.NavigateToSettings)
+            }
+        }
     }
 
     HomeScreen(
-        filterSelectable = state.filterSelected,
-        filters = state.filter,
-        transactionSummaryState = state.transactionSummaryState,
-        transactionSpendingState = state.transactionSpendingState,
-        transactionDailySpendingState = state.transactionDailySpendingState,
-        budgetsExceedingState = state.budgetsExceedingState,
-        onHomeIntent = viewModel::onIntent,
-        modifier = modifier
+        modifier = modifier,
+        state = state,
+        onIntent = viewModel::onIntent,
     )
+
+    val activeState = state as? HomeState.Active
+    val expiredPrompt = activeState?.expiredBudgetPrompt
+    if (activeState?.shouldShowExpiredBudgetSheet == true && expiredPrompt != null) {
+        HomeExpiredBudgetBottomSheet(
+            prompt = expiredPrompt,
+            isCopying = activeState.isCopyingPreviousBudget,
+            onCopyPreviousClick = {
+                viewModel.onIntent(HomeIntent.OnCopyPreviousBudgetClick)
+            },
+            onResetBudgetClick = {
+                viewModel.onIntent(HomeIntent.OnResetBudgetClick)
+            },
+            onDismiss = {
+                viewModel.onIntent(HomeIntent.OnDismissExpiredBudgetSheet)
+            },
+        )
+    }
 }

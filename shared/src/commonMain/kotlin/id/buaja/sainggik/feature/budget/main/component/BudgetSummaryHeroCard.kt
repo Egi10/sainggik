@@ -64,22 +64,21 @@ internal fun BudgetSummaryHeroCard(
         modifier = modifier
             .fillMaxWidth(),
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth(),
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(
+            verticalArrangement = Arrangement.spacedBy(
                 space = SainggikTheme.spacing.gutterXs
             )
         ) {
-            Column(
+            Row(
                 modifier = Modifier
-                    .weight(1f),
-                verticalArrangement = Arrangement.spacedBy(
-                    space = SainggikTheme.spacing.gutterXs
-                )
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
+                    modifier = Modifier
+                        .weight(1f),
                     text = stringResource(
                         Res.string.label_budget_remaining_period,
                         shortPeriodLabel,
@@ -90,28 +89,28 @@ internal fun BudgetSummaryHeroCard(
                     overflow = TextOverflow.Ellipsis,
                 )
 
-                Text(
-                    text = formatCurrency(
-                        amount = totalRemaining.roundToLong(),
-                        locale = AppLocale.INDONESIA,
+                StatusBadge(
+                    modifier = Modifier.padding(
+                        start = SainggikTheme.spacing.gutterSm,
                     ),
-                    style = SainggikTheme.typography.displayLargeMobile,
-                    color = SainggikTheme.colors.onPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    text = stringResource(
+                        Res.string.label_budget_used_percentage,
+                        usedPercentage,
+                    ),
+                    containerColor = badgeContainerColor,
+                    contentColor = badgeContentColor,
                 )
             }
 
-            StatusBadge(
-                modifier = Modifier.padding(
-                    start = SainggikTheme.spacing.gutterSm,
+            Text(
+                text = formatCurrency(
+                    amount = totalRemaining.roundToLong(),
+                    locale = AppLocale.INDONESIA,
                 ),
-                text = stringResource(
-                    Res.string.label_budget_used_percentage,
-                    usedPercentage,
-                ),
-                containerColor = badgeContainerColor,
-                contentColor = badgeContentColor,
+                style = SainggikTheme.typography.displayLargeMobile,
+                color = SainggikTheme.colors.onPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
 
