@@ -7,7 +7,10 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
+import id.buaja.sainggik.feature.activity.navigation.ActivityManageDestination
+import id.buaja.sainggik.feature.activity.navigation.activityManageScreen
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
+import id.buaja.sainggik.feature.activity.navigation.navigateToActivityManage
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetManageDestination
@@ -98,13 +101,27 @@ fun RootNavHost(
             onActivityDestination = {
                 when (it) {
                     ActivityDestination.NavigateToAddTransaction -> {
-                        navHostController.navigateToManageTransaction()
+                        navHostController.navigateToActivityManage()
                     }
 
                     is ActivityDestination.NavigateToEditTransaction -> {
-                        navHostController.navigateToManageTransaction(
+                        navHostController.navigateToActivityManage(
                             transactionId = it.transactionId,
                         )
+                    }
+                }
+            },
+        )
+
+        activityManageScreen(
+            onActivityManageDestination = {
+                when (it) {
+                    ActivityManageDestination.NavigateBack -> {
+                        navHostController.popBackStack()
+                    }
+
+                    ActivityManageDestination.NavigateToAddCategory -> {
+                        navHostController.navigate(PlanningRoute)
                     }
                 }
             },

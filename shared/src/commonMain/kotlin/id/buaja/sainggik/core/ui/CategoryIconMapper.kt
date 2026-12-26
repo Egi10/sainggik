@@ -23,7 +23,7 @@ fun resolveCategoryIcon(
         "ic_bills" -> SainggikIcon.ReceiptLong
         "ic_entertainment" -> SainggikIcon.Movie
         "ic_salary" -> SainggikIcon.Payments
-        "ic_bonus" -> SainggikIcon.CardGiftcard
+        "ic_bonus", "ic_gift" -> SainggikIcon.CardGiftcard
         "ic_investment" -> SainggikIcon.TrendingUp
         else -> {
             val normalized = categoryName.lowercase()
@@ -34,7 +34,7 @@ fun resolveCategoryIcon(
                 normalized.contains("tagihan") -> SainggikIcon.ReceiptLong
                 normalized.contains("hiburan") -> SainggikIcon.Movie
                 normalized.contains("gaji") -> SainggikIcon.Payments
-                normalized.contains("bonus") -> SainggikIcon.CardGiftcard
+                normalized.contains("bonus") || normalized.contains("hadiah") -> SainggikIcon.CardGiftcard
                 normalized.contains("invest") -> SainggikIcon.TrendingUp
                 else -> SainggikIcon.Category
             }

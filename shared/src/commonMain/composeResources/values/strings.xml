@@ -51,6 +51,17 @@
     <string name="title_activity_guide_filter">Filter per periode &amp; kategori</string>
     <string name="title_activity_guide_cashflow">Ringkasan arus kas otomatis</string>
     <string name="title_activity_not_found">Transaksi Tidak Ditemukan</string>
+    <string name="title_record_transaction">Catat Transaksi</string>
+    <string name="title_record_income">Catat Pemasukan</string>
+    <string name="title_edit_transaction">Ubah Transaksi</string>
+    <string name="title_edit_income">Ubah Pemasukan</string>
+    <string name="title_select_transaction_date">Pilih Tanggal Transaksi</string>
+    <string name="title_select_income_date">Pilih Tanggal Pemasukan</string>
+    <string name="title_delete_transaction_confirm">Hapus Transaksi?</string>
+    <string name="title_error_load_transaction">Gagal Memuat Transaksi</string>
+    <string name="title_error_save_transaction">Gagal Menyimpan Transaksi</string>
+    <string name="title_error_update_transaction">Gagal Memperbarui Transaksi</string>
+    <string name="title_error_delete_transaction">Gagal Menghapus Transaksi</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -125,6 +136,13 @@
     <string name="label_activity_filter_type_all">transaksi</string>
     <string name="label_activity_filter_type_expense">catatan pengeluaran</string>
     <string name="label_activity_filter_type_income">catatan pemasukan</string>
+    <string name="label_transaction_amount">Nominal Transaksi</string>
+    <string name="label_income_amount">Nominal Pemasukan</string>
+    <string name="label_money_in">Dana Masuk</string>
+    <string name="label_income_source">Sumber Pemasukan</string>
+    <string name="label_transaction_date">Tanggal Transaksi</string>
+    <string name="label_income_date">Tanggal Pemasukan</string>
+    <string name="label_note_optional">Catatan (Opsional)</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -132,6 +150,8 @@
     <string name="placeholder_end_date">Pilih Tanggal Selesai</string>
     <string name="placeholder_onboarding_nickname">Misal: Raka</string>
     <string name="placeholder_search_activity">Cari catatan atau kategori…</string>
+    <string name="placeholder_transaction_note">Makan siang nasi padang</string>
+    <string name="placeholder_income_note">Gaji bulan Desember</string>
 
     <string name="desc_total_income">Total pemasukan %1$s</string>
     <string name="desc_total_expense">Total pengeluaran %1$s</string>
@@ -174,6 +194,12 @@
     <string name="desc_activity_guide_cashflow">Total uang masuk dan keluar langsung terakumulasi setiap kali transaksi dicatat.</string>
     <string name="desc_activity_not_found_with_query">Tidak ada %1$s yang cocok dengan &quot;%2$s&quot; pada periode %3$s.</string>
     <string name="desc_activity_not_found_filter_only">Tidak ada %1$s pada periode %2$s.</string>
+    <string name="desc_empty_transaction_category">Belum ada kategori untuk tipe ini. Ketuk + Kategori untuk menambahkan.</string>
+    <string name="desc_delete_transaction_confirm">Transaksi kategori %1$s pada %2$s akan dihapus secara permanen.</string>
+    <string name="desc_error_load_transaction">Data transaksi tidak dapat dimuat saat ini. Tutup halaman ini lalu coba buka kembali.</string>
+    <string name="desc_error_save_transaction">Terjadi kendala saat menyimpan transaksimu. Pastikan data sudah sesuai lalu coba lagi.</string>
+    <string name="desc_error_update_transaction">Perubahan transaksi belum berhasil disimpan. Silakan periksa kembali datamu lalu coba lagi.</string>
+    <string name="desc_error_delete_transaction">Terjadi kendala saat menghapus transaksi. Silakan coba beberapa saat lagi.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -199,6 +225,10 @@
     <string name="button_apply_range">Terapkan Rentang</string>
     <string name="button_record_transaction">Catat Transaksi</string>
     <string name="button_reset_search_filter">Reset Pencarian &amp; Filter</string>
+    <string name="button_add_category_short">+ Kategori</string>
+    <string name="button_save_transaction">Simpan Transaksi</string>
+    <string name="button_save_income">Simpan Pemasukan</string>
+    <string name="button_delete_transaction">Hapus Transaksi</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

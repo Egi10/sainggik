@@ -177,6 +177,8 @@ fun SainggikTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     supportingText: String? = null,
     isError: Boolean = false,
+    shape: Shape = SainggikTheme.shapes.medium,
+    labelStyle: TextStyle = SainggikTheme.typography.labelLarge,
     colors: SainggikTextFieldColors = SainggikTextFieldDefaults.colors(),
 ) {
     BasicSainggikTextField(
@@ -196,6 +198,8 @@ fun SainggikTextField(
         visualTransformation = visualTransformation,
         supportingText = supportingText,
         isError = isError,
+        shape = shape,
+        labelStyle = labelStyle,
         colors = colors,
     )
 }
@@ -544,6 +548,8 @@ private fun BasicSainggikTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     supportingText: String? = null,
     isError: Boolean = false,
+    shape: Shape = SainggikTheme.shapes.medium,
+    labelStyle: TextStyle = SainggikTheme.typography.labelLarge,
     inputTextStyle: TextStyle = SainggikTextFieldDefaults.textStyle(size = size),
 ) {
     var isFocused by remember {
@@ -569,7 +575,7 @@ private fun BasicSainggikTextField(
     ) {
         Text(
             text = label,
-            style = SainggikTheme.typography.labelLarge,
+            style = labelStyle,
             color = if (isError) {
                 colors.errorLabelColor
             } else {
@@ -614,6 +620,7 @@ private fun BasicSainggikTextField(
                     prefix = prefix,
                     enabled = enabled,
                     isTextArea = isTextArea,
+                    shape = shape,
                     colors = colors,
                     borderColor = borderColor,
                     borderWidth = borderWidth,
@@ -645,6 +652,7 @@ private fun SainggikTextFieldContainer(
     prefix: String?,
     enabled: Boolean,
     isTextArea: Boolean,
+    shape: Shape,
     colors: SainggikTextFieldColors,
     borderColor: Color,
     borderWidth: Dp,
@@ -667,12 +675,12 @@ private fun SainggikTextFieldContainer(
                 } else {
                     colors.disabledContainerColor
                 },
-                shape = SainggikTheme.shapes.medium,
+                shape = shape,
             )
             .border(
                 width = borderWidth,
                 color = borderColor,
-                shape = SainggikTheme.shapes.medium,
+                shape = shape,
             ),
         contentAlignment = if (isTextArea) {
             Alignment.TopStart
