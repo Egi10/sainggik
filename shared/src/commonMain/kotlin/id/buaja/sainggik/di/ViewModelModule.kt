@@ -13,6 +13,7 @@ import id.buaja.sainggik.feature.planning.budget.manage.ManageBudgetViewModel
 import id.buaja.sainggik.feature.planning.category.CategoryViewModel
 import id.buaja.sainggik.feature.planning.main.PlanningViewModel
 import id.buaja.sainggik.feature.planning.summary.BudgetSummaryViewModel
+import id.buaja.sainggik.feature.report.ReportViewModel
 import id.buaja.sainggik.feature.saving.main.SavingViewModel
 import id.buaja.sainggik.feature.splash.SplashViewModel
 import id.buaja.sainggik.feature.transactions.main.TransactionsViewModel
@@ -42,4 +43,5 @@ val viewModelModule = module {
     viewModelOf(::BudgetViewModel)
     viewModelOf(::BudgetManageViewModel)
     viewModelOf(::BudgetHistoryViewModel)
+    viewModelOf(::ReportViewModel)
 }

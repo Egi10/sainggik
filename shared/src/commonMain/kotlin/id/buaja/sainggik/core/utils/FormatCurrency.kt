@@ -52,15 +52,54 @@ fun formatCompactRupiah(amount: Double): String {
     }
 }
 
+fun formatCompactAmount(
+    amount: Double,
+    showZeroDecimalForMillion: Boolean = false,
+): String {
+    val value = abs(amount).roundToLong()
+    return when {
+        value >= 1_000_000_000L -> {
+            val scaled = (value / 100_000_000.0).roundToLong()
+            formatCompactNumber(scaled = scaled, unit = "M", showZeroDecimal = showZeroDecimalForMillion)
+        }
+
+        value >= 1_000_000L -> {
+            val scaled = (value / 100_000.0).roundToLong()
+            formatCompactNumber(scaled = scaled, unit = "jt", showZeroDecimal = showZeroDecimalForMillion)
+        }
+
+        (value >= 1_000L) && (value % 1_000L == 0L) -> {
+            "${value / 1_000L} rb"
+        }
+
+        value >= 10_000L -> {
+            val scaled = (value / 100.0).roundToLong()
+            formatCompactNumber(scaled = scaled, unit = "rb", showZeroDecimal = false)
+        }
+
+        else -> {
+            value.toString()
+        }
+    }
+}
+
 private fun formatCompactUnit(
     scaled: Long,
     unit: String,
 ): String {
+    return "Rp ${formatCompactNumber(scaled = scaled, unit = unit, showZeroDecimal = false)}"
+}
+
+private fun formatCompactNumber(
+    scaled: Long,
+    unit: String,
+    showZeroDecimal: Boolean,
+): String {
     val whole = scaled / 10L
     val decimal = scaled % 10L
-    return if (decimal == 0L) {
-        "Rp $whole $unit"
+    return if (decimal == 0L && !showZeroDecimal) {
+        "$whole $unit"
     } else {
-        "Rp $whole,$decimal $unit"
+        "$whole,$decimal $unit"
     }
 }

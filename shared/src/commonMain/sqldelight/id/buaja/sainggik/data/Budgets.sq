@@ -157,3 +157,28 @@ FROM budgets
 WHERE end_date >= :referenceDate
 ORDER BY end_date DESC, start_date DESC
 LIMIT 1;
+
+selectAllBudgetCycles:
+SELECT
+    b.start_date,
+    b.end_date,
+    COALESCE(SUM(b.amount_limit), 0.0) AS total_limit,
+    COALESCE(SUM(spent.spent_amount), 0.0) AS total_spent
+FROM budgets b
+LEFT JOIN (
+    SELECT
+        b2.id AS budget_id,
+        COALESCE(SUM(t.amount), 0.0) AS spent_amount
+    FROM budgets b2
+    LEFT JOIN transactions t
+        ON t.category_id = b2.category_id
+        AND t.transaction_date BETWEEN b2.start_date AND b2.end_date
+    GROUP BY b2.id
+) AS spent ON spent.budget_id = b.id
+WHERE b.id IN (
+    SELECT MAX(id)
+    FROM budgets
+    GROUP BY start_date, end_date, category_id
+)
+GROUP BY b.start_date, b.end_date
+ORDER BY b.end_date DESC, b.start_date DESC;

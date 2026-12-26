@@ -15,6 +15,7 @@ interface BudgetsRepository {
     suspend fun setBudget(param: BudgetsParam): Long
     fun getAllBudgetsWithCategory(): Flow<List<BudgetGroup>>
     fun getBudgetSummaries(): Flow<List<BudgetSummaryGroup>>
+    suspend fun getAllBudgetCycles(): List<ArchivedBudgetCycle>
     suspend fun getArchivedBudgetCycles(referenceDate: String): List<ArchivedBudgetCycle>
     suspend fun getBudgetSummaryByPeriod(
         startDate: String,

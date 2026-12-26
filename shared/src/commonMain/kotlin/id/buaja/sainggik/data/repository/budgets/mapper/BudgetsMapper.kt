@@ -3,6 +3,7 @@ package id.buaja.sainggik.data.repository.budgets.mapper
 import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.data.Budgets
 import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
+import id.buaja.sainggik.data.SelectAllBudgetCycles
 import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
 import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
@@ -92,6 +93,17 @@ internal fun List<SelectBudgetSummary>.asBudgetsSummaryGroupDomainModel(): List<
         compareByDescending<BudgetSummaryGroup> { it.rawStartDate }
             .thenByDescending { it.rawEndDate }
     )
+}
+
+internal fun List<SelectAllBudgetCycles>.asBudgetCyclesDomainModel(): List<ArchivedBudgetCycle> {
+    return this.map {
+        ArchivedBudgetCycle(
+            rawStartDate = it.start_date,
+            rawEndDate = it.end_date,
+            totalLimit = it.total_limit,
+            totalSpent = it.total_spent,
+        )
+    }
 }
 
 internal fun List<SelectArchivedBudgetCycles>.asArchivedBudgetCyclesDomainModel(): List<ArchivedBudgetCycle> {

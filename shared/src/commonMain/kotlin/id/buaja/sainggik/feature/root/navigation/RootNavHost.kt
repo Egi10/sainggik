@@ -4,6 +4,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
@@ -17,6 +18,7 @@ import id.buaja.sainggik.feature.activity.navigation.navigateToActivityManage
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetManageDestination
+import id.buaja.sainggik.feature.budget.navigation.BudgetRoute
 import id.buaja.sainggik.feature.budget.navigation.budgetHistoryScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
@@ -32,6 +34,7 @@ import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToMan
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
+import id.buaja.sainggik.feature.report.navigation.ReportDestination
 import id.buaja.sainggik.feature.report.navigation.reportScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
@@ -195,7 +198,21 @@ fun RootNavHost(
             },
         )
 
-        reportScreen()
+        reportScreen(
+            onReportDestination = {
+                when (it) {
+                    ReportDestination.NavigateToBudget -> {
+                        navHostController.navigate(BudgetRoute) {
+                            popUpTo(navHostController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                }
+            },
+        )
 
         transactionsSection(
             onTransactionsDestination = {

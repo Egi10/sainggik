@@ -1,6 +1,7 @@
 package id.buaja.sainggik.data.repository.budgets
 
 import id.buaja.sainggik.data.repository.budgets.mapper.asArchivedBudgetCyclesDomainModel
+import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetCyclesDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetExceedingDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetPeriodRangeDomainModel
@@ -44,6 +45,11 @@ class BudgetsRepositoryImpl(
             .map {
                 it.asBudgetsSummaryGroupDomainModel()
             }
+    }
+
+    override suspend fun getAllBudgetCycles(): List<ArchivedBudgetCycle> {
+        return budgetsLocalDataSource.getAllBudgetCycles()
+            .asBudgetCyclesDomainModel()
     }
 
     override suspend fun getArchivedBudgetCycles(referenceDate: String): List<ArchivedBudgetCycle> {

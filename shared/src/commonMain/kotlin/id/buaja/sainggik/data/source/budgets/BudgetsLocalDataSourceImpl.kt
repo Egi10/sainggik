@@ -6,6 +6,7 @@ import id.buaja.sainggik.core.utils.DispatcherProvider
 import id.buaja.sainggik.data.Budgets
 import id.buaja.sainggik.data.BudgetsQueries
 import id.buaja.sainggik.data.GetBudgetsExceedingThreshold
+import id.buaja.sainggik.data.SelectAllBudgetCycles
 import id.buaja.sainggik.data.SelectAllBudgetsWithCategory
 import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
@@ -42,6 +43,11 @@ class BudgetsLocalDataSourceImpl(
             .asFlow()
             .mapToList(context = dispatcherProvider.io)
     }
+
+    override suspend fun getAllBudgetCycles(): List<SelectAllBudgetCycles> =
+        withContext(dispatcherProvider.io) {
+            return@withContext budgetsQueries.selectAllBudgetCycles().executeAsList()
+        }
 
     override suspend fun getArchivedBudgetCycles(
         referenceDate: String,

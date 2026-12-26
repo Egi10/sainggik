@@ -47,6 +47,7 @@ enum class CyclePickerBadgeStyle {
 data class CyclePickerItem(
     val id: String,
     val title: String,
+    val titleBadgeText: String? = null,
     val subtitle: String? = null,
     val badgeText: String? = null,
     val badgeStyle: CyclePickerBadgeStyle = CyclePickerBadgeStyle.POSITIVE,
@@ -231,11 +232,32 @@ private fun CyclePickerRow(
                 space = SainggikTheme.spacing.gutterXs,
             ),
         ) {
-            Text(
-                text = item.title,
-                style = SainggikTheme.typography.titleSmall,
-                color = SainggikTheme.colors.onSurface,
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(
+                    space = SainggikTheme.spacing.gutterSm,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    modifier = Modifier.weight(1f, fill = false),
+                    text = item.title,
+                    style = SainggikTheme.typography.titleSmall,
+                    color = SainggikTheme.colors.onSurface,
+                )
+
+                if (!item.titleBadgeText.isNullOrBlank()) {
+                    StatusBadge(
+                        text = item.titleBadgeText,
+                        containerColor = SainggikTheme.colors.primary,
+                        contentColor = SainggikTheme.colors.onPrimary,
+                        textStyle = SainggikTheme.typography.labelSmall,
+                        contentPadding = PaddingValues(
+                            horizontal = SainggikTheme.spacing.gutterSm,
+                            vertical = 2.dp,
+                        ),
+                    )
+                }
+            }
 
             if (!item.subtitle.isNullOrBlank()) {
                 Text(
