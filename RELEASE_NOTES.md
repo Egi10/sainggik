@@ -4,6 +4,60 @@ Semua perubahan penting pada aplikasi **Sainggik** didokumentasikan pada file in
 
 ---
 
+## [v1.0.0] — 2026-12-28
+
+Rilis besar **Sainggik 1.0.0** dengan desain ulang menyeluruh, alur budget berbasis siklus gajian, laporan keuangan, manajemen kategori, pengaturan lengkap, serta pengingat harian.
+
+| Informasi | Detail |
+| --- | --- |
+| **Versi** | `1.0.0` (Android `versionCode: 3`) |
+| **Platform** | Android (`minSdk 24`, `targetSdk 37`) & iOS |
+| **Penyimpanan** | Lokal di perangkat (100% offline, tanpa login) |
+
+### ✨ Fitur Baru
+
+#### 🚀 Splash & Onboarding
+- **Splash Screen** dengan informasi versi aplikasi dan pengecekan status onboarding.
+- **Onboarding Siklus Gajian**: Pengguna baru dapat mengatur tanggal gajian dan nama panggilan untuk langsung menyesuaikan siklus keuangan.
+
+#### 🏠 Beranda (Home) Redesain
+- **Dashboard Baru**: Hero card sisa saldo bulan ini dengan tombol **Sembunyikan/Tampilkan Saldo** yang tersimpan permanen.
+- **Pengeluaran Harian**: Grafik 7 hari terakhir beserta rata-rata harian dan indikator perbandingan terhadap hari sebelumnya.
+- **Perbandingan Budget**: Ringkasan perbandingan siklus aktif terhadap siklus sebelumnya beserta peringatan batas budget dan prompt salin budget saat siklus berakhir.
+- **Transaksi Terbaru**: Filter cepat (**Semua**, **Pengeluaran**, **Pemasukan**) dan pintasan ke detail transaksi.
+
+#### 🔄 Aktivitas (Activity)
+- **Riwayat Transaksi Lengkap**: Pencarian transaksi, filter tipe, dan pemilihan periode (preset maupun rentang tanggal kustom).
+- **Detail Transaksi**: Informasi lengkap transaksi, dampak terhadap budget terkait, serta fitur **Bagikan Transaksi**.
+- **Catat & Edit Transaksi**: Form baru dengan preset nominal, pemilihan kategori, tanggal, dan catatan.
+
+#### 🎯 Budget & Riwayat Budget
+- **Halaman Budget Utama**: Ringkasan limit total, sisa budget, progres per kategori, filter status (**Semua**, **Hampir Habis**, **Aman**), serta banner peringatan.
+- **Kelola Budget**: Tambah/edit/hapus limit budget per kategori dengan ambang batas peringatan yang dapat disesuaikan.
+- **Riwayat & Perbandingan Siklus**: Navigasi dan pemilih siklus (*cycle picker*) untuk membandingkan realisasi budget antar periode, serta fitur salin budget dari siklus sebelumnya.
+
+#### 📊 Laporan (Report)
+- **Laporan Keuangan per Siklus**: Ringkasan performa budget, rekomendasi kategori (melebihi limit, hampir habis, aman), rincian per kategori, dan tren pengeluaran mingguan.
+- **Pemilih Siklus**: Ganti siklus laporan berdasarkan tahun dan periode.
+
+#### ⚙️ Pengaturan & Kategori
+- **Pengaturan Lengkap**: Ubah siklus tanggal gajian, kelola kategori, toggle **Pengingat Catat Harian**, toggle **Sembunyikan Saldo**, informasi versi aplikasi, dan **Reset Data Lokal** dengan konfirmasi.
+- **Pengingat Catat Harian**: Notifikasi harian pukul **20.00** (Android `AlarmManager` + dukungan `BOOT_COMPLETED` dan iOS `UNUserNotificationCenter`) dengan permintaan izin notifikasi runtime.
+- **Kelola Kategori**: Halaman khusus CRUD kategori **Pengeluaran** dan **Pemasukan** lengkap dengan pemilih ikon dan proteksi penghapusan kategori yang masih memiliki transaksi.
+
+### 🔧 Perbaikan & Peningkatan
+- **Navigasi & Transisi**: Navigasi *bottom bar* diperbarui menjadi **Beranda**, **Aktivitas**, **Budget**, dan **Laporan**. Transisi layar menggunakan animasi *slide* mulus dengan overlay bottom bar tanpa lonjakan layout.
+- **Perilaku Tombol Back**: Menekan tombol Back dari tab selain Beranda langsung kembali ke **Beranda**, dan dari Beranda langsung keluar aplikasi.
+- **Sinkronisasi & Error Handling**: Status **Sembunyikan Saldo** di Beranda kini tersimpan permanen dan sinkron dengan Pengaturan; error di Pengaturan kini ditampilkan melalui *bottom sheet*.
+- **Ikon Aplikasi Baru**: Pembaruan *launcher icon* Android termasuk dukungan *monochrome icon*.
+- **Pembersihan Kode**: Menghapus layar dan use case legacy yang sudah tidak digunakan.
+
+### 🛠️ Teknis & Arsitektur
+- Migrasi ke **AGP `9.5.3`**, pemisahan modul `androidApp` dan `shared`, serta pembaruan **Kotlin (`2.5.0`)**, **Compose Multiplatform (`1.13.0`)**, **SQLDelight (`2.4.1`)**, **Koin (`4.2.2`)**, **Orbit MVI (`12.0.1`)**, dan **Navigation Compose (`2.10.0`)**.
+- Pembaruan menyeluruh token **Design System** (`SainggikTheme`) dan komponen UI.
+
+---
+
 ## [v0.9.5] — 2025-07-24
 
 **Rilis awal** aplikasi pelacak keuangan pribadi **Sainggik** berbasis Kotlin Multiplatform & Compose Multiplatform.

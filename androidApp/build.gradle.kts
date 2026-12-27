@@ -23,8 +23,8 @@ android {
         applicationId = "id.buaja.sainggik"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "0.9.5"
+        versionCode = 3
+        versionName = "1.0.0"
     }
 
     buildFeatures {
