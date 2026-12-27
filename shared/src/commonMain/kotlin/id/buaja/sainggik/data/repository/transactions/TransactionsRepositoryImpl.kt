@@ -127,4 +127,8 @@ class TransactionsRepositoryImpl(
     override fun countAllTransactions(): Flow<Long> {
         return transactionsLocalDataSource.countAllTransactions()
     }
+
+    override suspend fun deleteAllTransactions() {
+        transactionsLocalDataSource.deleteAllTransactions()
+    }
 }

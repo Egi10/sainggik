@@ -20,6 +20,8 @@ import id.buaja.sainggik.domain.usecase.categories.GetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.SetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.UpdateCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.configuration.GetAppStartupInfoUseCase
+import id.buaja.sainggik.domain.usecase.configuration.GetSettingMenusUseCase
+import id.buaja.sainggik.domain.usecase.configuration.ResetLocalDataUseCase
 import id.buaja.sainggik.domain.usecase.configuration.SaveOnboardingConfigurationUseCase
 import id.buaja.sainggik.domain.usecase.configuration.SetOnboardingCompletedUseCase
 import id.buaja.sainggik.domain.usecase.report.GetReportCyclesUseCase
@@ -73,6 +75,8 @@ val useCaseModule = module {
     factoryOf(::GetAppStartupInfoUseCase)
     factoryOf(::SetOnboardingCompletedUseCase)
     factoryOf(::SaveOnboardingConfigurationUseCase)
+    factoryOf(::GetSettingMenusUseCase)
+    factoryOf(::ResetLocalDataUseCase)
 
     factoryOf(::GetReportCyclesUseCase)
     factoryOf(::GetReportDetailUseCase)

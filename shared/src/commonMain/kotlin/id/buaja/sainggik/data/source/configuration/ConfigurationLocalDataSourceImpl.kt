@@ -53,10 +53,44 @@ class ConfigurationLocalDataSourceImpl(
         )
     }
 
+    override suspend fun isDailyReminderEnabled(): Boolean = withContext(dispatcherProvider.io) {
+        appPreferences.getBoolean(
+            key = KEY_DAILY_REMINDER_ENABLED,
+            defaultValue = false,
+        )
+    }
+
+    override suspend fun setDailyReminderEnabled(
+        enabled: Boolean,
+    ) = withContext(dispatcherProvider.io) {
+        appPreferences.putBoolean(
+            key = KEY_DAILY_REMINDER_ENABLED,
+            value = enabled,
+        )
+    }
+
+    override suspend fun isBalanceHidden(): Boolean = withContext(dispatcherProvider.io) {
+        appPreferences.getBoolean(
+            key = KEY_BALANCE_HIDDEN,
+            defaultValue = false,
+        )
+    }
+
+    override suspend fun setBalanceHidden(
+        hidden: Boolean,
+    ) = withContext(dispatcherProvider.io) {
+        appPreferences.putBoolean(
+            key = KEY_BALANCE_HIDDEN,
+            value = hidden,
+        )
+    }
+
     private companion object {
         const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
         const val KEY_PAYDAY = "payday"
         const val KEY_USER_NAME = "user_name"
+        const val KEY_DAILY_REMINDER_ENABLED = "daily_reminder_enabled"
+        const val KEY_BALANCE_HIDDEN = "balance_hidden"
         const val DEFAULT_PAYDAY = 1
     }
 }

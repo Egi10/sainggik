@@ -96,6 +96,10 @@ class BudgetsRepositoryImpl(
         )
     }
 
+    override suspend fun deleteAllBudgets() {
+        budgetsLocalDataSource.deleteAllBudgets()
+    }
+
     override suspend fun editBudget(param: BudgetUpdateParam) {
         budgetsLocalDataSource.editBudget(
             budgets = param.asUpdateBudgets()

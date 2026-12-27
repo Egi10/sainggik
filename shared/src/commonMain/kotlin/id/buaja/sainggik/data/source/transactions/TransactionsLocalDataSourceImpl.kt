@@ -124,4 +124,8 @@ class TransactionsLocalDataSourceImpl(
             .asFlow()
             .mapToOne(dispatcherProvider.io)
     }
+
+    override suspend fun deleteAllTransactions(): Long = withContext(dispatcherProvider.io) {
+        return@withContext transactionsQueries.deleteAllTransactions()
+    }
 }

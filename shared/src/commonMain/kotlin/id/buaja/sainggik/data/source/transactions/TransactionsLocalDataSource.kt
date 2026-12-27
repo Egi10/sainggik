@@ -44,4 +44,6 @@ interface TransactionsLocalDataSource {
     ): Flow<Long>
 
     fun countAllTransactions(): Flow<Long>
+
+    suspend fun deleteAllTransactions(): Long
 }

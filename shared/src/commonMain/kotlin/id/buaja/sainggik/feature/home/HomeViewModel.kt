@@ -11,6 +11,7 @@ import id.buaja.sainggik.domain.model.budgets.LatestBudgetOverview
 import id.buaja.sainggik.domain.model.transactions.TransactionDailySpending
 import id.buaja.sainggik.domain.model.transactions.TransactionSummary
 import id.buaja.sainggik.domain.model.transactions.TransactionWithCategory
+import id.buaja.sainggik.domain.repository.ConfigurationRepository
 import id.buaja.sainggik.domain.repository.TransactionsRepository
 import id.buaja.sainggik.domain.usecase.budgets.CopyBudgetsToCycleUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetArchivedBudgetCyclesUseCase
@@ -30,6 +31,7 @@ import kotlinx.datetime.minus
 
 class HomeViewModel(
     private val transactionsRepository: TransactionsRepository,
+    private val configurationRepository: ConfigurationRepository,
     private val getLatestBudgetOverviewUseCase: GetLatestBudgetOverviewUseCase,
     private val getArchivedBudgetCyclesUseCase: GetArchivedBudgetCyclesUseCase,
     private val getBudgetHistoryUseCase: GetBudgetHistoryUseCase,
@@ -118,6 +120,7 @@ class HomeViewModel(
     private fun observeHomeData() {
         observeJob?.cancel()
         observeJob = viewModelScope.launch {
+            isBalanceHidden = configurationRepository.isBalanceHidden()
             val today = DateTimeHelper.getCurrentLocalDate()
             val monthYearLabel = DateTimeHelper.formatDate(
                 date = today,

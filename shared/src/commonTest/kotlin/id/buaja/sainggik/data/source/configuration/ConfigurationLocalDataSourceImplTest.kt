@@ -113,4 +113,54 @@ class ConfigurationLocalDataSourceImplTest {
             appPreferences.putString(key = "user_name", value = "Raka")
         }
     }
+
+    @Test
+    fun `when get and set daily reminder enabled should delegate to preferences`() = runTest {
+        every {
+            appPreferences.getBoolean(
+                key = "daily_reminder_enabled",
+                defaultValue = false,
+            )
+        } returns true
+        every {
+            appPreferences.putBoolean(
+                key = "daily_reminder_enabled",
+                value = true,
+            )
+        } returns Unit
+
+        configurationLocalDataSourceImpl.setDailyReminderEnabled(enabled = true)
+        val result = configurationLocalDataSourceImpl.isDailyReminderEnabled()
+
+        assertTrue(result)
+        verify(mode = VerifyMode.exactly(1)) {
+            appPreferences.putBoolean(key = "daily_reminder_enabled", value = true)
+            appPreferences.getBoolean(key = "daily_reminder_enabled", defaultValue = false)
+        }
+    }
+
+    @Test
+    fun `when get and set balance hidden should delegate to preferences`() = runTest {
+        every {
+            appPreferences.getBoolean(
+                key = "balance_hidden",
+                defaultValue = false,
+            )
+        } returns true
+        every {
+            appPreferences.putBoolean(
+                key = "balance_hidden",
+                value = true,
+            )
+        } returns Unit
+
+        configurationLocalDataSourceImpl.setBalanceHidden(hidden = true)
+        val result = configurationLocalDataSourceImpl.isBalanceHidden()
+
+        assertTrue(result)
+        verify(mode = VerifyMode.exactly(1)) {
+            appPreferences.putBoolean(key = "balance_hidden", value = true)
+            appPreferences.getBoolean(key = "balance_hidden", defaultValue = false)
+        }
+    }
 }

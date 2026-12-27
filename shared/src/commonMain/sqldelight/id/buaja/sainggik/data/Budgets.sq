@@ -182,3 +182,6 @@ WHERE b.id IN (
 )
 GROUP BY b.start_date, b.end_date
 ORDER BY b.end_date DESC, b.start_date DESC;
+
+deleteAllBudgets:
+DELETE FROM budgets;

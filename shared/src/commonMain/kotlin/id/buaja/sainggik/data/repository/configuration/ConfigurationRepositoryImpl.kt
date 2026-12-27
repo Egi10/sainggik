@@ -32,4 +32,20 @@ class ConfigurationRepositoryImpl(
     override suspend fun setUserName(name: String) {
         configurationLocalDataSource.setUserName(name = name)
     }
+
+    override suspend fun isDailyReminderEnabled(): Boolean {
+        return configurationLocalDataSource.isDailyReminderEnabled()
+    }
+
+    override suspend fun setDailyReminderEnabled(enabled: Boolean) {
+        configurationLocalDataSource.setDailyReminderEnabled(enabled = enabled)
+    }
+
+    override suspend fun isBalanceHidden(): Boolean {
+        return configurationLocalDataSource.isBalanceHidden()
+    }
+
+    override suspend fun setBalanceHidden(hidden: Boolean) {
+        configurationLocalDataSource.setBalanceHidden(hidden = hidden)
+    }
 }

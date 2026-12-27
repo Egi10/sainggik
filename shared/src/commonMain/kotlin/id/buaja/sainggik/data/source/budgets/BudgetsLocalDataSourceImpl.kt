@@ -97,6 +97,10 @@ class BudgetsLocalDataSourceImpl(
         )
     }
 
+    override suspend fun deleteAllBudgets(): Long = withContext(dispatcherProvider.io) {
+        return@withContext budgetsQueries.deleteAllBudgets()
+    }
+
     override suspend fun editBudget(budgets: Budgets): Long = withContext(dispatcherProvider.io) {
         return@withContext budgetsQueries.updateBudget(
             categoryId = budgets.category_id,

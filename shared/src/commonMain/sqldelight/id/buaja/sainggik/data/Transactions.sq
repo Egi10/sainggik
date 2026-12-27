@@ -132,3 +132,6 @@ WHERE transaction_date BETWEEN :startDate AND :endDate;
 countAllTransactions:
 SELECT COUNT(*)
 FROM transactions;
+
+deleteAllTransactions:
+DELETE FROM transactions;

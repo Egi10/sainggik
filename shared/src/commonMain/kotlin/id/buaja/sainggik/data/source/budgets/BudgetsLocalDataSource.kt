@@ -27,6 +27,7 @@ interface BudgetsLocalDataSource {
         endDate: String,
     ): List<Long>
     suspend fun deleteBudget(id: Long): Long
+    suspend fun deleteAllBudgets(): Long
     suspend fun editBudget(budgets: Budgets): Long
     fun getBudgetsExceedingThreshold(threshold: Double): Flow<List<GetBudgetsExceedingThreshold>>
 }

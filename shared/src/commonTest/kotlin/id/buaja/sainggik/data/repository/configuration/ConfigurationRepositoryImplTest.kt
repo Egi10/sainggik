@@ -88,4 +88,38 @@ class ConfigurationRepositoryImplTest {
             configurationLocalDataSource.getUserName()
         }
     }
+
+    @Test
+    fun `when get and set daily reminder enabled should delegate to local data source`() = runTest {
+        everySuspend { configurationLocalDataSource.isDailyReminderEnabled() } returns true
+        everySuspend {
+            configurationLocalDataSource.setDailyReminderEnabled(enabled = true)
+        } returns Unit
+
+        configurationRepositoryImpl.setDailyReminderEnabled(enabled = true)
+        val result = configurationRepositoryImpl.isDailyReminderEnabled()
+
+        assertTrue(result)
+        verifySuspend(mode = VerifyMode.exactly(1)) {
+            configurationLocalDataSource.setDailyReminderEnabled(enabled = true)
+            configurationLocalDataSource.isDailyReminderEnabled()
+        }
+    }
+
+    @Test
+    fun `when get and set balance hidden should delegate to local data source`() = runTest {
+        everySuspend { configurationLocalDataSource.isBalanceHidden() } returns true
+        everySuspend {
+            configurationLocalDataSource.setBalanceHidden(hidden = true)
+        } returns Unit
+
+        configurationRepositoryImpl.setBalanceHidden(hidden = true)
+        val result = configurationRepositoryImpl.isBalanceHidden()
+
+        assertTrue(result)
+        verifySuspend(mode = VerifyMode.exactly(1)) {
+            configurationLocalDataSource.setBalanceHidden(hidden = true)
+            configurationLocalDataSource.isBalanceHidden()
+        }
+    }
 }

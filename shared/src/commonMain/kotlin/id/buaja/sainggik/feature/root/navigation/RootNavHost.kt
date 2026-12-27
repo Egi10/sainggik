@@ -42,6 +42,9 @@ import id.buaja.sainggik.feature.report.navigation.reportScreen
 import id.buaja.sainggik.feature.saving.navigation.SavingDestination
 import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
 import id.buaja.sainggik.feature.saving.navigation.savingSection
+import id.buaja.sainggik.feature.setting.navigation.SettingDestination
+import id.buaja.sainggik.feature.setting.navigation.navigateToSetting
+import id.buaja.sainggik.feature.setting.navigation.settingScreen
 import id.buaja.sainggik.feature.splash.navigation.SplashDestination
 import id.buaja.sainggik.feature.splash.navigation.SplashRoute
 import id.buaja.sainggik.feature.splash.navigation.splashScreen
@@ -147,10 +150,26 @@ fun RootNavHost(
                         }
                     }
 
-                    HomeDestination.NavigateToSettings -> Unit
+                    HomeDestination.NavigateToSettings -> {
+                        navHostController.navigateToSetting()
+                    }
                 }
             },
-            settingDestination = {},
+            settingDestination = {
+                settingScreen(
+                    onSettingDestination = { destination ->
+                        when (destination) {
+                            SettingDestination.NavigateBack -> {
+                                navHostController.popBackStack()
+                            }
+
+                            SettingDestination.NavigateToManageCategory -> {
+                                navHostController.navigate(PlanningRoute)
+                            }
+                        }
+                    },
+                )
+            },
         )
 
         activityScreen(

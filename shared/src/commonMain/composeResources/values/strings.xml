@@ -89,6 +89,18 @@
     <string name="title_home_guide_income">Masukkan saldo atau gaji awal</string>
     <string name="title_home_guide_budget">Pasang batas budget kategori</string>
     <string name="title_home_guide_pocket">Pisahkan dana di Kantong</string>
+    <string name="title_setting">Pengaturan</string>
+    <string name="title_setting_section_cycle">Siklus &amp; Kategori</string>
+    <string name="title_setting_section_preferences">Preferensi &amp; Notifikasi</string>
+    <string name="title_setting_section_data">Data &amp; Aplikasi</string>
+    <string name="title_setting_payday_cycle">Siklus Tanggal Gajian</string>
+    <string name="title_setting_manage_category">Kelola Kategori</string>
+    <string name="title_setting_daily_reminder">Pengingat Catat Harian</string>
+    <string name="title_setting_hide_balance">Sembunyikan Saldo</string>
+    <string name="title_setting_backup">Cadangkan Data</string>
+    <string name="title_setting_about">Tentang Sainggik</string>
+    <string name="title_setting_reset_confirm">Reset Semua Data?</string>
+    <string name="title_setting_reset_success">Data Lokal Direset</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -249,6 +261,15 @@
     <string name="label_home_category_count">%1$d Kategori</string>
     <string name="label_home_toggle_balance">Tampilkan atau sembunyikan saldo</string>
     <string name="label_home_settings">Pengaturan</string>
+    <string name="label_setting_payday_range">Tgl %1$d – %2$d setiap bulan</string>
+    <string name="label_setting_payday_first">Tgl 1 – akhir bulan</string>
+    <string name="label_setting_category_subtitle">Pengeluaran &amp; Pemasukan</string>
+    <string name="label_setting_reminder_subtitle">Setiap hari pukul 20.00 WIB</string>
+    <string name="label_setting_hide_balance_subtitle">Samarkan nominal saat dibuka</string>
+    <string name="label_setting_backup_subtitle">Cadangan otomatis belum tersedia</string>
+    <string name="label_setting_backup_coming_soon">Segera</string>
+    <string name="label_setting_version">Versi %1$s</string>
+    <string name="label_setting_reset_success">Semua catatan transaksi dan limit budget berhasil dihapus.</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -326,6 +347,11 @@
     <string name="desc_home_guide_budget">Kendalikan pos makan, transport, dan jajan sebelum kebablasan.</string>
     <string name="desc_home_guide_pocket">Simpan dana darurat atau target tabungan agar tidak tercampur uang harian.</string>
     <string name="desc_home_empty_filtered">Belum ada transaksi yang sesuai dengan filter ini di bulan ini.</string>
+    <string name="desc_setting_reset_confirm">Semua catatan transaksi dan limit budget di perangkat ini akan dihapus permanen.</string>
+    <string name="desc_setting_payday_sheet">Pilih tanggal awal siklus gajianmu. Ringkasan dan budget baru akan mengikuti tanggal ini.</string>
+    <string name="desc_setting_backup_info">Fitur pencadangan otomatis ke cloud sedang disiapkan dan akan hadir di pembaruan berikutnya.</string>
+    <string name="desc_setting_about_info">Sainggik membantu kamu mencatat pengeluaran harian, mengatur limit budget siklus gajian, dan memantau laporan keuangan.\n\nVersi: v%1$s (%2$d)</string>
+    <string name="desc_setting_reminder_saved">Preferensi pengingat harian disimpan. Penjadwalan notifikasi perangkat akan tersedia di pembaruan berikutnya.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -361,6 +387,9 @@
     <string name="button_home_copy_previous_budget">Salin Budget Siklus Lalu</string>
     <string name="button_home_reset_budget">Atur Ulang</string>
     <string name="button_home_record_first_transaction">Catat Transaksi Pertama</string>
+    <string name="button_setting_reset_local">Reset Data Lokal</string>
+    <string name="button_setting_confirm_reset">Ya, Reset</string>
+    <string name="button_setting_save_payday">Simpan Siklus</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>

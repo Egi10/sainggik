@@ -28,6 +28,7 @@ interface BudgetsRepository {
         endDate: String,
     ): Set<Long>
     suspend fun deleteBudget(id: Long)
+    suspend fun deleteAllBudgets()
     suspend fun editBudget(param: BudgetUpdateParam)
     fun getBudgetsExceedingThreshold(threshold: Double): Flow<List<BudgetExceeding>>
 }
