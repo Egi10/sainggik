@@ -1,10 +1,14 @@
 package id.buaja.sainggik.feature.root.navigation
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
@@ -30,6 +34,7 @@ import id.buaja.sainggik.feature.category.navigation.categoryScreen
 import id.buaja.sainggik.feature.category.navigation.navigateToCategory
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.HomeDestination
+import id.buaja.sainggik.feature.home.navigation.HomeRoute
 import id.buaja.sainggik.feature.home.navigation.homeSection
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingRoute
@@ -44,18 +49,60 @@ import id.buaja.sainggik.feature.splash.navigation.SplashDestination
 import id.buaja.sainggik.feature.splash.navigation.SplashRoute
 import id.buaja.sainggik.feature.splash.navigation.splashScreen
 
+private const val TAB_FADE_DURATION_MS = 180
+
+internal fun NavController.navigateToBottomNavTab(destination: Any) {
+    navigate(destination) {
+        popUpTo<HomeRoute> {
+            saveState = true
+            inclusive = false
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun RootNavHost(
     navHostController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    bottomBarPadding: Dp = 0.dp,
 ) {
     NavHost(
         navController = navHostController,
         startDestination = SplashRoute,
-        enterTransition = { fadeIn() },
-        exitTransition = { fadeOut() },
-        popEnterTransition = { fadeIn() },
-        popExitTransition = { fadeOut() },
+        enterTransition = {
+            fadeIn(
+                animationSpec = tween(
+                    durationMillis = TAB_FADE_DURATION_MS,
+                    easing = FastOutSlowInEasing,
+                ),
+            )
+        },
+        exitTransition = {
+            fadeOut(
+                animationSpec = tween(
+                    durationMillis = TAB_FADE_DURATION_MS,
+                    easing = FastOutSlowInEasing,
+                ),
+            )
+        },
+        popEnterTransition = {
+            fadeIn(
+                animationSpec = tween(
+                    durationMillis = TAB_FADE_DURATION_MS,
+                    easing = FastOutSlowInEasing,
+                ),
+            )
+        },
+        popExitTransition = {
+            fadeOut(
+                animationSpec = tween(
+                    durationMillis = TAB_FADE_DURATION_MS,
+                    easing = FastOutSlowInEasing,
+                ),
+            )
+        },
         modifier = modifier
     ) {
         splashScreen(
@@ -95,6 +142,7 @@ fun RootNavHost(
         )
 
         homeSection(
+            bottomBarPadding = bottomBarPadding,
             onHomeDestination = { destination ->
                 when (destination) {
                     HomeDestination.NavigateToAddTransaction -> {
@@ -108,23 +156,11 @@ fun RootNavHost(
                     }
 
                     HomeDestination.NavigateToActivity -> {
-                        navHostController.navigate(ActivityRoute) {
-                            popUpTo(navHostController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navHostController.navigateToBottomNavTab(ActivityRoute)
                     }
 
                     HomeDestination.NavigateToBudget -> {
-                        navHostController.navigate(BudgetRoute) {
-                            popUpTo(navHostController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navHostController.navigateToBottomNavTab(BudgetRoute)
                     }
 
                     HomeDestination.NavigateToBudgetHistory -> {
@@ -132,13 +168,7 @@ fun RootNavHost(
                     }
 
                     HomeDestination.NavigateToReport -> {
-                        navHostController.navigate(ReportRoute) {
-                            popUpTo(navHostController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navHostController.navigateToBottomNavTab(ReportRoute)
                     }
 
                     HomeDestination.NavigateToSettings -> {
@@ -164,6 +194,7 @@ fun RootNavHost(
         )
 
         activityScreen(
+            bottomBarPadding = bottomBarPadding,
             onActivityDestination = {
                 when (it) {
                     ActivityDestination.NavigateToAddTransaction -> {
@@ -210,6 +241,7 @@ fun RootNavHost(
         )
 
         budgetScreen(
+            bottomBarPadding = bottomBarPadding,
             onBudgetDestination = {
                 when (it) {
                     BudgetDestination.NavigateToAddBudget -> {
@@ -269,16 +301,11 @@ fun RootNavHost(
         )
 
         reportScreen(
+            bottomBarPadding = bottomBarPadding,
             onReportDestination = {
                 when (it) {
                     ReportDestination.NavigateToBudget -> {
-                        navHostController.navigate(BudgetRoute) {
-                            popUpTo(navHostController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navHostController.navigateToBottomNavTab(BudgetRoute)
                     }
                 }
             },

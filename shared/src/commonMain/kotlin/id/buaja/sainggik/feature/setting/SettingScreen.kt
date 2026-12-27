@@ -3,8 +3,10 @@ package id.buaja.sainggik.feature.setting
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -105,13 +107,15 @@ private fun SettingContent(
     onIntent: OnSettingIntent,
     modifier: Modifier = Modifier,
 ) {
+    val navBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(
             start = SainggikTheme.spacing.pageMargin,
             end = SainggikTheme.spacing.pageMargin,
             top = SainggikTheme.spacing.gutterXs,
-            bottom = SainggikTheme.spacing.gutterXl,
+            bottom = SainggikTheme.spacing.gutterXl + navBarBottomPadding,
         ),
         verticalArrangement = Arrangement.spacedBy(
             space = SainggikTheme.spacing.gutterLg,

@@ -12,6 +12,7 @@ sealed interface SettingIntent {
         val id: SettingMenuId,
         val checked: Boolean,
     ) : SettingIntent
+    data object OnReminderPermissionDenied : SettingIntent
     data class OnSelectPaydayOption(val day: Int) : SettingIntent
     data object OnSavePaydayClick : SettingIntent
     data object OnResetDataClick : SettingIntent

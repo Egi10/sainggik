@@ -19,6 +19,7 @@ data class SettingState(
         data object ResetConfirm : SettingSheet
         data object ResetSuccess : SettingSheet
         data object ReminderPreferenceSaved : SettingSheet
+        data object ReminderPermissionDenied : SettingSheet
         data object BackupInfo : SettingSheet
         data object AboutInfo : SettingSheet
     }

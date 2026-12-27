@@ -1,5 +1,6 @@
 package id.buaja.sainggik.feature.setting
 
+import id.buaja.sainggik.core.notification.DailyReminderScheduler
 import id.buaja.sainggik.core.ui.base.BaseViewModel
 import id.buaja.sainggik.core.utils.onError
 import id.buaja.sainggik.core.utils.onSuccess
@@ -15,6 +16,7 @@ class SettingViewModel(
     private val getSettingMenusUseCase: GetSettingMenusUseCase,
     private val configurationRepository: ConfigurationRepository,
     private val resetLocalDataUseCase: ResetLocalDataUseCase,
+    private val dailyReminderScheduler: DailyReminderScheduler,
 ) : BaseViewModel<SettingState, SettingSideEffect>(
     initialState = SettingState(),
 ) {
@@ -32,6 +34,12 @@ class SettingViewModel(
                 id = intent.id,
                 checked = intent.checked,
             )
+
+            SettingIntent.OnReminderPermissionDenied -> {
+                updateState {
+                    copy(activeSheet = SettingState.SettingSheet.ReminderPermissionDenied)
+                }
+            }
 
             is SettingIntent.OnSelectPaydayOption -> {
                 updateState {
@@ -105,6 +113,11 @@ class SettingViewModel(
         when (id) {
             SettingMenuId.DAILY_REMINDER -> {
                 configurationRepository.setDailyReminderEnabled(enabled = checked)
+                if (checked) {
+                    dailyReminderScheduler.scheduleDailyReminder()
+                } else {
+                    dailyReminderScheduler.cancelDailyReminder()
+                }
                 refreshMenus(
                     activeSheet = if (checked) {
                         SettingState.SettingSheet.ReminderPreferenceSaved

@@ -1,24 +1,38 @@
 package id.buaja.sainggik.feature.root
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import id.buaja.sainggik.core.designsystem.components.SainggikNavigationBar
+import id.buaja.sainggik.core.designsystem.components.SainggikNavigationBarDefaults
 import id.buaja.sainggik.core.designsystem.components.SainggikNavigationBarMenu
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
+import id.buaja.sainggik.feature.root.extensions.NAV_TRANSITION_DURATION_MS
 import id.buaja.sainggik.feature.root.navigation.BottomNavDestination
 import id.buaja.sainggik.feature.root.navigation.RootNavHost
+import id.buaja.sainggik.feature.root.navigation.navigateToBottomNavTab
 
 @Composable
 internal fun RootRoute(
@@ -35,34 +49,63 @@ internal fun RootRoute(
         currentParentRoute in BOTTOM_BAR_ROUTES
     }
 
-    Scaffold(
-        containerColor = SainggikTheme.colors.background,
-        contentWindowInsets = WindowInsets(),
-        bottomBar = {
-            AnimatedVisibility(
-                visible = shouldShowBottomBar,
-                enter = slideInVertically(initialOffsetY = { it }),
-                exit = slideOutVertically(targetOffsetY = { it })
-            ) {
-                BottomNavigationBar(
-                    currentRoute = currentParentRoute,
-                    navController = navController
-                )
-            }
-        }
-    ) { innerPadding ->
+    val density = LocalDensity.current
+    val navBarInsetBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val estimatedBottomBarHeight = SainggikNavigationBarDefaults.MinHeight + navBarInsetBottom + 1.dp
+    var measuredBottomBarHeight by remember { mutableStateOf(0.dp) }
+    val bottomBarPadding = if (measuredBottomBarHeight > 0.dp) {
+        measuredBottomBarHeight
+    } else {
+        estimatedBottomBarHeight
+    }
+
+    val bottomBarSlideSpec = tween<IntOffset>(
+        durationMillis = NAV_TRANSITION_DURATION_MS,
+        easing = FastOutSlowInEasing,
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = SainggikTheme.colors.background),
+    ) {
         RootNavHost(
-            modifier = Modifier
-                .padding(innerPadding),
-            navHostController = navController
+            modifier = Modifier.fillMaxSize(),
+            navHostController = navController,
+            bottomBarPadding = bottomBarPadding,
         )
+
+        AnimatedVisibility(
+            modifier = Modifier.align(Alignment.BottomCenter),
+            visible = shouldShowBottomBar,
+            enter = slideInVertically(
+                animationSpec = bottomBarSlideSpec,
+                initialOffsetY = { fullHeight -> fullHeight },
+            ),
+            exit = slideOutVertically(
+                animationSpec = bottomBarSlideSpec,
+                targetOffsetY = { fullHeight -> fullHeight },
+            ),
+        ) {
+            BottomNavigationBar(
+                modifier = Modifier.onSizeChanged { size ->
+                    val heightDp = with(density) { size.height.toDp() }
+                    if (heightDp > 0.dp && heightDp != measuredBottomBarHeight) {
+                        measuredBottomBarHeight = heightDp
+                    }
+                },
+                currentRoute = currentParentRoute,
+                navController = navController,
+            )
+        }
     }
 }
 
 @Composable
 private fun BottomNavigationBar(
     currentRoute: String?,
-    navController: NavHostController
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
 ) {
     val menu = BottomNavDestination.entries.map { destination ->
         SainggikNavigationBarMenu(
@@ -78,6 +121,7 @@ private fun BottomNavigationBar(
     } ?: menu.firstOrNull()
 
     SainggikNavigationBar(
+        modifier = modifier,
         items = menu,
         selected = selectedMenu,
         onItemClick = {
@@ -106,13 +150,7 @@ private fun navigateToDestination(
     val routeName = destination::class.simpleName
 
     if (currentRoute != routeName) {
-        navController.navigate(destination) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navController.navigateToBottomNavTab(destination = destination)
     }
 }
 

@@ -2,8 +2,8 @@ package id.buaja.sainggik.feature.category.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import id.buaja.sainggik.feature.category.CategoryRoute
+import id.buaja.sainggik.feature.root.extensions.animatedComposable
 import kotlinx.serialization.Serializable
 
 typealias OnCategoryDestination = (CategoryDestination) -> Unit
@@ -24,7 +24,7 @@ fun NavHostController.navigateToCategory() {
 fun NavGraphBuilder.categoryScreen(
     onCategoryDestination: OnCategoryDestination,
 ) {
-    composable<CategoryRoute> {
+    animatedComposable<CategoryRoute> {
         CategoryRoute(
             onCategoryDestination = onCategoryDestination,
         )

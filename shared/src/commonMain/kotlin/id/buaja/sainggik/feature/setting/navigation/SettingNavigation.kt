@@ -2,7 +2,7 @@ package id.buaja.sainggik.feature.setting.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
+import id.buaja.sainggik.feature.root.extensions.animatedComposable
 import id.buaja.sainggik.feature.setting.SettingRoute
 import kotlinx.serialization.Serializable
 
@@ -25,7 +25,7 @@ fun NavHostController.navigateToSetting() {
 fun NavGraphBuilder.settingScreen(
     onSettingDestination: OnSettingDestination,
 ) {
-    composable<SettingRoute> {
+    animatedComposable<SettingRoute> {
         SettingRoute(
             onSettingDestination = onSettingDestination,
         )

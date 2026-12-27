@@ -11,6 +11,7 @@ object KoinInitializer {
             modules = listOf(
                 dispatcherModule,
                 platformAppInfoModule,
+                platformNotificationModule,
                 platformPreferencesModule,
                 databaseModule,
                 dataSourceModule,

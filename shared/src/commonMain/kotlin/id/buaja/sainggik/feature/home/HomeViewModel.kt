@@ -443,12 +443,13 @@ class HomeViewModel(
         }
     }
 
-    private fun toggleBalanceVisibility() {
+    private fun toggleBalanceVisibility() = intent {
         isBalanceHidden = !isBalanceHidden
-        updateState {
-            (this as? HomeState.Active)?.copy(
+        configurationRepository.setBalanceHidden(hidden = isBalanceHidden)
+        reduce {
+            (state as? HomeState.Active)?.copy(
                 isBalanceHidden = isBalanceHidden,
-            ) ?: this
+            ) ?: state
         }
     }
 

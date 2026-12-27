@@ -101,6 +101,8 @@
     <string name="title_setting_about">Tentang Sainggik</string>
     <string name="title_setting_reset_confirm">Reset Semua Data?</string>
     <string name="title_setting_reset_success">Data Lokal Direset</string>
+    <string name="title_setting_error">Terjadi Kesalahan</string>
+    <string name="title_setting_reminder_permission">Izin Notifikasi Diperlukan</string>
     <string name="title_category">Kategori</string>
     <string name="title_category_list_expense">Daftar Kategori Pengeluaran</string>
     <string name="title_category_list_income">Daftar Kategori Pemasukan</string>
@@ -373,7 +375,9 @@
     <string name="desc_setting_payday_sheet">Pilih tanggal awal siklus gajianmu. Ringkasan dan budget baru akan mengikuti tanggal ini.</string>
     <string name="desc_setting_backup_info">Fitur pencadangan otomatis ke cloud sedang disiapkan dan akan hadir di pembaruan berikutnya.</string>
     <string name="desc_setting_about_info">Sainggik membantu kamu mencatat pengeluaran harian, mengatur limit budget siklus gajian, dan memantau laporan keuangan.\n\nVersi: v%1$s (%2$d)</string>
-    <string name="desc_setting_reminder_saved">Preferensi pengingat harian disimpan. Penjadwalan notifikasi perangkat akan tersedia di pembaruan berikutnya.</string>
+    <string name="desc_setting_reminder_saved">Pengingat harian aktif setiap pukul 20.00 untuk mencatat transaksimu hari ini.</string>
+    <string name="desc_setting_error">Gagal memproses pengaturan. Silakan coba lagi.</string>
+    <string name="desc_setting_reminder_permission">Aktifkan izin notifikasi pada perangkatmu agar pengingat catat harian dapat tampil setiap pukul 20.00.</string>
     <string name="desc_category_delete_confirm">Kategori %1$s belum memiliki transaksi dan akan dihapus secara permanen dari daftar kategori.</string>
     <string name="desc_category_delete_blocked">Kategori %1$s masih digunakan oleh %2$d transaksi. Hapus atau pindahkan transaksi terkait terlebih dahulu agar riwayat transaksimu tidak hilang.</string>
     <string name="desc_category_empty">Tambahkan kategori baru untuk mengelompokkan catatan keuanganmu dengan rapi.</string>

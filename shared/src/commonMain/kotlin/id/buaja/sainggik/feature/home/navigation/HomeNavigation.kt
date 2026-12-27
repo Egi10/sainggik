@@ -1,5 +1,9 @@
 package id.buaja.sainggik.feature.home.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
@@ -25,6 +29,7 @@ data object HomeRoute
 data object HomeBaseRoute
 
 fun NavGraphBuilder.homeSection(
+    bottomBarPadding: Dp = 0.dp,
     onHomeDestination: OnHomeDestination,
     settingDestination: NavGraphBuilder.() -> Unit,
 ) {
@@ -33,6 +38,7 @@ fun NavGraphBuilder.homeSection(
     ) {
         composable<HomeRoute> {
             HomeRoute(
+                modifier = Modifier.padding(bottom = bottomBarPadding),
                 onHomeDestination = onHomeDestination,
             )
         }

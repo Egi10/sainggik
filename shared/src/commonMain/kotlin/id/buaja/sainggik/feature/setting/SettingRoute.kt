@@ -3,9 +3,14 @@ package id.buaja.sainggik.feature.setting
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import id.buaja.sainggik.core.ui.FeedbackBottomSheet
 import id.buaja.sainggik.core.ui.FeedbackBottomSheetType
+import id.buaja.sainggik.core.ui.rememberNotificationPermissionRequester
+import id.buaja.sainggik.domain.model.configuration.SettingMenuId
 import id.buaja.sainggik.feature.setting.component.SettingPaydayBottomSheet
 import id.buaja.sainggik.feature.setting.component.SettingResetConfirmBottomSheet
 import id.buaja.sainggik.feature.setting.contract.SettingIntent
@@ -21,11 +26,15 @@ import sainggik.shared.generated.resources.Res
 import sainggik.shared.generated.resources.button_understand
 import sainggik.shared.generated.resources.desc_setting_about_info
 import sainggik.shared.generated.resources.desc_setting_backup_info
+import sainggik.shared.generated.resources.desc_setting_error
+import sainggik.shared.generated.resources.desc_setting_reminder_permission
 import sainggik.shared.generated.resources.desc_setting_reminder_saved
 import sainggik.shared.generated.resources.label_setting_reset_success
 import sainggik.shared.generated.resources.title_setting_about
 import sainggik.shared.generated.resources.title_setting_backup
 import sainggik.shared.generated.resources.title_setting_daily_reminder
+import sainggik.shared.generated.resources.title_setting_error
+import sainggik.shared.generated.resources.title_setting_reminder_permission
 import sainggik.shared.generated.resources.title_setting_reset_success
 
 @Composable
@@ -35,6 +44,20 @@ fun SettingRoute(
     viewModel: SettingViewModel = koinViewModel(),
 ) {
     val state by viewModel.collectAsState()
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val requestNotificationPermission = rememberNotificationPermissionRequester { granted ->
+        if (granted) {
+            viewModel.onIntent(
+                SettingIntent.OnToggleMenu(
+                    id = SettingMenuId.DAILY_REMINDER,
+                    checked = true,
+                ),
+            )
+        } else {
+            viewModel.onIntent(SettingIntent.OnReminderPermissionDenied)
+        }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.onIntent(SettingIntent.Init)
@@ -50,14 +73,26 @@ fun SettingRoute(
                 onSettingDestination.invoke(SettingDestination.NavigateToManageCategory)
             }
 
-            is SettingSideEffect.ShowError -> Unit
+            is SettingSideEffect.ShowError -> {
+                errorMessage = sideEffect.message
+            }
         }
     }
 
     SettingScreen(
         modifier = modifier,
         state = state,
-        onIntent = viewModel::onIntent,
+        onIntent = { intent ->
+            if (
+                intent is SettingIntent.OnToggleMenu &&
+                intent.id == SettingMenuId.DAILY_REMINDER &&
+                intent.checked
+            ) {
+                requestNotificationPermission()
+            } else {
+                viewModel.onIntent(intent)
+            }
+        },
     )
 
     when (val sheet = state.activeSheet) {
@@ -121,6 +156,21 @@ fun SettingRoute(
             )
         }
 
+        SettingState.SettingSheet.ReminderPermissionDenied -> {
+            FeedbackBottomSheet(
+                type = FeedbackBottomSheetType.Warning,
+                title = stringResource(Res.string.title_setting_reminder_permission),
+                description = stringResource(Res.string.desc_setting_reminder_permission),
+                primaryButtonText = stringResource(Res.string.button_understand),
+                onPrimaryClick = {
+                    viewModel.onIntent(SettingIntent.OnDismissSheet)
+                },
+                onDismiss = {
+                    viewModel.onIntent(SettingIntent.OnDismissSheet)
+                },
+            )
+        }
+
         SettingState.SettingSheet.BackupInfo -> {
             FeedbackBottomSheet(
                 type = FeedbackBottomSheetType.Info,
@@ -154,5 +204,22 @@ fun SettingRoute(
                 },
             )
         }
+    }
+
+    errorMessage?.let { message ->
+        FeedbackBottomSheet(
+            type = FeedbackBottomSheetType.Error,
+            title = stringResource(Res.string.title_setting_error),
+            description = message.ifBlank {
+                stringResource(Res.string.desc_setting_error)
+            },
+            primaryButtonText = stringResource(Res.string.button_understand),
+            onPrimaryClick = {
+                errorMessage = null
+            },
+            onDismiss = {
+                errorMessage = null
+            },
+        )
     }
 }

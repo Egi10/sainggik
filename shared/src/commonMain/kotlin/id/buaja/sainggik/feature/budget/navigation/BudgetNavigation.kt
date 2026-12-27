@@ -1,5 +1,9 @@
 package id.buaja.sainggik.feature.budget.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
@@ -23,10 +27,12 @@ data class BudgetManageRoute(
 data object BudgetHistoryRoute
 
 fun NavGraphBuilder.budgetScreen(
+    bottomBarPadding: Dp = 0.dp,
     onBudgetDestination: OnBudgetDestination,
 ) {
     composable<BudgetRoute> {
         BudgetRoute(
+            modifier = Modifier.padding(bottom = bottomBarPadding),
             onBudgetDestination = onBudgetDestination,
         )
     }
