@@ -24,7 +24,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class CategoryManageViewModel(
+class CategoryViewModel(
     private val getCategoriesOverviewUseCase: GetCategoriesOverviewUseCase,
     private val setCategoriesUseCase: SetCategoriesUseCase,
     private val updateCategoriesUseCase: UpdateCategoriesUseCase,

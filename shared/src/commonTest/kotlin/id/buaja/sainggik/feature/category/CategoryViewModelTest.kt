@@ -35,7 +35,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class CategoryManageViewModelTest {
+class CategoryViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val categoriesRepository = mock<CategoriesRepository>()
 
@@ -66,8 +66,8 @@ class CategoryManageViewModelTest {
         ),
     )
 
-    private fun createViewModel(): CategoryManageViewModel {
-        return CategoryManageViewModel(
+    private fun createViewModel(): CategoryViewModel {
+        return CategoryViewModel(
             getCategoriesOverviewUseCase = GetCategoriesOverviewUseCase(categoriesRepository),
             setCategoriesUseCase = SetCategoriesUseCase(categoriesRepository),
             updateCategoriesUseCase = UpdateCategoriesUseCase(categoriesRepository),

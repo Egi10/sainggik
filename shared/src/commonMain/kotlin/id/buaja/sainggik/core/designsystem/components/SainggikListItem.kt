@@ -24,9 +24,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
+import id.buaja.sainggik.core.designsystem.icon.collection.LocalCafe
 import id.buaja.sainggik.core.designsystem.icon.collection.Next
 import id.buaja.sainggik.core.designsystem.icon.collection.Saving
-import id.buaja.sainggik.core.designsystem.icon.collection.Transactions
 import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.designsystem.utils.rippleClickable
 
@@ -251,7 +251,7 @@ private fun SainggikListItemPreview() {
             SainggikListItem(
                 headline = "Kopi & Sarapan",
                 supportingText = "Hari ini • Kantong Harian",
-                leadingIcon = SainggikIcon.Transactions,
+                leadingIcon = SainggikIcon.LocalCafe,
                 trailingText = "-Rp 45.000",
                 isTrailingMono = true,
                 style = SainggikListItemStyle.Card,

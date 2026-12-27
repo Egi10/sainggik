@@ -34,7 +34,7 @@ import sainggik.shared.generated.resources.title_category_save_error
 internal fun CategoryRoute(
     onCategoryDestination: OnCategoryDestination,
     modifier: Modifier = Modifier,
-    viewModel: CategoryManageViewModel = koinViewModel(),
+    viewModel: CategoryViewModel = koinViewModel(),
 ) {
     val state by viewModel.collectAsState()
     var showFormSheet by remember { mutableStateOf(false) }

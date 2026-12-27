@@ -34,26 +34,15 @@ import id.buaja.sainggik.feature.home.navigation.homeSection
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingDestination
 import id.buaja.sainggik.feature.onboarding.navigation.OnboardingRoute
 import id.buaja.sainggik.feature.onboarding.navigation.onboardingScreen
-import id.buaja.sainggik.feature.planning.budget.manage.navigation.ManageBudgetDestination
-import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToManageBudget
-import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
-import id.buaja.sainggik.feature.planning.main.navigation.planningSection
 import id.buaja.sainggik.feature.report.navigation.ReportDestination
 import id.buaja.sainggik.feature.report.navigation.ReportRoute
 import id.buaja.sainggik.feature.report.navigation.reportScreen
-import id.buaja.sainggik.feature.saving.navigation.SavingDestination
-import id.buaja.sainggik.feature.saving.navigation.navigateToSavingHistory
-import id.buaja.sainggik.feature.saving.navigation.savingSection
 import id.buaja.sainggik.feature.setting.navigation.SettingDestination
 import id.buaja.sainggik.feature.setting.navigation.navigateToSetting
 import id.buaja.sainggik.feature.setting.navigation.settingScreen
 import id.buaja.sainggik.feature.splash.navigation.SplashDestination
 import id.buaja.sainggik.feature.splash.navigation.SplashRoute
 import id.buaja.sainggik.feature.splash.navigation.splashScreen
-import id.buaja.sainggik.feature.transactions.main.navigation.TransactionsDestination
-import id.buaja.sainggik.feature.transactions.main.navigation.transactionsSection
-import id.buaja.sainggik.feature.transactions.manage.navigation.ManageTransactionsDestination
-import id.buaja.sainggik.feature.transactions.manage.navigation.navigateToManageTransaction
 
 @Composable
 fun RootNavHost(
@@ -293,58 +282,6 @@ fun RootNavHost(
                     }
                 }
             },
-        )
-
-        transactionsSection(
-            onTransactionsDestination = {
-                when (it) {
-                    TransactionsDestination.NavigateToAddTransaction -> {
-                        navHostController.navigateToManageTransaction()
-                    }
-
-                    is TransactionsDestination.NavigateToEditTransaction -> {
-                        navHostController.navigateToManageTransaction(
-                            transactionId = it.transactionId
-                        )
-                    }
-                }
-            },
-            onManageTransactionsDestination = {
-                when (it) {
-                    ManageTransactionsDestination.NavigationBack -> {
-                        navHostController.popBackStack()
-                    }
-                }
-            }
-        )
-
-        savingSection(
-            onSavingDestination = {
-                when (it) {
-                    is SavingDestination.NavigateToDetail -> {
-                        navHostController.navigateToSavingHistory()
-                    }
-                }
-            }
-        )
-
-        planningSection(
-            onPlanningDestination = {
-                when (it) {
-                    is PlanningDestination.NavigationToManageBudget -> {
-                        navHostController.navigateToManageBudget(
-                            budgetId = it.budgetId
-                        )
-                    }
-                }
-            },
-            onManageBudgetDestination = {
-                when (it) {
-                    ManageBudgetDestination.NavigationBack -> {
-                        navHostController.popBackStack()
-                    }
-                }
-            }
         )
     }
 }
