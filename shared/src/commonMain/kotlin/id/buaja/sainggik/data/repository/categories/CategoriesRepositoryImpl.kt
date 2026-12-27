@@ -6,9 +6,11 @@ import id.buaja.sainggik.data.repository.categories.mapper.asCategoriesDomainMod
 import id.buaja.sainggik.data.repository.categories.mapper.asCategoriesGroupDomainModel
 import id.buaja.sainggik.data.repository.categories.mapper.asCategoriesTypeEntity
 import id.buaja.sainggik.data.repository.categories.mapper.asCategoriesUpdate
+import id.buaja.sainggik.data.repository.categories.mapper.asCategoryOverviewsDomainModel
 import id.buaja.sainggik.data.source.categories.CategoriesLocalDataSource
 import id.buaja.sainggik.domain.model.category.Category
 import id.buaja.sainggik.domain.model.category.CategoryGroup
+import id.buaja.sainggik.domain.model.category.CategoryOverview
 import id.buaja.sainggik.domain.model.category.CategoryParam
 import id.buaja.sainggik.domain.model.category.CategoryUpdateParam
 import id.buaja.sainggik.domain.model.category.TypeCategory
@@ -26,10 +28,17 @@ class CategoriesRepositoryImpl(
     }
 
     override fun getAllCategory(): Flow<List<Category>> {
-       return categoriesLocalDataSource.getAllCategories()
-           .map {
-               it.asCategoriesDomainModel()
-           }
+        return categoriesLocalDataSource.getAllCategories()
+            .map {
+                it.asCategoriesDomainModel()
+            }
+    }
+
+    override fun getCategoriesOverview(): Flow<List<CategoryOverview>> {
+        return categoriesLocalDataSource.getAllCategoriesWithTransactionCount()
+            .map {
+                it.asCategoryOverviewsDomainModel()
+            }
     }
 
     override suspend fun getCategoriesByType(type: TypeCategory): List<Category> {

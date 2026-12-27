@@ -25,6 +25,9 @@ import id.buaja.sainggik.feature.budget.navigation.budgetManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetHistory
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetManage
+import id.buaja.sainggik.feature.category.navigation.CategoryDestination
+import id.buaja.sainggik.feature.category.navigation.categoryScreen
+import id.buaja.sainggik.feature.category.navigation.navigateToCategory
 import id.buaja.sainggik.feature.home.navigation.HomeBaseRoute
 import id.buaja.sainggik.feature.home.navigation.HomeDestination
 import id.buaja.sainggik.feature.home.navigation.homeSection
@@ -34,7 +37,6 @@ import id.buaja.sainggik.feature.onboarding.navigation.onboardingScreen
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.ManageBudgetDestination
 import id.buaja.sainggik.feature.planning.budget.manage.navigation.navigateToManageBudget
 import id.buaja.sainggik.feature.planning.main.navigation.PlanningDestination
-import id.buaja.sainggik.feature.planning.main.navigation.PlanningRoute
 import id.buaja.sainggik.feature.planning.main.navigation.planningSection
 import id.buaja.sainggik.feature.report.navigation.ReportDestination
 import id.buaja.sainggik.feature.report.navigation.ReportRoute
@@ -164,7 +166,7 @@ fun RootNavHost(
                             }
 
                             SettingDestination.NavigateToManageCategory -> {
-                                navHostController.navigate(PlanningRoute)
+                                navHostController.navigateToCategory()
                             }
                         }
                     },
@@ -212,7 +214,7 @@ fun RootNavHost(
                     }
 
                     ActivityManageDestination.NavigateToAddCategory -> {
-                        navHostController.navigate(PlanningRoute)
+                        navHostController.navigateToCategory()
                     }
                 }
             },
@@ -236,7 +238,7 @@ fun RootNavHost(
                     }
 
                     BudgetDestination.NavigateToManageCategory -> {
-                        navHostController.navigate(PlanningRoute)
+                        navHostController.navigateToCategory()
                     }
                 }
             },
@@ -251,7 +253,17 @@ fun RootNavHost(
 
                     BudgetManageDestination.NavigateToAddCategory -> {
                         navHostController.popBackStack()
-                        navHostController.navigate(PlanningRoute)
+                        navHostController.navigateToCategory()
+                    }
+                }
+            },
+        )
+
+        categoryScreen(
+            onCategoryDestination = { destination ->
+                when (destination) {
+                    CategoryDestination.NavigateBack -> {
+                        navHostController.popBackStack()
                     }
                 }
             },

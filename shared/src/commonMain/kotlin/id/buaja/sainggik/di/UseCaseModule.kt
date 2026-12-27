@@ -16,6 +16,7 @@ import id.buaja.sainggik.domain.usecase.budgets.UpdateBudgetUseCase
 import id.buaja.sainggik.domain.usecase.categories.DeleteCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.GetCategoriesByTypeUseCase
 import id.buaja.sainggik.domain.usecase.categories.GetCategoriesGroupUseCase
+import id.buaja.sainggik.domain.usecase.categories.GetCategoriesOverviewUseCase
 import id.buaja.sainggik.domain.usecase.categories.GetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.SetCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.UpdateCategoriesUseCase
@@ -55,6 +56,7 @@ val useCaseModule = module {
     factoryOf(::CopyBudgetsToCycleUseCase)
 
     factoryOf(::GetCategoriesUseCase)
+    factoryOf(::GetCategoriesOverviewUseCase)
     factoryOf(::GetCategoriesByTypeUseCase)
     factoryOf(::GetCategoriesGroupUseCase)
     factoryOf(::SetCategoriesUseCase)

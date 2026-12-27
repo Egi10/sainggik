@@ -28,3 +28,16 @@ SELECT id, name, type, icon_resource_name, created_at FROM categories;
 selectCategoriesByType:
 SELECT id, name, type, icon_resource_name, created_at FROM categories
 WHERE type = ?;
+
+selectAllCategoriesWithTransactionCount:
+SELECT
+    categories.id,
+    categories.name,
+    categories.type,
+    categories.icon_resource_name,
+    categories.created_at,
+    COUNT(transactions.id) AS transaction_count
+FROM categories
+LEFT JOIN transactions ON transactions.category_id = categories.id
+GROUP BY categories.id
+ORDER BY categories.id ASC;

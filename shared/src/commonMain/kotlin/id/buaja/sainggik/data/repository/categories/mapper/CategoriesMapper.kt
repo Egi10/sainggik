@@ -4,12 +4,16 @@ import id.buaja.sainggik.core.database.entity.CategoriesTypeEntity
 import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.data.Categories
 import id.buaja.sainggik.data.SelectAllCategories
+import id.buaja.sainggik.data.SelectAllCategoriesWithTransactionCount
 import id.buaja.sainggik.data.SelectCategoriesByType
 import id.buaja.sainggik.domain.model.category.Category
 import id.buaja.sainggik.domain.model.category.CategoryGroup
+import id.buaja.sainggik.domain.model.category.CategoryOverview
 import id.buaja.sainggik.domain.model.category.CategoryParam
 import id.buaja.sainggik.domain.model.category.CategoryUpdateParam
 import id.buaja.sainggik.domain.model.category.TypeCategory
+
+private val DEFAULT_CATEGORY_IDS = 1L..8L
 
 internal fun CategoryParam.asCategories(): Categories {
     return Categories(
@@ -19,7 +23,7 @@ internal fun CategoryParam.asCategories(): Categories {
             TypeCategory.INCOME -> CategoriesTypeEntity.INCOME
             TypeCategory.EXPENSE -> CategoriesTypeEntity.EXPENSE
         },
-        icon_resource_name = null,
+        icon_resource_name = this.iconResourceName,
         created_at = DateTimeHelper.getCurrentDateTime(),
         updated_at = DateTimeHelper.getCurrentDateTime()
     )
@@ -33,7 +37,7 @@ internal fun CategoryUpdateParam.asCategoriesUpdate(): Categories {
             TypeCategory.INCOME -> CategoriesTypeEntity.INCOME
             TypeCategory.EXPENSE -> CategoriesTypeEntity.EXPENSE
         },
-        icon_resource_name = null,
+        icon_resource_name = this.iconResourceName,
         created_at = DateTimeHelper.getCurrentDateTime(),
         updated_at = DateTimeHelper.getCurrentDateTime()
     )
@@ -77,6 +81,19 @@ internal fun List<SelectCategoriesByType>.asCategoriesByTypeDomainModel(): List<
             name = it.name,
             type = it.type.asCategoryTypeDomainModel(),
             iconResourceName = it.icon_resource_name,
+        )
+    }
+}
+
+internal fun List<SelectAllCategoriesWithTransactionCount>.asCategoryOverviewsDomainModel(): List<CategoryOverview> {
+    return this.map {
+        CategoryOverview(
+            id = it.id,
+            name = it.name,
+            type = it.type.asCategoryTypeDomainModel(),
+            iconResourceName = it.icon_resource_name,
+            transactionCount = it.transaction_count,
+            isDefault = it.id in DEFAULT_CATEGORY_IDS,
         )
     }
 }

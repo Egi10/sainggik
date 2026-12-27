@@ -101,6 +101,17 @@
     <string name="title_setting_about">Tentang Sainggik</string>
     <string name="title_setting_reset_confirm">Reset Semua Data?</string>
     <string name="title_setting_reset_success">Data Lokal Direset</string>
+    <string name="title_category">Kategori</string>
+    <string name="title_category_list_expense">Daftar Kategori Pengeluaran</string>
+    <string name="title_category_list_income">Daftar Kategori Pemasukan</string>
+    <string name="title_category_add">Tambah Kategori Baru</string>
+    <string name="title_category_edit">Edit Kategori</string>
+    <string name="title_category_delete_confirm">Hapus Kategori?</string>
+    <string name="title_category_delete_blocked">Kategori Masih Digunakan</string>
+    <string name="title_category_empty">Belum Ada Kategori</string>
+    <string name="title_category_save_success">Kategori Disimpan</string>
+    <string name="title_category_save_error">Gagal Menyimpan Kategori</string>
+    <string name="title_category_delete_error">Gagal Menghapus Kategori</string>
 
     <string name="label_category">Kategori</string>
     <string name="label_budget_amount">Jumlah Anggaran</string>
@@ -270,6 +281,16 @@
     <string name="label_setting_backup_coming_soon">Segera</string>
     <string name="label_setting_version">Versi %1$s</string>
     <string name="label_setting_reset_success">Semua catatan transaksi dan limit budget berhasil dihapus.</string>
+    <string name="label_category_name">Nama Kategori</string>
+    <string name="label_category_pick_icon">Pilih Ikon</string>
+    <string name="label_category_count">%1$d Kategori</string>
+    <string name="label_category_default">Bawaan</string>
+    <string name="label_category_custom">Kustom</string>
+    <string name="label_category_transaction_count">%1$s · %2$d transaksi</string>
+    <string name="label_category_no_transaction">%1$s · Belum ada transaksi</string>
+    <string name="label_category_add_action">Kategori</string>
+    <string name="label_category_edit_action">Edit %1$s</string>
+    <string name="label_category_delete_action">Hapus %1$s</string>
 
     <string name="placeholder_select_category">Pilih Kategori</string>
     <string name="placeholder_budget_amount">Masukkan Jumlah Anggaran</string>
@@ -279,6 +300,7 @@
     <string name="placeholder_search_activity">Cari catatan atau kategori…</string>
     <string name="placeholder_transaction_note">Makan siang nasi padang</string>
     <string name="placeholder_income_note">Gaji bulan Desember</string>
+    <string name="placeholder_category_name">Contoh: Kopi &amp; Jajan</string>
 
     <string name="desc_total_income">Total pemasukan %1$s</string>
     <string name="desc_total_expense">Total pengeluaran %1$s</string>
@@ -352,6 +374,13 @@
     <string name="desc_setting_backup_info">Fitur pencadangan otomatis ke cloud sedang disiapkan dan akan hadir di pembaruan berikutnya.</string>
     <string name="desc_setting_about_info">Sainggik membantu kamu mencatat pengeluaran harian, mengatur limit budget siklus gajian, dan memantau laporan keuangan.\n\nVersi: v%1$s (%2$d)</string>
     <string name="desc_setting_reminder_saved">Preferensi pengingat harian disimpan. Penjadwalan notifikasi perangkat akan tersedia di pembaruan berikutnya.</string>
+    <string name="desc_category_delete_confirm">Kategori %1$s belum memiliki transaksi dan akan dihapus secara permanen dari daftar kategori.</string>
+    <string name="desc_category_delete_blocked">Kategori %1$s masih digunakan oleh %2$d transaksi. Hapus atau pindahkan transaksi terkait terlebih dahulu agar riwayat transaksimu tidak hilang.</string>
+    <string name="desc_category_empty">Tambahkan kategori baru untuk mengelompokkan catatan keuanganmu dengan rapi.</string>
+    <string name="desc_category_save_success">Kategori %1$s berhasil disimpan.</string>
+    <string name="desc_category_update_success">Perubahan kategori %1$s berhasil disimpan.</string>
+    <string name="desc_category_save_error">Terjadi kendala saat menyimpan kategori. Silakan coba lagi.</string>
+    <string name="desc_category_delete_error">Terjadi kendala saat menghapus kategori. Silakan coba lagi.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -390,8 +419,11 @@
     <string name="button_setting_reset_local">Reset Data Lokal</string>
     <string name="button_setting_confirm_reset">Ya, Reset</string>
     <string name="button_setting_save_payday">Simpan Siklus</string>
+    <string name="button_category_save">Simpan Kategori</string>
+    <string name="button_category_save_changes">Simpan Perubahan</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
+    <string name="error_category_name_empty">Nama kategori tidak boleh kosong.</string>
     <string name="error_save_budget">Gagal menyimpan anggaran.</string>
     <string name="error_load_transactions">Gagal memuat transaksi</string>
     <string name="error_fetch_transactions_desc">Terjadi kesalahan saat mengambil data transaksi.</string>

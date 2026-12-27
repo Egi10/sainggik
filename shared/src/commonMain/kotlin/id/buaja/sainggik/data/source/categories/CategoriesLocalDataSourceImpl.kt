@@ -7,6 +7,7 @@ import id.buaja.sainggik.core.utils.DispatcherProvider
 import id.buaja.sainggik.data.Categories
 import id.buaja.sainggik.data.CategoriesQueries
 import id.buaja.sainggik.data.SelectAllCategories
+import id.buaja.sainggik.data.SelectAllCategoriesWithTransactionCount
 import id.buaja.sainggik.data.SelectCategoriesByType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -28,6 +29,12 @@ class CategoriesLocalDataSourceImpl(
 
     override fun getAllCategories(): Flow<List<SelectAllCategories>> {
         return categoriesQueries.selectAllCategories()
+            .asFlow()
+            .mapToList(dispatcherProvider.io)
+    }
+
+    override fun getAllCategoriesWithTransactionCount(): Flow<List<SelectAllCategoriesWithTransactionCount>> {
+        return categoriesQueries.selectAllCategoriesWithTransactionCount()
             .asFlow()
             .mapToList(dispatcherProvider.io)
     }
