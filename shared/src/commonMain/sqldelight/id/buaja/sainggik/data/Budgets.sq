@@ -40,6 +40,18 @@ FROM budgets
 WHERE start_date <= :endDate
     AND end_date >= :startDate;
 
+selectOverlappingBudgetsByPeriod:
+SELECT
+    budgets.id AS budget_id,
+    budgets.category_id,
+    categories.name AS category_name,
+    budgets.amount_limit
+FROM budgets
+INNER JOIN categories ON budgets.category_id = categories.id
+WHERE budgets.start_date <= :endDate
+    AND budgets.end_date >= :startDate
+ORDER BY budgets.amount_limit DESC, categories.name ASC;
+
 updateBudget:
 UPDATE budgets
 SET category_id = COALESCE(NULLIF(:categoryId, 0), category_id),

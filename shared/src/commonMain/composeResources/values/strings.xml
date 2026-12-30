@@ -248,6 +248,19 @@
     <string name="label_home_today_lower">Hari ini hemat</string>
     <string name="label_home_today_same">Hari ini stabil</string>
     <string name="label_home_day_yesterday">Kmrn</string>
+    <string name="label_budget_cycle_duration_days">%1$d hari</string>
+    <string name="label_budget_income_capacity">Kapasitas Dana Pemasukan</string>
+    <string name="label_budget_income_range">Rentang %1$s – %2$s</string>
+    <string name="label_budget_income_in_range">Pemasukan di rentang ini</string>
+    <string name="label_budget_income_remaining_available">Sisa dana tersedia</string>
+    <string name="label_budget_income_remaining_for_budget">Sisa dana tersedia untuk budget</string>
+    <string name="label_budget_income_no_other_allocations">Belum ada budget kategori lain</string>
+    <string name="label_budget_income_status_available">Tersedia</string>
+    <string name="label_budget_income_status_exceeds">Melebihi Sisa</string>
+    <string name="label_budget_income_status_exhausted">Dana Habis</string>
+    <string name="label_budget_income_status_empty">Belum Ada Dana</string>
+    <string name="label_budget_max_limit">Maks. %1$s</string>
+    <string name="label_budget_income_loading">Memuat kapasitas pemasukan siklus…</string>
     <string name="label_home_day_today">Ini</string>
     <string name="label_home_yesterday_to_today">Kemarin %1$s → Hari ini %2$s</string>
     <string name="label_home_budget_alert">Budget %1$s sudah terpakai %2$d%</string>
@@ -385,6 +398,18 @@
     <string name="desc_category_update_success">Perubahan kategori %1$s berhasil disimpan.</string>
     <string name="desc_category_save_error">Terjadi kendala saat menyimpan kategori. Silakan coba lagi.</string>
     <string name="desc_category_delete_error">Terjadi kendala saat menghapus kategori. Silakan coba lagi.</string>
+    <string name="desc_budget_income_shortfall">Kekurangan dana: %1$s (input %2$s vs sisa %3$s).</string>
+    <string name="desc_budget_income_fully_allocated">100% pemasukan pada periode ini sudah dialokasikan.</string>
+    <string name="desc_budget_income_after_input">Setelah budget ini (%1$d% teralokasi), sisa dana %2$s.</string>
+    <string name="desc_budget_income_current_allocated">%1$d% pemasukan sudah dialokasikan ke kategori lain.</string>
+    <string name="desc_budget_income_none_caption">Belum ada pemasukan tercatat pada rentang %1$s.</string>
+    <string name="desc_budget_income_exceeds_title">Limit %1$s melebihi sisa dana %2$s</string>
+    <string name="desc_budget_income_exceeds_body">Sesuaikan limit ke %1$s atau catat pemasukan tambahan di rentang %2$s.</string>
+    <string name="desc_budget_income_exhausted_title_add">Tidak dapat menambah budget baru</string>
+    <string name="desc_budget_income_exhausted_title_edit">Sisa dana pemasukan sudah habis</string>
+    <string name="desc_budget_income_exhausted_body">Sisa pemasukan Rp 0. Catat pemasukan baru di rentang %1$s atau kurangi budget kategori lain.</string>
+    <string name="desc_budget_income_no_income_title">Belum ada pemasukan pada periode ini</string>
+    <string name="desc_budget_income_no_income_body">Catat pemasukan di rentang %1$s terlebih dahulu agar batas budget dapat ditentukan.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -425,6 +450,9 @@
     <string name="button_setting_save_payday">Simpan Siklus</string>
     <string name="button_category_save">Simpan Kategori</string>
     <string name="button_category_save_changes">Simpan Perubahan</string>
+    <string name="button_use_remaining_amount">Pakai %1$s</string>
+    <string name="button_record_income">Catat Pemasukan</string>
+    <string name="button_adjust_other_budgets">Atur Ulang Budget</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_category_name_empty">Nama kategori tidak boleh kosong.</string>
@@ -432,6 +460,9 @@
     <string name="error_load_transactions">Gagal memuat transaksi</string>
     <string name="error_fetch_transactions_desc">Terjadi kesalahan saat mengambil data transaksi.</string>
     <string name="error_load_budgets">Gagal memuat anggaran.</string>
+    <string name="error_budget_exceeds_remaining">Limit melebihi sisa dana %1$s.</string>
+    <string name="error_budget_income_exhausted">Tidak dapat menyimpan karena sisa pemasukan %1$s.</string>
+    <string name="error_budget_no_income">Belum ada pemasukan di siklus anggaran yang dipilih.</string>
 
     <string name="filter_this_week">Minggu Ini</string>
     <string name="filter_this_month">Bulan Ini</string>

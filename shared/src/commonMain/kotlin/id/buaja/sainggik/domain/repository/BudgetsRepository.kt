@@ -2,6 +2,7 @@ package id.buaja.sainggik.domain.repository
 
 import id.buaja.sainggik.domain.model.budgets.ArchivedBudgetCycle
 import id.buaja.sainggik.domain.model.budgets.Budget
+import id.buaja.sainggik.domain.model.budgets.BudgetCycleAllocation
 import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetPeriodRange
@@ -27,6 +28,10 @@ interface BudgetsRepository {
         startDate: String,
         endDate: String,
     ): Set<Long>
+    fun getOverlappingBudgetsByPeriod(
+        startDate: String,
+        endDate: String,
+    ): Flow<List<BudgetCycleAllocation>>
     suspend fun deleteBudget(id: Long)
     suspend fun deleteAllBudgets()
     suspend fun editBudget(param: BudgetUpdateParam)

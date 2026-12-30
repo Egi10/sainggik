@@ -12,6 +12,7 @@ import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
 import id.buaja.sainggik.data.SelectBudgetSummaryByPeriod
 import id.buaja.sainggik.data.SelectLatestActiveBudgetPeriod
+import id.buaja.sainggik.data.SelectOverlappingBudgetsByPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
@@ -89,6 +90,16 @@ class BudgetsLocalDataSourceImpl(
             startDate = startDate,
             endDate = endDate,
         ).executeAsList()
+    }
+
+    override fun getOverlappingBudgetsByPeriod(
+        startDate: String,
+        endDate: String,
+    ): Flow<List<SelectOverlappingBudgetsByPeriod>> {
+        return budgetsQueries.selectOverlappingBudgetsByPeriod(
+            startDate = startDate,
+            endDate = endDate,
+        ).asFlow().mapToList(context = dispatcherProvider.io)
     }
 
     override suspend fun deleteBudget(id: Long): Long = withContext(dispatcherProvider.io) {

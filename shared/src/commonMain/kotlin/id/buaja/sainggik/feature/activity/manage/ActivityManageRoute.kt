@@ -13,6 +13,7 @@ import id.buaja.sainggik.core.designsystem.icon.collection.Delete
 import id.buaja.sainggik.core.ui.DatePickerBottomSheet
 import id.buaja.sainggik.core.ui.FeedbackBottomSheet
 import id.buaja.sainggik.core.ui.FeedbackBottomSheetType
+import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.feature.activity.manage.contract.ActivityManageIntent
 import id.buaja.sainggik.feature.activity.manage.contract.ActivityManageSideEffect
 import id.buaja.sainggik.feature.activity.manage.contract.ActivityManageSideEffect.ShowErrorBottomSheet.ErrorType
@@ -46,6 +47,8 @@ internal fun ActivityManageRoute(
     transactionId: Long?,
     onActivityManageDestination: OnActivityManageDestination,
     modifier: Modifier = Modifier,
+    initialType: TypeCategory? = null,
+    initialDateRaw: String? = null,
     viewModel: ActivityManageViewModel = koinViewModel(),
 ) {
     val state by viewModel.collectAsState()
@@ -55,9 +58,13 @@ internal fun ActivityManageRoute(
     }
     var errorSheetType by remember { mutableStateOf<ErrorType?>(null) }
 
-    LaunchedEffect(transactionId) {
+    LaunchedEffect(transactionId, initialType, initialDateRaw) {
         viewModel.onIntent(
-            intent = ActivityManageIntent.Init(transactionId = transactionId),
+            intent = ActivityManageIntent.Init(
+                transactionId = transactionId,
+                initialType = initialType,
+                initialDateRaw = initialDateRaw,
+            ),
         )
     }
 

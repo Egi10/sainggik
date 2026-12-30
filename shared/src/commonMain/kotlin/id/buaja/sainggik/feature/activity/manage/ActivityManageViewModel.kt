@@ -41,6 +41,8 @@ class ActivityManageViewModel(
                 initialize(
                     transactionId = intent.transactionId,
                     referenceDate = intent.referenceDate,
+                    initialType = intent.initialType,
+                    initialDateRaw = intent.initialDateRaw,
                 )
             }
 
@@ -119,19 +121,27 @@ class ActivityManageViewModel(
     private fun initialize(
         transactionId: Long?,
         referenceDate: LocalDate,
+        initialType: TypeCategory?,
+        initialDateRaw: String?,
     ) = intent {
-        val defaultDateRaw = DateTimeHelper.formatDate(
-            date = referenceDate,
-            outputFormat = DateTimeHelper.Formats.DATE,
-        )
-        val defaultDateLabel = DateTimeHelper.formatDate(
-            date = referenceDate,
-            outputFormat = DateTimeHelper.Formats.DATE_SHORT,
-        )
+        val defaultDateRaw = if (!initialDateRaw.isNullOrBlank()) {
+            initialDateRaw
+        } else {
+            DateTimeHelper.formatDate(
+                date = referenceDate,
+                outputFormat = DateTimeHelper.Formats.DATE,
+            )
+        }
+        val defaultDateLabel = formatDisplayDate(rawDate = defaultDateRaw)
 
         reduce {
             state.copy(
                 transactionId = transactionId,
+                selectedType = if (transactionId == null && initialType != null) {
+                    initialType
+                } else {
+                    state.selectedType
+                },
                 dateRaw = state.dateRaw.ifBlank { defaultDateRaw },
                 dateLabel = state.dateLabel.ifBlank { defaultDateLabel },
             )

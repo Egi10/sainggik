@@ -270,4 +270,24 @@ class ActivityManageViewModelTest {
             cancelAndIgnoreRemainingEvents()
         }
     }
+
+    @Test
+    fun `init with initialType income and initialDateRaw preselects income category and date`() = runTest {
+        every { categoriesRepository.getAllCategory() } returns flowOf(sampleCategories)
+
+        val viewModel = createViewModel()
+        viewModel.onIntent(
+            ActivityManageIntent.Init(
+                referenceDate = fixedToday,
+                initialType = TypeCategory.INCOME,
+                initialDateRaw = "2027-01-25",
+            ),
+        )
+
+        val state = viewModel.container.stateFlow.first { it.categories.isNotEmpty() }
+        assertEquals(TypeCategory.INCOME, state.selectedType)
+        assertEquals(6L, state.selectedCategoryId)
+        assertEquals("2027-01-25", state.dateRaw)
+        assertEquals("25 Jan 2027", state.dateLabel)
+    }
 }

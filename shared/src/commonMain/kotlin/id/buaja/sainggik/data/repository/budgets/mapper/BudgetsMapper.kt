@@ -9,9 +9,11 @@ import id.buaja.sainggik.data.SelectArchivedBudgetCycles
 import id.buaja.sainggik.data.SelectBudgetSummary
 import id.buaja.sainggik.data.SelectBudgetSummaryByPeriod
 import id.buaja.sainggik.data.SelectLatestActiveBudgetPeriod
+import id.buaja.sainggik.data.SelectOverlappingBudgetsByPeriod
 import id.buaja.sainggik.domain.model.budgets.ArchivedBudgetCycle
 import id.buaja.sainggik.domain.model.budgets.Budget
 import id.buaja.sainggik.domain.model.budgets.BudgetCategory
+import id.buaja.sainggik.domain.model.budgets.BudgetCycleAllocation
 import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetPeriodRange
@@ -167,6 +169,17 @@ internal fun BudgetUpdateParam.asUpdateBudgets(): Budgets {
         category_id = this.categoryId,
         warning_threshold = this.warningThreshold.toLong(),
     )
+}
+
+internal fun List<SelectOverlappingBudgetsByPeriod>.asBudgetCycleAllocationsDomainModel(): List<BudgetCycleAllocation> {
+    return this.map {
+        BudgetCycleAllocation(
+            budgetId = it.budget_id,
+            categoryId = it.category_id,
+            categoryName = it.category_name,
+            amountLimit = it.amount_limit,
+        )
+    }
 }
 
 internal fun List<GetBudgetsExceedingThreshold>.asBudgetExceedingDomainModel(): List<BudgetExceeding> {

@@ -5,6 +5,9 @@ import id.buaja.sainggik.core.ui.DateRangeField
 sealed interface BudgetManageSideEffect {
     data object NavigateBack : BudgetManageSideEffect
     data object NavigateToAddCategory : BudgetManageSideEffect
+    data class NavigateToRecordIncome(
+        val initialDateRaw: String,
+    ) : BudgetManageSideEffect
     data class ShowDateRangeBottomSheet(
         val initialField: DateRangeField,
     ) : BudgetManageSideEffect

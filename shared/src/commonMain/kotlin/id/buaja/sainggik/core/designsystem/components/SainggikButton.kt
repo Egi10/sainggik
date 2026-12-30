@@ -46,7 +46,14 @@ enum class SainggikButtonSize(
     val height: Dp,
     val contentPadding: PaddingValues,
     val iconSize: Dp,
+    val iconSpacing: Dp = 8.dp,
 ) {
+    ExtraSmall(
+        height = SainggikButtonDefaults.ExtraSmallHeight,
+        contentPadding = SainggikButtonDefaults.ExtraSmallContentPadding,
+        iconSize = 12.dp,
+        iconSpacing = 4.dp,
+    ),
     Small(
         height = SainggikButtonDefaults.SmallHeight,
         contentPadding = SainggikButtonDefaults.SmallContentPadding,
@@ -65,11 +72,16 @@ enum class SainggikButtonSize(
 }
 
 object SainggikButtonDefaults {
+    val ExtraSmallHeight = 22.dp
     val SmallHeight = 36.dp
     val MediumHeight = 44.dp
     val LargeHeight = 46.dp
     val IconButtonSize = 40.dp
 
+    val ExtraSmallContentPadding = PaddingValues(
+        horizontal = 10.dp,
+        vertical = 4.dp,
+    )
     val SmallContentPadding = PaddingValues(
         horizontal = 16.dp,
         vertical = 6.dp,
@@ -348,7 +360,7 @@ private fun BaseSainggikButton(
                 paddingValues = contentPadding,
             ),
         horizontalArrangement = Arrangement.spacedBy(
-            space = SainggikTheme.spacing.gutterSm,
+            space = size.iconSpacing,
             alignment = Alignment.CenterHorizontally,
         ),
         verticalAlignment = Alignment.CenterVertically,
@@ -365,7 +377,11 @@ private fun BaseSainggikButton(
 
         Text(
             text = text,
-            style = SainggikTheme.typography.labelLarge,
+            style = if (size == SainggikButtonSize.ExtraSmall) {
+                SainggikTheme.typography.labelSmall
+            } else {
+                SainggikTheme.typography.labelLarge
+            },
             color = contentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -399,6 +415,13 @@ private fun SainggikButtonPreview() {
                 space = SainggikTheme.spacing.gutterMd,
             ),
         ) {
+            SainggikButton(
+                text = "Extra Small (22dp)",
+                size = SainggikButtonSize.ExtraSmall,
+                leadingIcon = SainggikIcon.Add,
+                onClick = {},
+            )
+
             SainggikButton(
                 text = "Small (36dp)",
                 size = SainggikButtonSize.Small,

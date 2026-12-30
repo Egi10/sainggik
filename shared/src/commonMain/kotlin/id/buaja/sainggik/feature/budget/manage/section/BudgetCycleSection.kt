@@ -29,6 +29,7 @@ import org.jetbrains.compose.resources.stringResource
 import sainggik.shared.generated.resources.Res
 import sainggik.shared.generated.resources.desc_budget_cycle_auto_archive
 import sainggik.shared.generated.resources.label_budget_cycle
+import sainggik.shared.generated.resources.label_budget_cycle_duration_days
 import sainggik.shared.generated.resources.label_end_date
 import sainggik.shared.generated.resources.label_locked
 import sainggik.shared.generated.resources.label_start_date
@@ -43,6 +44,7 @@ internal fun BudgetCycleSection(
     onEndDateClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    durationDays: Int? = null,
 ) {
     val cardColors = SainggikCardDefaults.cardColors(
         containerColor = if (enabled) {
@@ -90,6 +92,15 @@ internal fun BudgetCycleSection(
                         horizontal = 10.dp,
                         vertical = 6.dp,
                     ),
+                )
+            } else if (durationDays != null && durationDays > 0) {
+                Text(
+                    text = stringResource(
+                        Res.string.label_budget_cycle_duration_days,
+                        durationDays,
+                    ),
+                    style = SainggikTheme.typography.bodySmall,
+                    color = SainggikTheme.colors.onSurfaceVariant,
                 )
             }
         }

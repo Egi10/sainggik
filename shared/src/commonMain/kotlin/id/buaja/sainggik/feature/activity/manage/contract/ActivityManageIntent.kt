@@ -10,6 +10,8 @@ sealed interface ActivityManageIntent {
     data class Init(
         val transactionId: Long? = null,
         val referenceDate: LocalDate = DateTimeHelper.getCurrentLocalDate(),
+        val initialType: TypeCategory? = null,
+        val initialDateRaw: String? = null,
     ) : ActivityManageIntent
 
     data object OnBackClick : ActivityManageIntent

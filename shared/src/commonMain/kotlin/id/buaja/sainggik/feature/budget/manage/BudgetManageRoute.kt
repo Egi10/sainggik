@@ -76,6 +76,14 @@ internal fun BudgetManageRoute(
                 onBudgetManageDestination.invoke(BudgetManageDestination.NavigateToAddCategory)
             }
 
+            is BudgetManageSideEffect.NavigateToRecordIncome -> {
+                onBudgetManageDestination.invoke(
+                    BudgetManageDestination.NavigateToRecordIncome(
+                        initialDateRaw = sideEffect.initialDateRaw,
+                    ),
+                )
+            }
+
             is BudgetManageSideEffect.ShowDateRangeBottomSheet -> {
                 datePickerField = sideEffect.initialField
             }

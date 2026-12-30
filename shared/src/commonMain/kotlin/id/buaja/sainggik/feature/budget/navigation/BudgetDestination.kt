@@ -14,6 +14,7 @@ sealed interface BudgetDestination {
 sealed interface BudgetManageDestination {
     data object NavigateBack : BudgetManageDestination
     data object NavigateToAddCategory : BudgetManageDestination
+    data class NavigateToRecordIncome(val initialDateRaw: String) : BudgetManageDestination
 }
 
 sealed interface BudgetHistoryDestination {

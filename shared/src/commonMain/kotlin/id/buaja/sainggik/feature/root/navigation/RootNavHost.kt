@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityDetailDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityManageDestination
@@ -275,6 +276,13 @@ fun RootNavHost(
                     BudgetManageDestination.NavigateToAddCategory -> {
                         navHostController.popBackStack()
                         navHostController.navigateToCategory()
+                    }
+
+                    is BudgetManageDestination.NavigateToRecordIncome -> {
+                        navHostController.navigateToActivityManage(
+                            initialType = TypeCategory.INCOME.name,
+                            initialDateRaw = it.initialDateRaw,
+                        )
                     }
                 }
             },

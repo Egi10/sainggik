@@ -9,6 +9,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.feature.activity.detail.ActivityDetailRoute
 import id.buaja.sainggik.feature.activity.main.ActivityRoute
 import id.buaja.sainggik.feature.activity.manage.ActivityManageRoute
@@ -26,6 +27,8 @@ data class ActivityDetailRoute(
 @Serializable
 data class ActivityManageRoute(
     val transactionId: Long? = null,
+    val initialType: String? = null,
+    val initialDateRaw: String? = null,
 )
 
 fun NavGraphBuilder.activityScreen(
@@ -57,8 +60,13 @@ fun NavGraphBuilder.activityManageScreen(
 ) {
     animatedComposable<ActivityManageRoute> { backStackEntry ->
         val route = backStackEntry.toRoute<ActivityManageRoute>()
+        val initialType = route.initialType?.let { typeName ->
+            runCatching { TypeCategory.valueOf(typeName) }.getOrNull()
+        }
         ActivityManageRoute(
             transactionId = route.transactionId,
+            initialType = initialType,
+            initialDateRaw = route.initialDateRaw,
             onActivityManageDestination = onActivityManageDestination,
         )
     }
@@ -76,10 +84,16 @@ fun NavController.navigateToActivityDetail(
 
 fun NavController.navigateToActivityManage(
     transactionId: Long? = null,
+    initialType: String? = null,
+    initialDateRaw: String? = null,
     navOptions: NavOptions? = null,
 ) {
     navigate(
-        route = ActivityManageRoute(transactionId = transactionId),
+        route = ActivityManageRoute(
+            transactionId = transactionId,
+            initialType = initialType,
+            initialDateRaw = initialDateRaw,
+        ),
         navOptions = navOptions,
     )
 }

@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.buaja.sainggik.core.designsystem.components.SainggikButton
@@ -41,6 +43,7 @@ fun BottomActionBar(
     trailingAction: (@Composable () -> Unit)? = null,
     containerColor: Color = SainggikTheme.colors.surfaceContainerLowest,
     dividerColor: Color = SainggikTheme.colors.outlineVariant,
+    errorText: String? = null,
     contentPadding: PaddingValues = PaddingValues(
         horizontal = SainggikTheme.spacing.pageMargin,
         vertical = SainggikTheme.spacing.gutterMd,
@@ -58,30 +61,49 @@ fun BottomActionBar(
             color = dividerColor,
         )
 
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(paddingValues = contentPadding),
-            horizontalArrangement = Arrangement.spacedBy(
-                space = SainggikTheme.spacing.gutterMd,
+            verticalArrangement = Arrangement.spacedBy(
+                space = SainggikTheme.spacing.gutterSm,
             ),
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            leadingAction?.invoke()
-
-            SainggikButton(
+            Row(
                 modifier = Modifier
-                    .weight(1f),
-                text = buttonText,
-                onClick = onClick,
-                enable = enabled,
-                size = size,
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                colors = colors,
-            )
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(
+                    space = SainggikTheme.spacing.gutterMd,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                leadingAction?.invoke()
 
-            trailingAction?.invoke()
+                SainggikButton(
+                    modifier = Modifier
+                        .weight(1f),
+                    text = buttonText,
+                    onClick = onClick,
+                    enable = enabled,
+                    size = size,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    colors = colors,
+                )
+
+                trailingAction?.invoke()
+            }
+
+            if (!errorText.isNullOrBlank()) {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = errorText,
+                    style = SainggikTheme.typography.bodySmall,
+                    color = SainggikTheme.colors.error,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

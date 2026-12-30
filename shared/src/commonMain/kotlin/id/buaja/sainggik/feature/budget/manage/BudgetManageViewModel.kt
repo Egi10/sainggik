@@ -1,8 +1,10 @@
 package id.buaja.sainggik.feature.budget.manage
 
+import androidx.lifecycle.viewModelScope
 import id.buaja.sainggik.core.datetime.DateTimeHelper
 import id.buaja.sainggik.core.ui.DateRangeField
 import id.buaja.sainggik.core.ui.base.BaseViewModel
+import id.buaja.sainggik.core.utils.Result
 import id.buaja.sainggik.core.utils.onError
 import id.buaja.sainggik.core.utils.onSuccess
 import id.buaja.sainggik.domain.model.budgets.BudgetUpdateParam
@@ -10,6 +12,7 @@ import id.buaja.sainggik.domain.model.budgets.BudgetsParam
 import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.domain.usecase.budgets.DeleteBudgetUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetByIdUseCase
+import id.buaja.sainggik.domain.usecase.budgets.GetBudgetCycleCapacityUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetBudgetedCategoryIdsByPeriodUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetDefaultBudgetCycleUseCase
 import id.buaja.sainggik.domain.usecase.budgets.SetBudgetsUseCase
@@ -18,6 +21,11 @@ import id.buaja.sainggik.domain.usecase.categories.GetCategoriesByTypeUseCase
 import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageIntent
 import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageSideEffect
 import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageState
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
 import kotlin.math.roundToLong
 
 class BudgetManageViewModel(
@@ -25,12 +33,15 @@ class BudgetManageViewModel(
     private val getDefaultBudgetCycleUseCase: GetDefaultBudgetCycleUseCase,
     private val getBudgetByIdUseCase: GetBudgetByIdUseCase,
     private val getBudgetedCategoryIdsByPeriodUseCase: GetBudgetedCategoryIdsByPeriodUseCase,
+    private val getBudgetCycleCapacityUseCase: GetBudgetCycleCapacityUseCase,
     private val setBudgetsUseCase: SetBudgetsUseCase,
     private val updateBudgetUseCase: UpdateBudgetUseCase,
     private val deleteBudgetUseCase: DeleteBudgetUseCase,
 ) : BaseViewModel<BudgetManageState, BudgetManageSideEffect>(
     initialState = BudgetManageState(),
 ) {
+    private var observeCapacityJob: Job? = null
+
     fun onIntent(intent: BudgetManageIntent) {
         when (intent) {
             is BudgetManageIntent.Init -> {
@@ -66,6 +77,34 @@ class BudgetManageViewModel(
                 updateState {
                     copy(amountInput = intent.amount.toString())
                 }
+            }
+
+            BudgetManageIntent.OnUseRemainingAmountClick -> {
+                updateState {
+                    if (remainingAvailableForBudget > 0L) {
+                        copy(amountInput = remainingAvailableForBudget.toString())
+                    } else {
+                        this
+                    }
+                }
+            }
+
+            BudgetManageIntent.OnRecordIncomeClick -> {
+                intent {
+                    val initialDateRaw = resolveIncomeDefaultDateRaw(
+                        startDateRaw = state.startDateRaw,
+                        endDateRaw = state.endDateRaw,
+                    )
+                    postSideEffect(
+                        BudgetManageSideEffect.NavigateToRecordIncome(
+                            initialDateRaw = initialDateRaw,
+                        ),
+                    )
+                }
+            }
+
+            BudgetManageIntent.OnAdjustOtherBudgetsClick -> {
+                sideEffect { BudgetManageSideEffect.NavigateBack }
             }
 
             BudgetManageIntent.OnStartDateClick -> {
@@ -108,10 +147,14 @@ class BudgetManageViewModel(
     }
 
     private fun initialize(budgetId: Long?) {
+        observeCapacityJob?.cancel()
         updateState {
             copy(
                 budgetId = budgetId,
                 budgetedCategoryIds = emptySet(),
+                isIncomeCapacityLoaded = false,
+                cycleIncome = 0L,
+                otherAllocations = emptyList(),
             )
         }
 
@@ -134,7 +177,7 @@ class BudgetManageViewModel(
                             name = category.name,
                             iconResourceName = category.iconResourceName,
                             isAlreadyBudgeted = !state.isEditMode &&
-                                    (category.id in state.budgetedCategoryIds),
+                                (category.id in state.budgetedCategoryIds),
                         )
                     }
 
@@ -185,12 +228,25 @@ class BudgetManageViewModel(
                             date = cycle.endDate,
                             outputFormat = DateTimeHelper.Formats.DATE_SHORT,
                         ),
+                        shortRangeLabel = formatShortRange(
+                            startDateRaw = startRaw,
+                            endDateRaw = endRaw,
+                        ),
+                        cycleDurationDays = calculateDurationDays(
+                            startDateRaw = startRaw,
+                            endDateRaw = endRaw,
+                        ),
                     )
                 }
 
                 loadBudgetedCategoriesForPeriod(
                     startDateRaw = startRaw,
                     endDateRaw = endRaw,
+                )
+                observeIncomeCapacity(
+                    startDateRaw = startRaw,
+                    endDateRaw = endRaw,
+                    excludeBudgetId = null,
                 )
             }
             .onError {
@@ -214,9 +270,23 @@ class BudgetManageViewModel(
                         startDateLabel = formatDisplayDate(rawDate = budget.startDate),
                         endDateRaw = budget.endDate,
                         endDateLabel = formatDisplayDate(rawDate = budget.endDate),
+                        shortRangeLabel = formatShortRange(
+                            startDateRaw = budget.startDate,
+                            endDateRaw = budget.endDate,
+                        ),
+                        cycleDurationDays = calculateDurationDays(
+                            startDateRaw = budget.startDate,
+                            endDateRaw = budget.endDate,
+                        ),
                         warningThreshold = budget.warningThreshold,
                     )
                 }
+
+                observeIncomeCapacity(
+                    startDateRaw = budget.startDate,
+                    endDateRaw = budget.endDate,
+                    excludeBudgetId = budgetId,
+                )
             }
             .onError {
                 postSideEffect(
@@ -249,12 +319,28 @@ class BudgetManageViewModel(
                 startDateLabel = formatDisplayDate(rawDate = startDateRaw),
                 endDateRaw = endDateRaw,
                 endDateLabel = formatDisplayDate(rawDate = endDateRaw),
+                shortRangeLabel = formatShortRange(
+                    startDateRaw = startDateRaw,
+                    endDateRaw = endDateRaw,
+                ),
+                cycleDurationDays = calculateDurationDays(
+                    startDateRaw = startDateRaw,
+                    endDateRaw = endDateRaw,
+                ),
+                isIncomeCapacityLoaded = false,
+                cycleIncome = 0L,
+                otherAllocations = emptyList(),
             )
         }
 
         loadBudgetedCategoriesForPeriod(
             startDateRaw = startDateRaw,
             endDateRaw = endDateRaw,
+        )
+        observeIncomeCapacity(
+            startDateRaw = startDateRaw,
+            endDateRaw = endDateRaw,
+            excludeBudgetId = null,
         )
     }
 
@@ -287,6 +373,67 @@ class BudgetManageViewModel(
                             isEditMode = state.isEditMode,
                         ),
                     )
+                }
+            }
+        }
+    }
+
+    private fun observeIncomeCapacity(
+        startDateRaw: String,
+        endDateRaw: String,
+        excludeBudgetId: Long?,
+    ) {
+        if (startDateRaw.isBlank() || endDateRaw.isBlank()) return
+
+        observeCapacityJob?.cancel()
+        observeCapacityJob = viewModelScope.launch {
+            getBudgetCycleCapacityUseCase.invoke(
+                startDate = startDateRaw,
+                endDate = endDateRaw,
+                excludeBudgetId = excludeBudgetId,
+            ).collectLatest { result ->
+                when (result) {
+                    Result.Loading -> Unit
+
+                    is Result.Success -> {
+                        val capacity = result.data
+                        val mappedAllocations = capacity.otherAllocations.map { allocation ->
+                            BudgetManageState.AllocatedBudget(
+                                budgetId = allocation.budgetId,
+                                categoryId = allocation.categoryId,
+                                categoryName = allocation.categoryName,
+                                amountLimit = allocation.amountLimit.roundToLong().coerceAtLeast(0L),
+                            )
+                        }
+                        updateState {
+                            if (startDateRaw != this.startDateRaw || endDateRaw != this.endDateRaw) {
+                                this
+                            } else {
+                                copy(
+                                    isIncomeCapacityLoaded = true,
+                                    cycleIncome = capacity.totalIncome.roundToLong().coerceAtLeast(0L),
+                                    otherAllocations = mappedAllocations,
+                                )
+                            }
+                        }
+                    }
+
+                    is Result.Error -> {
+                        updateState {
+                            if (startDateRaw != this.startDateRaw || endDateRaw != this.endDateRaw) {
+                                this
+                            } else {
+                                copy(
+                                    isIncomeCapacityLoaded = false,
+                                )
+                            }
+                        }
+                        sideEffect {
+                            BudgetManageSideEffect.ShowErrorBottomSheet(
+                                type = BudgetManageSideEffect.ShowErrorBottomSheet.ErrorType.LOAD_BUDGET,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -394,12 +541,29 @@ class BudgetManageViewModel(
         if (isEditMode) return currentSelectedId
 
         val currentAvailable = (currentSelectedId != null) &&
-                categories.any { (it.id == currentSelectedId) && !it.isAlreadyBudgeted }
+            categories.any { (it.id == currentSelectedId) && !it.isAlreadyBudgeted }
 
         return if (currentAvailable) {
             currentSelectedId
         } else {
             categories.firstOrNull { !it.isAlreadyBudgeted }?.id
+        }
+    }
+
+    private fun resolveIncomeDefaultDateRaw(
+        startDateRaw: String,
+        endDateRaw: String,
+        today: LocalDate = DateTimeHelper.getCurrentLocalDate(),
+    ): String {
+        val start = DateTimeHelper.parseToLocalDateOrNull(startDateRaw, DateTimeHelper.Formats.DATE)
+        val end = DateTimeHelper.parseToLocalDateOrNull(endDateRaw, DateTimeHelper.Formats.DATE)
+        return if (start != null && end != null && today in start..end) {
+            DateTimeHelper.formatDate(
+                date = today,
+                outputFormat = DateTimeHelper.Formats.DATE,
+            )
+        } else {
+            startDateRaw
         }
     }
 
@@ -418,6 +582,35 @@ class BudgetManageViewModel(
                 outputFormat = DateTimeHelper.Formats.DATE_SHORT,
             )
         }.getOrDefault(rawDate)
+    }
+
+    private fun formatShortRange(
+        startDateRaw: String,
+        endDateRaw: String,
+    ): String {
+        val start = DateTimeHelper.parseToLocalDateOrNull(startDateRaw, DateTimeHelper.Formats.DATE)
+        val end = DateTimeHelper.parseToLocalDateOrNull(endDateRaw, DateTimeHelper.Formats.DATE)
+        if (start == null || end == null) return ""
+
+        val startLabel = DateTimeHelper.formatDate(
+            date = start,
+            outputFormat = DateTimeHelper.Formats.DAY_MONT,
+        )
+        val endLabel = DateTimeHelper.formatDate(
+            date = end,
+            outputFormat = DateTimeHelper.Formats.DAY_MONT,
+        )
+        return "$startLabel – $endLabel"
+    }
+
+    private fun calculateDurationDays(
+        startDateRaw: String,
+        endDateRaw: String,
+    ): Int? {
+        val start = DateTimeHelper.parseToLocalDateOrNull(startDateRaw, DateTimeHelper.Formats.DATE)
+        val end = DateTimeHelper.parseToLocalDateOrNull(endDateRaw, DateTimeHelper.Formats.DATE)
+        if (start == null || end == null || end < start) return null
+        return start.daysUntil(end) + 1
     }
 
     private companion object {

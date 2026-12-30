@@ -163,6 +163,8 @@ fun AmountInputCard(
     badgeLeadingIcon: ImageVector? = null,
     badgeContainerColor: Color = SainggikTheme.colors.secondaryContainer,
     badgeContentColor: Color = SainggikTheme.colors.onSecondaryContainer,
+    trailingLabel: String? = null,
+    trailingLabelColor: Color = SainggikTheme.colors.onSurfaceVariant,
     isError: Boolean = false,
     maxDigits: Int = AmountInputCardDefaults.DEFAULT_MAX_DIGITS,
     colors: AmountInputCardColors = AmountInputCardDefaults.defaultColors(),
@@ -212,6 +214,14 @@ fun AmountInputCard(
                     leadingIcon = badgeLeadingIcon,
                     containerColor = badgeContainerColor,
                     contentColor = badgeContentColor,
+                )
+            }
+
+            trailingLabel?.let { text ->
+                Text(
+                    text = text,
+                    style = SainggikTheme.typography.labelMedium,
+                    color = trailingLabelColor,
                 )
             }
         }

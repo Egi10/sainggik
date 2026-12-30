@@ -6,6 +6,9 @@ sealed interface BudgetManageIntent {
     data class OnCategorySelected(val categoryId: Long) : BudgetManageIntent
     data class OnAmountChanged(val value: String) : BudgetManageIntent
     data class OnAmountPresetSelected(val amount: Long) : BudgetManageIntent
+    data object OnUseRemainingAmountClick : BudgetManageIntent
+    data object OnRecordIncomeClick : BudgetManageIntent
+    data object OnAdjustOtherBudgetsClick : BudgetManageIntent
     data object OnStartDateClick : BudgetManageIntent
     data object OnEndDateClick : BudgetManageIntent
     data class OnDateRangeApplied(

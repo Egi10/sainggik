@@ -25,9 +25,13 @@ import id.buaja.sainggik.core.designsystem.theme.SainggikTheme
 import id.buaja.sainggik.core.ui.AmountInputCard
 import id.buaja.sainggik.core.ui.AmountPreset
 import id.buaja.sainggik.core.ui.BottomActionBar
+import id.buaja.sainggik.core.utils.AppLocale
+import id.buaja.sainggik.core.utils.formatCurrency
 import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageIntent
 import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageState
+import id.buaja.sainggik.feature.budget.manage.contract.BudgetManageState.IncomeCapacityStatus
 import id.buaja.sainggik.feature.budget.manage.section.BudgetCycleSection
+import id.buaja.sainggik.feature.budget.manage.section.BudgetIncomeCapacitySection
 import id.buaja.sainggik.feature.budget.manage.section.BudgetReminderSection
 import id.buaja.sainggik.feature.budget.manage.section.ExpenseCategorySection
 import id.buaja.sainggik.feature.budget.manage.section.LockedExpenseCategorySection
@@ -36,7 +40,11 @@ import sainggik.shared.generated.resources.Res
 import sainggik.shared.generated.resources.button_delete
 import sainggik.shared.generated.resources.button_save_budget_limit
 import sainggik.shared.generated.resources.button_save_changes
+import sainggik.shared.generated.resources.error_budget_exceeds_remaining
+import sainggik.shared.generated.resources.error_budget_income_exhausted
+import sainggik.shared.generated.resources.error_budget_no_income
 import sainggik.shared.generated.resources.label_budget_limit
+import sainggik.shared.generated.resources.label_budget_max_limit
 import sainggik.shared.generated.resources.label_close
 import sainggik.shared.generated.resources.title_manage_budget_add
 import sainggik.shared.generated.resources.title_manage_budget_edit
@@ -47,6 +55,32 @@ internal fun BudgetManageScreen(
     onIntent: (BudgetManageIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val bottomErrorText = when (state.capacityStatus) {
+        IncomeCapacityStatus.EXCEEDS_REMAINING -> stringResource(
+            Res.string.error_budget_exceeds_remaining,
+            formatCurrency(
+                amount = state.remainingAvailableForBudget,
+                locale = AppLocale.INDONESIA,
+            ),
+        )
+
+        IncomeCapacityStatus.EXHAUSTED -> stringResource(
+            Res.string.error_budget_income_exhausted,
+            formatCurrency(
+                amount = 0L,
+                locale = AppLocale.INDONESIA,
+            ),
+        )
+
+        IncomeCapacityStatus.NO_INCOME -> stringResource(
+            Res.string.error_budget_no_income,
+        )
+
+        IncomeCapacityStatus.LOADING,
+        IncomeCapacityStatus.AVAILABLE,
+        -> null
+    }
+
     Scaffold(
         modifier = modifier,
         containerColor = SainggikTheme.colors.background,
@@ -74,6 +108,7 @@ internal fun BudgetManageScreen(
                     stringResource(Res.string.button_save_budget_limit)
                 },
                 enabled = state.isSubmitEnabled,
+                errorText = bottomErrorText,
                 leadingAction = if (state.isEditMode) {
                     {
                         SainggikDestructiveButton(
@@ -124,13 +159,26 @@ private fun BudgetManageContent(
     onIntent: (BudgetManageIntent) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val amountPresets = remember(state.amountPresets) {
-        state.amountPresets.map { preset ->
+    val availablePresets = state.availableAmountPresets
+    val amountPresets = remember(availablePresets) {
+        availablePresets.map { preset ->
             AmountPreset(
                 label = preset.label,
                 amount = preset.amount,
             )
         }
+    }
+
+    val maxLimitLabel = if (state.isIncomeCapacityLoaded) {
+        stringResource(
+            Res.string.label_budget_max_limit,
+            formatCurrency(
+                amount = state.remainingAvailableForBudget,
+                locale = AppLocale.INDONESIA,
+            ),
+        )
+    } else {
+        null
     }
 
     Column(
@@ -155,29 +203,50 @@ private fun BudgetManageContent(
             )
         }
 
-        AmountInputCard(
-            label = stringResource(Res.string.label_budget_limit),
-            amountInput = state.amountInput,
-            onAmountChanged = { value ->
-                onIntent(BudgetManageIntent.OnAmountChanged(value = value))
-            },
-            presets = amountPresets,
-            onPresetClick = { amount ->
-                onIntent(BudgetManageIntent.OnAmountPresetSelected(amount = amount))
-            },
-            selectedPresetAmount = state.amountInput.toLongOrNull(),
-        )
-
         BudgetCycleSection(
             startDateLabel = state.startDateLabel,
             endDateLabel = state.endDateLabel,
             enabled = !state.isEditMode,
+            durationDays = state.cycleDurationDays,
             onStartDateClick = {
                 onIntent(BudgetManageIntent.OnStartDateClick)
             },
             onEndDateClick = {
                 onIntent(BudgetManageIntent.OnEndDateClick)
             },
+        )
+
+        BudgetIncomeCapacitySection(
+            state = state,
+            onUseRemainingClick = {
+                onIntent(BudgetManageIntent.OnUseRemainingAmountClick)
+            },
+            onRecordIncomeClick = {
+                onIntent(BudgetManageIntent.OnRecordIncomeClick)
+            },
+            onAdjustOtherBudgetsClick = {
+                onIntent(BudgetManageIntent.OnAdjustOtherBudgetsClick)
+            },
+        )
+
+        AmountInputCard(
+            label = stringResource(Res.string.label_budget_limit),
+            amountInput = state.amountInput,
+            onAmountChanged = { value ->
+                onIntent(BudgetManageIntent.OnAmountChanged(value = value))
+            },
+            trailingLabel = maxLimitLabel,
+            trailingLabelColor = if (state.isAmountLimitError) {
+                SainggikTheme.colors.error
+            } else {
+                SainggikTheme.colors.onSurfaceVariant
+            },
+            isError = state.isAmountLimitError,
+            presets = amountPresets,
+            onPresetClick = { amount ->
+                onIntent(BudgetManageIntent.OnAmountPresetSelected(amount = amount))
+            },
+            selectedPresetAmount = state.amountInput.toLongOrNull(),
         )
 
         BudgetReminderSection(
@@ -199,14 +268,15 @@ private fun BudgetManageScreenAddPreview() {
                 categories = listOf(
                     BudgetManageState.Category(
                         id = 1L,
-                        name = "Makanan & Minuman",
+                        name = "Makanan Sehari-hari",
                         iconResourceName = "ic_food",
                         isAlreadyBudgeted = true,
                     ),
                     BudgetManageState.Category(
                         id = 2L,
-                        name = "Transportasi",
+                        name = "Bensin",
                         iconResourceName = "ic_transport",
+                        isAlreadyBudgeted = true,
                     ),
                     BudgetManageState.Category(
                         id = 3L,
@@ -224,13 +294,31 @@ private fun BudgetManageScreenAddPreview() {
                         iconResourceName = "ic_entertainment",
                     ),
                 ),
-                selectedCategoryId = 2L,
-                amountInput = "1500000",
-                startDateRaw = "2026-12-26",
-                startDateLabel = "26 Des 2026",
-                endDateRaw = "2027-01-25",
-                endDateLabel = "25 Jan 2027",
+                selectedCategoryId = 3L,
+                amountInput = "500000",
+                startDateRaw = "2027-01-25",
+                startDateLabel = "25 Jan 2027",
+                endDateRaw = "2027-02-24",
+                endDateLabel = "24 Feb 2027",
+                shortRangeLabel = "25 Jan – 24 Feb",
+                cycleDurationDays = 31,
                 warningThreshold = 80,
+                isIncomeCapacityLoaded = true,
+                cycleIncome = 5_000_000L,
+                otherAllocations = listOf(
+                    BudgetManageState.AllocatedBudget(
+                        budgetId = 1L,
+                        categoryId = 1L,
+                        categoryName = "Makanan Sehari-hari",
+                        amountLimit = 2_900_000L,
+                    ),
+                    BudgetManageState.AllocatedBudget(
+                        budgetId = 2L,
+                        categoryId = 2L,
+                        categoryName = "Bensin",
+                        amountLimit = 2_000_000L,
+                    ),
+                ),
             ),
             onIntent = {},
         )
@@ -247,7 +335,7 @@ private fun BudgetManageScreenEditPreview() {
                 categories = listOf(
                     BudgetManageState.Category(
                         id = 1L,
-                        name = "Makanan & Minuman",
+                        name = "Makanan Sehari-hari",
                         iconResourceName = "ic_food",
                     ),
                     BudgetManageState.Category(
@@ -262,7 +350,19 @@ private fun BudgetManageScreenEditPreview() {
                 startDateLabel = "26 Des 2026",
                 endDateRaw = "2027-01-25",
                 endDateLabel = "25 Jan 2027",
+                shortRangeLabel = "26 Des – 25 Jan",
+                cycleDurationDays = 31,
                 warningThreshold = 90,
+                isIncomeCapacityLoaded = true,
+                cycleIncome = 5_000_000L,
+                otherAllocations = listOf(
+                    BudgetManageState.AllocatedBudget(
+                        budgetId = 1L,
+                        categoryId = 1L,
+                        categoryName = "Makanan Sehari-hari",
+                        amountLimit = 2_000_000L,
+                    ),
+                ),
             ),
             onIntent = {},
         )

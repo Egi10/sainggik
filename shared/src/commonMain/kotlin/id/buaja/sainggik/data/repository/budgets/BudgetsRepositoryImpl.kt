@@ -1,6 +1,7 @@
 package id.buaja.sainggik.data.repository.budgets
 
 import id.buaja.sainggik.data.repository.budgets.mapper.asArchivedBudgetCyclesDomainModel
+import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetCycleAllocationsDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetCyclesDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetDomainModel
 import id.buaja.sainggik.data.repository.budgets.mapper.asBudgetExceedingDomainModel
@@ -13,6 +14,7 @@ import id.buaja.sainggik.data.repository.budgets.mapper.asUpdateBudgets
 import id.buaja.sainggik.data.source.budgets.BudgetsLocalDataSource
 import id.buaja.sainggik.domain.model.budgets.ArchivedBudgetCycle
 import id.buaja.sainggik.domain.model.budgets.Budget
+import id.buaja.sainggik.domain.model.budgets.BudgetCycleAllocation
 import id.buaja.sainggik.domain.model.budgets.BudgetExceeding
 import id.buaja.sainggik.domain.model.budgets.BudgetGroup
 import id.buaja.sainggik.domain.model.budgets.BudgetPeriodRange
@@ -88,6 +90,18 @@ class BudgetsRepositoryImpl(
             startDate = startDate,
             endDate = endDate,
         ).toSet()
+    }
+
+    override fun getOverlappingBudgetsByPeriod(
+        startDate: String,
+        endDate: String,
+    ): Flow<List<BudgetCycleAllocation>> {
+        return budgetsLocalDataSource.getOverlappingBudgetsByPeriod(
+            startDate = startDate,
+            endDate = endDate,
+        ).map {
+            it.asBudgetCycleAllocationsDomainModel()
+        }
     }
 
     override suspend fun deleteBudget(id: Long) {
