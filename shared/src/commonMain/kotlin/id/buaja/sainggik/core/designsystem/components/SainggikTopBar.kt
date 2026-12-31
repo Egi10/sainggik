@@ -68,6 +68,7 @@ fun SainggikTopBar(
     actionIcon: ImageVector? = null,
     actionContentDescription: String? = null,
     onActionClick: (() -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
     colors: SainggikTopBarColors = SainggikTopBarDefaults.colors(),
 ) {
     val navigationIcon = when (mode) {
@@ -110,7 +111,9 @@ fun SainggikTopBar(
 
         when (mode) {
             SainggikTopBarMode.BACK,
-            SainggikTopBarMode.CLOSE -> Unit
+            SainggikTopBarMode.CLOSE -> {
+                trailingContent?.invoke()
+            }
 
             SainggikTopBarMode.BACK_WITH_ACTION -> {
                 if (!actionText.isNullOrBlank() && onActionClick != null) {

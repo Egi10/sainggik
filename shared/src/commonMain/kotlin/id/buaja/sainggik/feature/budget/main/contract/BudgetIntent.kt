@@ -7,6 +7,7 @@ sealed interface BudgetIntent {
     data class OnFilterSelected(val filter: BudgetState.Active.Filter) : BudgetIntent
     data object OnDismissWarningBanner : BudgetIntent
     data object OnAddBudgetClick : BudgetIntent
+    data object OnBulkAddBudgetClick : BudgetIntent
     data class OnBudgetItemClick(val budgetId: Long) : BudgetIntent
     data object OnHistoryClick : BudgetIntent
     data object OnCopyFromPreviousCycleClick : BudgetIntent

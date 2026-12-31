@@ -43,6 +43,7 @@ internal fun BudgetCycleSection(
     onStartDateClick: () -> Unit,
     onEndDateClick: () -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(Res.string.label_budget_cycle),
     enabled: Boolean = true,
     durationDays: Int? = null,
 ) {
@@ -75,7 +76,7 @@ internal fun BudgetCycleSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(Res.string.label_budget_cycle),
+                text = title,
                 style = SainggikTheme.typography.titleSmall,
                 color = SainggikTheme.colors.onSurface,
             )

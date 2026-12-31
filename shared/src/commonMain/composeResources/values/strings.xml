@@ -26,6 +26,8 @@
     <string name="title_error_step_local_safe">Data Lokal Tetap Aman</string>
     <string name="title_manage_budget_add">Atur / Tambah Budget</string>
     <string name="title_manage_budget_edit">Ubah Budget</string>
+    <string name="title_budget_bulk_manage">Atur Budget Sekaligus</string>
+    <string name="title_budget_bulk_all_set">Semua Kategori Sudah Diatur</string>
     <string name="title_select_cycle_date">Pilih Tanggal Siklus</string>
     <string name="title_select_date">Pilih Tanggal</string>
     <string name="title_empty_budget_category">Kategori Belum Tersedia</string>
@@ -251,6 +253,7 @@
     <string name="label_budget_cycle_duration_days">%1$d hari</string>
     <string name="label_budget_income_capacity">Kapasitas Dana Pemasukan</string>
     <string name="label_budget_income_range">Rentang %1$s – %2$s</string>
+    <string name="label_budget_income_range_single">Rentang %1$s</string>
     <string name="label_budget_income_in_range">Pemasukan di rentang ini</string>
     <string name="label_budget_income_remaining_available">Sisa dana tersedia</string>
     <string name="label_budget_income_remaining_for_budget">Sisa dana tersedia untuk budget</string>
@@ -261,6 +264,24 @@
     <string name="label_budget_income_status_empty">Belum Ada Dana</string>
     <string name="label_budget_max_limit">Maks. %1$s</string>
     <string name="label_budget_income_loading">Memuat kapasitas pemasukan siklus…</string>
+    <string name="label_budget_bulk_badge">Multi-Kategori</string>
+    <string name="label_budget_bulk_cycle_title">Siklus untuk Semua Budget</string>
+    <string name="label_budget_bulk_select_header">Pilih Kategori &amp; Atur Limit</string>
+    <string name="label_budget_bulk_tap_to_set">Ketuk untuk atur limit</string>
+    <string name="label_budget_bulk_reminder_title">Pengingat Batas Default</string>
+    <string name="label_budget_bulk_status_sufficient">Dana Cukup</string>
+    <string name="label_budget_bulk_status_insufficient">Dana Kurang</string>
+    <string name="label_budget_bulk_total_selected">Total budget dipilih (%1$d)</string>
+    <string name="label_budget_bulk_total_new_selected">Budget baru dipilih (%1$d)</string>
+    <string name="label_budget_bulk_total_existing">Sudah diatur sebelumnya (%1$d)</string>
+    <string name="label_budget_bulk_remaining_unallocated">Sisa dana belum dialokasikan</string>
+    <string name="label_budget_bulk_filled_badge">%1$d/%2$d Terisi</string>
+    <string name="label_budget_bulk_active_count">%1$d/%2$d Aktif</string>
+    <string name="label_budget_bulk_categories_in_cycle">Kategori pada Siklus Ini</string>
+    <string name="label_budget_bulk_active_limit">Limit aktif %1$s</string>
+    <string name="label_budget_bulk_already_set_badge">Sudah diatur</string>
+    <string name="label_budget_bulk_shortfall">Kekurangan dana</string>
+    <string name="label_budget_bulk_exceeded_short">Melebihi %1$s</string>
     <string name="label_home_day_today">Ini</string>
     <string name="label_home_yesterday_to_today">Kemarin %1$s → Hari ini %2$s</string>
     <string name="label_home_budget_alert">Budget %1$s sudah terpakai %2$d%</string>
@@ -410,6 +431,12 @@
     <string name="desc_budget_income_exhausted_body">Sisa pemasukan Rp 0. Catat pemasukan baru di rentang %1$s atau kurangi budget kategori lain.</string>
     <string name="desc_budget_income_no_income_title">Belum ada pemasukan pada periode ini</string>
     <string name="desc_budget_income_no_income_body">Catat pemasukan di rentang %1$s terlebih dahulu agar batas budget dapat ditentukan.</string>
+    <string name="desc_budget_bulk_reminder">Berlaku untuk semua budget yang dibuat sekaligus.</string>
+    <string name="desc_budget_bulk_exceeds_title">Total budget melebihi pemasukan %1$s</string>
+    <string name="desc_budget_bulk_exceeds_body">Kurangi limit beberapa kategori, hapus centang yang belum mendesak, atau catat pemasukan baru di rentang ini.</string>
+    <string name="desc_budget_bulk_after_selection">%1$d% pemasukan teralokasi pada siklus ini.</string>
+    <string name="desc_budget_bulk_all_set_body">Seluruh %1$d kategori pengeluaran sudah memiliki budget aktif pada siklus ini. Ubah limit dari halaman detail budget atau tambahkan kategori baru terlebih dahulu.</string>
+    <string name="desc_error_save_budgets">Terjadi kendala saat menyimpan beberapa budget sekaligus. Pastikan kategori belum memiliki budget di siklus yang sama lalu coba lagi.</string>
 
     <string name="button_save_budget">Simpan Anggaran</string>
     <string name="button_edit_budget">Perbarui Anggaran</string>
@@ -453,6 +480,12 @@
     <string name="button_use_remaining_amount">Pakai %1$s</string>
     <string name="button_record_income">Catat Pemasukan</string>
     <string name="button_adjust_other_budgets">Atur Ulang Budget</string>
+    <string name="button_budget_bulk_entry">Atur Sekaligus</string>
+    <string name="button_select_all">Pilih Semua</string>
+    <string name="button_clear_selection">Hapus Pilihan</string>
+    <string name="button_save_n_budgets">Simpan %1$d Budget</string>
+    <string name="button_back_to_budget_list">Kembali ke Daftar Budget</string>
+    <string name="button_add_new_category">Tambah Kategori Baru</string>
 
     <string name="error_load_category_list">Gagal memuat daftar kategori.</string>
     <string name="error_category_name_empty">Nama kategori tidak boleh kosong.</string>
@@ -463,6 +496,8 @@
     <string name="error_budget_exceeds_remaining">Limit melebihi sisa dana %1$s.</string>
     <string name="error_budget_income_exhausted">Tidak dapat menyimpan karena sisa pemasukan %1$s.</string>
     <string name="error_budget_no_income">Belum ada pemasukan di siklus anggaran yang dipilih.</string>
+    <string name="error_budget_bulk_reduce">Kurangi %1$s agar sesuai sisa pemasukan.</string>
+    <string name="error_budget_bulk_zero_item">Isi nominal limit untuk semua kategori yang dipilih.</string>
 
     <string name="filter_this_week">Minggu Ini</string>
     <string name="filter_this_month">Bulan Ini</string>

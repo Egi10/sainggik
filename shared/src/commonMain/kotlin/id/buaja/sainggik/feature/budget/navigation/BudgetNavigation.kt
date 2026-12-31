@@ -8,7 +8,9 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
+import androidx.navigation.navOptions
 import androidx.navigation.toRoute
+import id.buaja.sainggik.feature.budget.bulk.BudgetBulkManageRoute
 import id.buaja.sainggik.feature.budget.history.BudgetHistoryRoute
 import id.buaja.sainggik.feature.budget.main.BudgetRoute
 import id.buaja.sainggik.feature.budget.manage.BudgetManageRoute
@@ -22,6 +24,9 @@ data object BudgetRoute
 data class BudgetManageRoute(
     val budgetId: Long? = null,
 )
+
+@Serializable
+data object BudgetBulkManageRoute
 
 @Serializable
 data object BudgetHistoryRoute
@@ -50,6 +55,16 @@ fun NavGraphBuilder.budgetManageScreen(
     }
 }
 
+fun NavGraphBuilder.budgetBulkManageScreen(
+    onDestination: OnBudgetBulkManageDestination,
+) {
+    animatedComposable<BudgetBulkManageRoute> {
+        BudgetBulkManageRoute(
+            onDestination = onDestination,
+        )
+    }
+}
+
 fun NavGraphBuilder.budgetHistoryScreen(
     onBudgetHistoryDestination: OnBudgetHistoryDestination,
 ) {
@@ -67,6 +82,17 @@ fun NavController.navigateToBudgetManage(
     navigate(
         route = BudgetManageRoute(budgetId = budgetId),
         navOptions = navOptions,
+    )
+}
+
+fun NavController.navigateToBudgetBulkManage(
+    navOptions: NavOptions? = null,
+) {
+    navigate(
+        route = BudgetBulkManageRoute,
+        navOptions = navOptions ?: navOptions {
+            launchSingleTop = true
+        },
     )
 }
 

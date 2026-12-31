@@ -18,9 +18,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import id.buaja.sainggik.core.designsystem.components.SainggikButton
+import id.buaja.sainggik.core.designsystem.components.SainggikButtonDefaults
+import id.buaja.sainggik.core.designsystem.components.SainggikButtonSize
 import id.buaja.sainggik.core.designsystem.components.SainggikCard
 import id.buaja.sainggik.core.designsystem.components.SainggikFilterChip
 import id.buaja.sainggik.core.designsystem.icon.SainggikIcon
+import id.buaja.sainggik.core.designsystem.icon.collection.AddCircle
 import id.buaja.sainggik.core.designsystem.icon.collection.Budget
 import id.buaja.sainggik.core.designsystem.icon.collection.CheckCircle
 import id.buaja.sainggik.core.designsystem.icon.collection.Warning
@@ -34,6 +39,7 @@ import id.buaja.sainggik.feature.budget.main.contract.BudgetState
 import id.buaja.sainggik.feature.budget.main.contract.OnBudgetIntent
 import org.jetbrains.compose.resources.stringResource
 import sainggik.shared.generated.resources.Res
+import sainggik.shared.generated.resources.button_budget_bulk_entry
 import sainggik.shared.generated.resources.empty_budget_filter_near_limit
 import sainggik.shared.generated.resources.empty_budget_filter_near_limit_title
 import sainggik.shared.generated.resources.empty_budget_filter_safe
@@ -115,11 +121,35 @@ internal fun BudgetActiveSection(
         }
 
         item(key = "section_title") {
-            Text(
-                text = stringResource(Res.string.title_budget_per_category),
-                style = SainggikTheme.typography.titleLarge,
-                color = SainggikTheme.colors.onSurface,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(Res.string.title_budget_per_category),
+                    style = SainggikTheme.typography.titleLarge,
+                    color = SainggikTheme.colors.onSurface,
+                )
+
+                SainggikButton(
+                    text = stringResource(Res.string.button_budget_bulk_entry),
+                    leadingIcon = SainggikIcon.AddCircle,
+                    size = SainggikButtonSize.Small,
+                    colors = SainggikButtonDefaults.secondaryColors(
+                        contentColor = SainggikTheme.colors.primary,
+                        borderColor = SainggikTheme.colors.outlineVariant,
+                    ),
+                    contentPadding = PaddingValues(
+                        horizontal = 12.dp,
+                        vertical = 4.dp,
+                    ),
+                    onClick = {
+                        onIntent.invoke(BudgetIntent.OnBulkAddBudgetClick)
+                    },
+                )
+            }
         }
 
         if (filteredCategories.isEmpty()) {

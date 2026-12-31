@@ -43,7 +43,15 @@ class BudgetViewModel(
             }
 
             BudgetIntent.OnAddBudgetClick -> {
-                handleAddBudgetClick()
+                handleAddBudgetClick(
+                    targetSideEffect = BudgetSideEffect.NavigateToAddBudget,
+                )
+            }
+
+            BudgetIntent.OnBulkAddBudgetClick -> {
+                handleAddBudgetClick(
+                    targetSideEffect = BudgetSideEffect.NavigateToBulkAddBudget,
+                )
             }
 
             is BudgetIntent.OnBudgetItemClick -> {
@@ -184,7 +192,9 @@ class BudgetViewModel(
         }
     }
 
-    private fun handleAddBudgetClick() = intent {
+    private fun handleAddBudgetClick(
+        targetSideEffect: BudgetSideEffect,
+    ) = intent {
         val result = getCategoriesUseCase.invoke()
             .first { it !is Result.Loading }
 
@@ -194,7 +204,7 @@ class BudgetViewModel(
         }
 
         if (hasExpenseCategories) {
-            postSideEffect(BudgetSideEffect.NavigateToAddBudget)
+            postSideEffect(targetSideEffect)
         } else {
             postSideEffect(BudgetSideEffect.ShowEmptyCategorySheet)
         }

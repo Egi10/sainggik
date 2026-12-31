@@ -10,6 +10,7 @@ import id.buaja.sainggik.domain.usecase.budgets.GetBudgetedCategoryIdsByPeriodUs
 import id.buaja.sainggik.domain.usecase.budgets.GetDefaultBudgetCycleUseCase
 import id.buaja.sainggik.domain.usecase.budgets.GetLatestBudgetOverviewUseCase
 import id.buaja.sainggik.domain.usecase.budgets.SetBudgetsUseCase
+import id.buaja.sainggik.domain.usecase.budgets.SetMultipleBudgetsUseCase
 import id.buaja.sainggik.domain.usecase.budgets.UpdateBudgetUseCase
 import id.buaja.sainggik.domain.usecase.categories.DeleteCategoriesUseCase
 import id.buaja.sainggik.domain.usecase.categories.GetCategoriesByTypeUseCase
@@ -35,6 +36,7 @@ import org.koin.dsl.module
 
 val useCaseModule = module {
     factoryOf(::SetBudgetsUseCase)
+    factoryOf(::SetMultipleBudgetsUseCase)
     factoryOf(::DeleteBudgetUseCase)
     factoryOf(::UpdateBudgetUseCase)
     factoryOf(::GetBudgetByIdUseCase)

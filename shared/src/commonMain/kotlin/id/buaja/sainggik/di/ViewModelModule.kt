@@ -3,6 +3,7 @@ package id.buaja.sainggik.di
 import id.buaja.sainggik.feature.activity.detail.ActivityDetailViewModel
 import id.buaja.sainggik.feature.activity.main.ActivityViewModel
 import id.buaja.sainggik.feature.activity.manage.ActivityManageViewModel
+import id.buaja.sainggik.feature.budget.bulk.BudgetBulkManageViewModel
 import id.buaja.sainggik.feature.budget.history.BudgetHistoryViewModel
 import id.buaja.sainggik.feature.budget.main.BudgetViewModel
 import id.buaja.sainggik.feature.budget.manage.BudgetManageViewModel
@@ -25,6 +26,7 @@ val viewModelModule = module {
     viewModelOf(::ActivityManageViewModel)
     viewModelOf(::BudgetViewModel)
     viewModelOf(::BudgetManageViewModel)
+    viewModelOf(::BudgetBulkManageViewModel)
     viewModelOf(::BudgetHistoryViewModel)
     viewModelOf(::ReportViewModel)
     viewModelOf(::SettingViewModel)

@@ -46,6 +46,10 @@ internal fun BudgetRoute(
                 onBudgetDestination.invoke(BudgetDestination.NavigateToAddBudget)
             }
 
+            BudgetSideEffect.NavigateToBulkAddBudget -> {
+                onBudgetDestination.invoke(BudgetDestination.NavigateToBulkAddBudget)
+            }
+
             is BudgetSideEffect.NavigateToEditBudget -> {
                 onBudgetDestination.invoke(
                     BudgetDestination.NavigateToEditBudget(budgetId = sideEffect.budgetId),

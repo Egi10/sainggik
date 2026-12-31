@@ -9,8 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.navOptions
 import id.buaja.sainggik.domain.model.category.TypeCategory
 import id.buaja.sainggik.feature.activity.navigation.ActivityDestination
 import id.buaja.sainggik.feature.activity.navigation.ActivityDetailDestination
@@ -21,13 +23,17 @@ import id.buaja.sainggik.feature.activity.navigation.activityManageScreen
 import id.buaja.sainggik.feature.activity.navigation.activityScreen
 import id.buaja.sainggik.feature.activity.navigation.navigateToActivityDetail
 import id.buaja.sainggik.feature.activity.navigation.navigateToActivityManage
+import id.buaja.sainggik.feature.budget.navigation.BudgetBulkManageDestination
+import id.buaja.sainggik.feature.budget.navigation.BudgetBulkManageRoute
 import id.buaja.sainggik.feature.budget.navigation.BudgetDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetHistoryDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetManageDestination
 import id.buaja.sainggik.feature.budget.navigation.BudgetRoute
+import id.buaja.sainggik.feature.budget.navigation.budgetBulkManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetHistoryScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetManageScreen
 import id.buaja.sainggik.feature.budget.navigation.budgetScreen
+import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetBulkManage
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetHistory
 import id.buaja.sainggik.feature.budget.navigation.navigateToBudgetManage
 import id.buaja.sainggik.feature.category.navigation.CategoryDestination
@@ -249,6 +255,10 @@ fun RootNavHost(
                         navHostController.navigateToBudgetManage()
                     }
 
+                    BudgetDestination.NavigateToBulkAddBudget -> {
+                        navHostController.navigateToBudgetBulkManage()
+                    }
+
                     is BudgetDestination.NavigateToEditBudget -> {
                         navHostController.navigateToBudgetManage(
                             budgetId = it.budgetId,
@@ -282,6 +292,32 @@ fun RootNavHost(
                         navHostController.navigateToActivityManage(
                             initialType = TypeCategory.INCOME.name,
                             initialDateRaw = it.initialDateRaw,
+                        )
+                    }
+                }
+            },
+        )
+
+        budgetBulkManageScreen(
+            onDestination = {
+                when (it) {
+                    BudgetBulkManageDestination.NavigateBack -> {
+                        if (navHostController.currentDestination?.hasRoute<BudgetBulkManageRoute>() == true) {
+                            navHostController.popBackStack()
+                        }
+                    }
+
+                    BudgetBulkManageDestination.NavigateToAddCategory -> {
+                        navHostController.navigateToCategory()
+                    }
+
+                    is BudgetBulkManageDestination.NavigateToRecordIncome -> {
+                        navHostController.navigateToActivityManage(
+                            initialType = TypeCategory.INCOME.name,
+                            initialDateRaw = it.initialDateRaw,
+                            navOptions = navOptions {
+                                launchSingleTop = true
+                            },
                         )
                     }
                 }

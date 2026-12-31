@@ -41,6 +41,8 @@ internal fun BudgetReminderSection(
     thresholdOptions: List<Int>,
     onThresholdSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(Res.string.label_budget_reminder_home),
+    description: String = stringResource(Res.string.desc_budget_reminder_home),
 ) {
     SainggikCard(
         modifier = modifier,
@@ -59,13 +61,13 @@ internal fun BudgetReminderSection(
                 verticalArrangement = Arrangement.spacedBy(SainggikTheme.spacing.gutterXs),
             ) {
                 Text(
-                    text = stringResource(Res.string.label_budget_reminder_home),
+                    text = title,
                     style = SainggikTheme.typography.titleSmall,
                     color = SainggikTheme.colors.onSurface,
                 )
 
                 Text(
-                    text = stringResource(Res.string.desc_budget_reminder_home),
+                    text = description,
                     style = SainggikTheme.typography.bodySmall,
                     color = SainggikTheme.colors.onSurfaceVariant,
                 )
